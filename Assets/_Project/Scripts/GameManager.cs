@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
@@ -16,8 +17,8 @@ public class GameManager : MonoBehaviour
     private List<Ingredient> collectedIngredients = new List<Ingredient>();
     
     // UI References
-    [SerializeField] private Text timerText;
-    [SerializeField] private Text scoreText;
+    [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private RecipeUI recipeUIManager;
     [SerializeField] private NPCManager npcManager;
 

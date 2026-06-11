@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class NPCManager : MonoBehaviour
 {
     [SerializeField] private Image npcImage;
-    [SerializeField] private Text dialogueText;
+    [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Canvas dialogueCanvas;
     [SerializeField] private float displayDuration = 3f;
     [SerializeField] private Sprite defaultNPCSprite;
