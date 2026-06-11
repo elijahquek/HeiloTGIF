@@ -1,72 +1,112 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float grabRadius = 2f;
-    [SerializeField] private KeyCode grabKey = KeyCode.Space;
-    private CircleCollider2D grabArea;
+    private InputSystemActions inputActions;
+    private ConveyorItem draggedItem;
+    private Vector3 dragOffset;
+    private Camera mainCamera;
 
     private void Start()
     {
-        // Create grab area
-        grabArea = gameObject.AddComponent<CircleCollider2D>();
-        grabArea.radius = grabRadius;
-        grabArea.isTrigger = true;
+        mainCamera = Camera.main;
 
-        // Add rigidbody for physics
-        Rigidbody2D rb = gameObject.AddComponent<Rigidbody2D>();
-        rb.isKinematic = true;
+        // Initialize input actions
+        inputActions = new InputSystemActions();
+        inputActions.Player.Enable();
+
+        // Subscribe to pointer input actions
+        inputActions.Player.Drag.started += OnPointerDown;
+        inputActions.Player.Drag.canceled += OnPointerUp;
+    }
+
+    private void OnDestroy()
+    {
+        // Clean up input actions
+        if (inputActions != null)
+        {
+            inputActions.Player.Drag.started -= OnPointerDown;
+            inputActions.Player.Drag.canceled -= OnPointerUp;
+            inputActions.Dispose();
+        }
     }
 
     private void Update()
     {
         if (!GameManager.Instance.IsGameActive) return;
 
-        // Handle movement
-        HandleMovement();
-
-        // Handle grabbing
-        if (Input.GetKeyDown(grabKey))
+        // Update dragging if an item is being dragged
+        if (draggedItem != null)
         {
-            GrabItem();
-        }
-
-        // Handle help request
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            GameManager.Instance.PlayerStuck();
+            UpdateDragPosition();
         }
     }
 
-    private void HandleMovement()
+    private void OnPointerDown(InputAction.CallbackContext context)
     {
-        float moveX = Input.GetAxis("Horizontal");
-        float moveY = Input.GetAxis("Vertical");
+        if (!GameManager.Instance.IsGameActive) return;
 
-        Vector3 newPos = transform.position + new Vector3(moveX, moveY, 0) * Time.deltaTime * 5f;
-        transform.position = newPos;
-    }
-
-    private void GrabItem()
-    {
-        // Find all colliders in grab radius
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, grabRadius);
-
-        foreach (Collider2D collider in colliders)
+        ConveyorItem item = GetItemAtPointer();
+        if (item != null)
         {
-            ConveyorItem item = collider.GetComponent<ConveyorItem>();
-            if (item != null)
-            {
-                item.Collect();
-                Debug.Log($"Grabbed: {item.GetIngredient().name}");
-                break; // Only grab one item at a time
-            }
+            StartDragging(item);
         }
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnPointerUp(InputAction.CallbackContext context)
     {
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, grabRadius);
+        if (draggedItem != null)
+        {
+            StopDragging();
+        }
+    }
+
+    private ConveyorItem GetItemAtPointer()
+    {
+        Vector2 pointerPosition = Mouse.current != null ? Mouse.current.position.ReadValue() : Touchscreen.current.primaryTouch.position.ReadValue();
+        Ray ray = mainCamera.ScreenPointToRay(pointerPosition);
+        RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+        if (hit.collider != null)
+        {
+            ConveyorItem item = hit.collider.GetComponent<ConveyorItem>();
+            return item;
+        }
+
+        return null;
+    }
+
+    private void StartDragging(ConveyorItem item)
+    {
+        draggedItem = item;
+        Vector2 pointerPos = GetPointerWorldPosition();
+        dragOffset = draggedItem.transform.position - new Vector3(pointerPos.x, pointerPos.y, 0);
+        draggedItem.StartDrag();
+    }
+
+    private void UpdateDragPosition()
+    {
+        Vector2 pointerPos = GetPointerWorldPosition();
+        Vector3 newPos = new Vector3(pointerPos.x, pointerPos.y, draggedItem.transform.position.z) + dragOffset;
+        draggedItem.SetPosition(newPos);
+    }
+
+    private void StopDragging()
+    {
+        if (draggedItem != null)
+        {
+            draggedItem.EndDrag();
+            draggedItem.Collect();
+            Debug.Log($"Grabbed: {draggedItem.GetIngredient().name}");
+            draggedItem = null;
+        }
+    }
+
+    private Vector2 GetPointerWorldPosition()
+    {
+        Vector2 pointerScreenPos = Mouse.current != null ? Mouse.current.position.ReadValue() : Touchscreen.current.primaryTouch.position.ReadValue();
+        Vector3 worldPos = mainCamera.ScreenToWorldPoint(pointerScreenPos);
+        return new Vector2(worldPos.x, worldPos.y);
     }
 }

@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     
     // UI References
     [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private Slider timeSlider;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private RecipeUI recipeUIManager;
     [SerializeField] private NPCManager npcManager;
@@ -129,6 +130,9 @@ public class GameManager : MonoBehaviour
 
         if (scoreText != null)
             scoreText.text = $"Score: {score}";
+
+        if (timeSlider != null)
+            timeSlider.value = timeRemaining / gameDuration;
     }
 
     public void PlayerStuck()
