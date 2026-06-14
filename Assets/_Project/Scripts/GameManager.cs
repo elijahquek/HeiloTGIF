@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
         {
             Recipe recipe = database.GetRandomRecipe();
             activeRecipes.Add(recipe);
+            Debug.Log($"Generated Recipe: {recipe.name}");
         }
 
         if (recipeUIManager != null)
