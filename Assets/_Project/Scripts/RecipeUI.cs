@@ -24,6 +24,7 @@ public class RecipeUI : MonoBehaviour
         foreach (Recipe recipe in recipes)
         {
             GameObject itemGO = Instantiate(recipeItemPrefab, recipesContainer);
+            itemGO.active = true;
             RecipeUIItem recipeItem = itemGO.GetComponent<RecipeUIItem>();
             
             if (recipeItem != null)

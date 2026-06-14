@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
@@ -16,8 +17,9 @@ public class GameManager : MonoBehaviour
     private List<Ingredient> collectedIngredients = new List<Ingredient>();
     
     // UI References
-    [SerializeField] private Text timerText;
-    [SerializeField] private Text scoreText;
+    [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private Slider timeSlider;
+    [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private RecipeUI recipeUIManager;
     [SerializeField] private NPCManager npcManager;
 
@@ -59,6 +61,7 @@ public class GameManager : MonoBehaviour
         {
             Recipe recipe = database.GetRandomRecipe();
             activeRecipes.Add(recipe);
+            Debug.Log($"Generated Recipe: {recipe.name}");
         }
 
         if (recipeUIManager != null)
@@ -128,6 +131,9 @@ public class GameManager : MonoBehaviour
 
         if (scoreText != null)
             scoreText.text = $"Score: {score}";
+
+        if (timeSlider != null)
+            timeSlider.value = timeRemaining / gameDuration;
     }
 
     public void PlayerStuck()

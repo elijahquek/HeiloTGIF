@@ -95,6 +95,20 @@ public class ConveyorItem : MonoBehaviour
 {
     private Ingredient ingredient;
     private bool isCollected = false;
+    private bool isDragging = false;
+    private Vector3 originalPosition;
+    private Rigidbody2D rb;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+        {
+            rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.gravityScale = 0;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+    }
 
     public void Initialize(Ingredient ingredient)
     {
@@ -106,7 +120,7 @@ public class ConveyorItem : MonoBehaviour
 
     public void Move(float distance)
     {
-        if (!isCollected)
+        if (!isCollected && !isDragging)
         {
             transform.Translate(Vector3.right * distance);
         }
@@ -115,6 +129,47 @@ public class ConveyorItem : MonoBehaviour
     public Ingredient GetIngredient()
     {
         return ingredient;
+    }
+
+    public void StartDrag()
+    {
+        isDragging = true;
+        originalPosition = transform.position;
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+        }
+        
+        // Visual feedback - highlight the item
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = new Color(1f, 1f, 0.5f, 1f); // Slight yellow tint while dragging
+        }
+    }
+
+    public void EndDrag()
+    {
+        isDragging = false;
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+        }
+        
+        // Remove visual feedback
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = Color.white;
+        }
+    }
+
+    public void SetPosition(Vector3 newPosition)
+    {
+        if (isDragging)
+        {
+            transform.position = newPosition;
+        }
     }
 
     public void Collect()

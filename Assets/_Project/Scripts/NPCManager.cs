@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class NPCManager : MonoBehaviour
 {
     [SerializeField] private Image npcImage;
-    [SerializeField] private Text dialogueText;
-    [SerializeField] private Canvas dialogueCanvas;
+    [SerializeField] private TextMeshProUGUI dialogueText;
+    [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private float displayDuration = 3f;
     [SerializeField] private Sprite defaultNPCSprite;
     [SerializeField] private Sprite happyNPCSprite;
@@ -41,8 +42,8 @@ public class NPCManager : MonoBehaviour
     private void Start()
     {
         animator = GetComponent<Animator>();
-        if (dialogueCanvas != null)
-            dialogueCanvas.enabled = false;
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
     }
 
     private void Update()
@@ -94,9 +95,9 @@ public class NPCManager : MonoBehaviour
 
     private void DisplayDialogue(string message, Sprite sprite = null)
     {
-        if (dialogueCanvas != null)
+        if (dialoguePanel != null)
         {
-            dialogueCanvas.enabled = true;
+            dialoguePanel.SetActive(true);
             
             if (dialogueText != null)
                 dialogueText.text = message;
@@ -110,7 +111,7 @@ public class NPCManager : MonoBehaviour
 
     private void HideDialogue()
     {
-        if (dialogueCanvas != null)
-            dialogueCanvas.enabled = false;
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
     }
 }
