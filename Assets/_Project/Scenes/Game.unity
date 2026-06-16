@@ -1029,8 +1029,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 569403212}
+  m_Children: []
   m_Father: {fileID: 1162447108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -1076,16 +1075,6 @@ MonoBehaviour:
   m_Spacing: {x: 50, y: 50}
   m_Constraint: 1
   m_ConstraintCount: 3
---- !u!1 &569403211 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4643150607416756901, guid: e58928ef38a86414480154570d950b0a, type: 3}
-  m_PrefabInstance: {fileID: 1416186353245235503}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &569403212 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-  m_PrefabInstance: {fileID: 1416186353245235503}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &615096166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,10 +1289,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18025b6b34c3eb74b8e91398c6dc8926, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeUI
-  recipesContainer: {fileID: 498429270}
-  recipeItemPrefab: {fileID: 569403211}
-  completedColor: {r: 0, g: 1, b: 0, a: 1}
-  incompleteColor: {r: 1, g: 1, b: 1, a: 1}
+  recipeNameText: {fileID: 802549612}
+  ingredientContainer: {fileID: 498429270}
+  ingredientSlotPrefab: {fileID: 4643150607416756901, guid: e58928ef38a86414480154570d950b0a, type: 3}
 --- !u!1 &777119609
 GameObject:
   m_ObjectHideFlags: 0
@@ -1381,7 +1369,7 @@ MonoBehaviour:
     - name: Fresh Thyme
       icon: {fileID: 0}
       benefit: 
-    points: 0
+    points: 10
     recipeBenefit: 
 --- !u!4 &777119611
 Transform:
@@ -1712,7 +1700,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameDuration: 60
-  maxRecipes: 3
   timerText: {fileID: 2142250079}
   timeSlider: {fileID: 1734204767}
   scoreText: {fileID: 378228353}
@@ -3713,103 +3700,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142250077}
   m_CullTransparentMesh: 1
---- !u!1001 &1416186353245235503
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 498429270}
-    m_Modifications:
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 125.11
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -60
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2906651080736015030, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4643150607416756901, guid: e58928ef38a86414480154570d950b0a, type: 3}
-      propertyPath: m_Name
-      value: RecipeItemPrefab
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e58928ef38a86414480154570d950b0a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

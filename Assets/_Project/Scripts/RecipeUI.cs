@@ -1,36 +1,43 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class RecipeUI : MonoBehaviour
 {
-    [SerializeField] private Transform recipesContainer;
-    [SerializeField] private GameObject recipeItemPrefab;
-    [SerializeField] private Color completedColor = Color.green;
-    [SerializeField] private Color incompleteColor = Color.white;
+    [SerializeField] private TextMeshProUGUI recipeNameText;
+    [SerializeField] private Transform ingredientContainer;
+    [SerializeField] private GameObject ingredientSlotPrefab;
 
-    private List<RecipeUIItem> recipeItems = new List<RecipeUIItem>();
+    private List<RecipeUIItem> ingredientSlots = new List<RecipeUIItem>();
 
-    public void DisplayRecipes(List<Recipe> recipes)
+    public void DisplayRecipe(Recipe recipe)
     {
-        // Clear existing recipe UI items
-        foreach (Transform child in recipesContainer)
+        // Clear existing ingredient slots
+        foreach (Transform child in ingredientContainer)
         {
             Destroy(child.gameObject);
         }
-        recipeItems.Clear();
+        ingredientSlots.Clear();
 
-        // Create UI items for each recipe
-        foreach (Recipe recipe in recipes)
+        if (recipe == null)
+            return;
+
+        // Display recipe name
+        if (recipeNameText != null)
+            recipeNameText.text = recipe.name;
+
+        // Create ingredient slots
+        foreach (var ingredient in recipe.requiredIngredients)
         {
-            GameObject itemGO = Instantiate(recipeItemPrefab, recipesContainer);
-            itemGO.active = true;
-            RecipeUIItem recipeItem = itemGO.GetComponent<RecipeUIItem>();
-            
-            if (recipeItem != null)
+            GameObject slotGO = Instantiate(ingredientSlotPrefab, ingredientContainer);
+            slotGO.SetActive(true);
+
+            RecipeUIItem slotItem = slotGO.GetComponent<RecipeUIItem>();
+            if (slotItem != null)
             {
-                recipeItem.Initialize(recipe);
-                recipeItems.Add(recipeItem);
+                slotItem.Initialize(ingredient);
+                ingredientSlots.Add(slotItem);
             }
         }
     }
@@ -39,62 +46,11 @@ public class RecipeUI : MonoBehaviour
     {
         List<Ingredient> collected = GameManager.Instance.GetCollectedIngredients();
 
-        foreach (RecipeUIItem item in recipeItems)
+        foreach (RecipeUIItem slot in ingredientSlots)
         {
-            item.UpdateProgress(collected);
-        }
-    }
-}
-
-public class RecipeUIItem : MonoBehaviour
-{
-    private Recipe recipe;
-    [SerializeField] private Text recipeNameText;
-    [SerializeField] private Image recipeImage;
-    [SerializeField] private Transform ingredientContainer;
-    [SerializeField] private GameObject ingredientSlotPrefab;
-    private List<Image> ingredientSlots = new List<Image>();
-
-    public void Initialize(Recipe recipe)
-    {
-        this.recipe = recipe;
-
-        if (recipeNameText != null)
-            recipeNameText.text = recipe.name;
-
-        if (recipeImage != null)
-            recipeImage.sprite = recipe.recipeImage;
-
-        // Create ingredient slots
-        foreach (Transform child in ingredientContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        ingredientSlots.Clear();
-
-        foreach (var ingredient in recipe.requiredIngredients)
-        {
-            GameObject slotGO = Instantiate(ingredientSlotPrefab, ingredientContainer);
-            Image slotImage = slotGO.GetComponent<Image>();
-            if (slotImage != null)
-            {
-                slotImage.sprite = ingredient.icon;
-                slotImage.color = Color.gray;
-                ingredientSlots.Add(slotImage);
-            }
-        }
-    }
-
-    public void UpdateProgress(System.Collections.Generic.List<Ingredient> collected)
-    {
-        for (int i = 0; i < recipe.requiredIngredients.Length; i++)
-        {
-            Ingredient required = recipe.requiredIngredients[i];
-            
-            if (collected.Contains(required) && i < ingredientSlots.Count)
-            {
-                ingredientSlots[i].color = Color.white;
-            }
+            Ingredient ingredient = slot.GetIngredient();
+            bool isCollected = collected.Contains(ingredient);
+            slot.SetCollected(isCollected);
         }
     }
 }

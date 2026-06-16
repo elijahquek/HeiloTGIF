@@ -13,10 +13,7 @@ public class RecipeDatabase : MonoBehaviour
             Destroy(gameObject);
         else
             Instance = this;
-    }
 
-    private void Start()
-    {
         // Initialize sample recipes if not already set in inspector
         if (recipes.Count == 0)
             InitializeSampleRecipes();
