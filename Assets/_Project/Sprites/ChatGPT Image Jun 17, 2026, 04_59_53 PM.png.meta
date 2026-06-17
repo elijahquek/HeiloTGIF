@@ -126,10 +126,10 @@ TextureImporter:
       name: Naturel Mixed (Brown & Red) Rice
       rect:
         serializedVersion: 2
-        x: 196
-        y: 742
-        width: 261
-        height: 231
+        x: 208
+        y: 761
+        width: 243
+        height: 198
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -148,10 +148,10 @@ TextureImporter:
       name: Naturel Pasta Sauce (Tomato With Basil)
       rect:
         serializedVersion: 2
-        x: 476
-        y: 738
-        width: 152
-        height: 286
+        x: 480
+        y: 762
+        width: 141
+        height: 209
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,9 +171,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 666
-        y: 761
-        width: 289
-        height: 189
+        y: 777
+        width: 280
+        height: 161
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -192,10 +192,10 @@ TextureImporter:
       name: Shio Kombu
       rect:
         serializedVersion: 2
-        x: 961
-        y: 742
-        width: 276
-        height: 210
+        x: 984
+        y: 771
+        width: 238
+        height: 153
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -258,10 +258,10 @@ TextureImporter:
       name: Naturel Extra Virgin Olive Oil
       rect:
         serializedVersion: 2
-        x: 701
-        y: 494
-        width: 188
-        height: 234
+        x: 711
+        y: 507
+        width: 158
+        height: 221
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -280,10 +280,10 @@ TextureImporter:
       name: Naturel Organic Spaghetti
       rect:
         serializedVersion: 2
-        x: 923
-        y: 500
-        width: 303
-        height: 207
+        x: 927
+        y: 507
+        width: 284
+        height: 198
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,9 +303,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 195
-        y: 300
-        width: 274
-        height: 175
+        y: 308
+        width: 271
+        height: 160
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -324,10 +324,10 @@ TextureImporter:
       name: Garlic
       rect:
         serializedVersion: 2
-        x: 701
-        y: 281
-        width: 225
-        height: 188
+        x: 710
+        y: 303
+        width: 206
+        height: 165
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -346,10 +346,10 @@ TextureImporter:
       name: Parmesan
       rect:
         serializedVersion: 2
-        x: 930
-        y: 281
-        width: 303
-        height: 188
+        x: 946
+        y: 308
+        width: 278
+        height: 158
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -368,10 +368,10 @@ TextureImporter:
       name: Fresh Thyme
       rect:
         serializedVersion: 2
-        x: 466
-        y: 53
-        width: 293
-        height: 206
+        x: 477
+        y: 68
+        width: 279
+        height: 191
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -390,10 +390,10 @@ TextureImporter:
       name: Mozzarella
       rect:
         serializedVersion: 2
-        x: 471
-        y: 301
-        width: 207
-        height: 172
+        x: 483
+        y: 314
+        width: 190
+        height: 142
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
