@@ -2493,7 +2493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorBelt
   beltSpeed: 150
-  spawnRate: 0.8
+  spawnRate: 0.75
   spawnPosition: {x: -100, y: 100, z: 0}
   despawnPosition: {x: 2000, y: 100, z: 0}
   uiBeltContainer: {fileID: 1785797395}
