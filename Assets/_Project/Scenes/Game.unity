@@ -1326,19 +1326,19 @@ MonoBehaviour:
     recipeImage: {fileID: 0}
     requiredIngredients:
     - name: Naturel Mixed (Brown & Red) Rice
-      icon: {fileID: 0}
+      icon: {fileID: 1372744012, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Naturel Pasta Sauce (Tomato With Basil)
-      icon: {fileID: 0}
+      icon: {fileID: 2138090882, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Green Zucchini
-      icon: {fileID: 0}
+      icon: {fileID: -964693021, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Shio Kombu
-      icon: {fileID: 0}
+      icon: {fileID: 1258202679, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Shredded Nori
-      icon: {fileID: 0}
+      icon: {fileID: -748943653, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     points: 10
     recipeBenefit: 
@@ -1346,28 +1346,28 @@ MonoBehaviour:
     recipeImage: {fileID: 0}
     requiredIngredients:
     - name: Naturel Pasta Sauce (Tomato With Basil)
-      icon: {fileID: 0}
+      icon: {fileID: 2138090882, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Naturel Extra Virgin Olive Oil
-      icon: {fileID: 0}
+      icon: {fileID: 2060158022, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Naturel Organic Spaghetti
-      icon: {fileID: 0}
+      icon: {fileID: -853064529, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Minced Chicken
-      icon: {fileID: 0}
+      icon: {fileID: 2095685963, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Mozzarella
-      icon: {fileID: 0}
+      icon: {fileID: -1122685367, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Garlic
-      icon: {fileID: 0}
+      icon: {fileID: -1538244456, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Parmesan
-      icon: {fileID: 0}
+      icon: {fileID: -959277766, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     - name: Fresh Thyme
-      icon: {fileID: 0}
+      icon: {fileID: 825300520, guid: 75a3c670bf798a840ab4d0b3fb10d5fd, type: 3}
       benefit: 
     points: 10
     recipeBenefit: 
