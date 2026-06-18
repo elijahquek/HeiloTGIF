@@ -84,9 +84,9 @@ public class NPCManager : MonoBehaviour
         DisplayDialogue(trivia, defaultNPCSprite);
     }
 
-    public void ShowGameOver()
+    public void ShowGameOver(string reason = "Game Over! Great effort!")
     {
-        string message = "Game Over! Great effort!";
+        string message = reason;
         DisplayDialogue(message, defaultNPCSprite);
         
         if (animator != null)

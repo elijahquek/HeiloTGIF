@@ -79,7 +79,7 @@ public class RecipeUI : MonoBehaviour
         }
 
         // Apply the largest size to the grid layout
-        gridLayout.cellSize = new Vector2(maxWidth > 0 ? maxWidth : 100f, maxHeight > 0 ? maxHeight : 140f);
+        //gridLayout.cellSize = new Vector2(maxWidth > 0 ? maxWidth : 100f, maxHeight > 0 ? maxHeight : 140f);
     }
 
     public void UpdateRecipeProgress()

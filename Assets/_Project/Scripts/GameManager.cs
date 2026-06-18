@@ -74,7 +74,11 @@ public class GameManager : MonoBehaviour
         if (recipeQueue.Count > 0)
             currentRecipe = recipeQueue[0];
         else
+        {
             currentRecipe = null;
+            //end game if no more recipes
+            EndGame("Congratulations! You've completed all recipes!");
+        }
 
         if (recipeUIManager != null)
         {
@@ -182,12 +186,12 @@ public class GameManager : MonoBehaviour
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
 
-    private void EndGame()
+    private void EndGame(string reason = "Time's up!")
     {
         isGameActive = false;
-        Debug.Log($"Game Over! Final Score: {score}");
+        Debug.Log($"Reason: {reason} | Final Score: {score}");
         if (npcManager != null)
-            npcManager.ShowGameOver();
+            npcManager.ShowGameOver(reason);
     }
 
     public bool IsGameActive => isGameActive;
