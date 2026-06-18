@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3434523513015601217}
   - component: {fileID: 8243844851123362105}
   m_Layer: 0
-  m_Name: Naturel_Game_Poof_Spritesheet 1_0
+  m_Name: PoofEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

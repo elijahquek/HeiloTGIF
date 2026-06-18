@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 // UI version of conveyor item (moves inside a RectTransform)
 public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
 {
@@ -8,10 +9,12 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
     private Vector3 velocity; // for smooth movement
     private UnityEngine.UI.Image image;
     private CanvasGroup canvasGroup;
+    [SerializeField]
     private Canvas parentCanvas;
 
     public RectTransform Rect => rect;
     private bool isDragging = false;
+    private GameObject poofPrefab;
 
     private void Awake()
     {
@@ -30,6 +33,7 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        poofPrefab = Resources.Load<GameObject>("Prefabs/PoofEffect_Img");
     }
 
     public void Move(float distancePixels)
@@ -78,6 +82,57 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
         {
             // If not dropped on a valid drop zone, you can implement logic to return it to the conveyor belt or destroy it
             Destroy(gameObject);
+        }
+
+        SpawnPoofEffect();
+    }
+
+    private void SpawnPoofEffect()
+    {
+        GameObject poofEffect = Instantiate(poofPrefab);
+        RectTransform poofRT = poofEffect.GetComponent<RectTransform>();
+        Canvas effectCanvas = poofEffect.GetComponent<Canvas>();
+
+        if(poofEffect.GetComponent<LayoutElement>() == null)
+            poofEffect.AddComponent<LayoutElement>().ignoreLayout = true; // Ensure it doesn't affect layout
+        poofEffect.GetComponent<RectTransform>().position = rect.position;
+
+        if (parentCanvas != null)
+        {
+            poofEffect.transform.SetParent(parentCanvas.transform, false);
+            poofEffect.transform.SetAsLastSibling();
+
+            if (effectCanvas == null)
+                effectCanvas = poofEffect.AddComponent<Canvas>();
+
+            effectCanvas.overrideSorting = true;
+            effectCanvas.sortingOrder = 1000;
+
+            if (poofRT != null)
+            {
+                RectTransform canvasRect = parentCanvas.GetComponent<RectTransform>();
+                Camera cam = parentCanvas.worldCamera != null ? parentCanvas.worldCamera : Camera.main;
+                Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.position);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPoint, cam, out Vector2 localPoint);
+                poofRT.anchoredPosition = localPoint;
+                poofRT.localScale = Vector3.one * 2f;
+                if (poofRT.sizeDelta.sqrMagnitude < 10000f)
+                    poofRT.sizeDelta = new Vector2(160f, 160f);
+                else
+                    poofRT.sizeDelta *= 1.8f;
+            }
+        }
+        else
+        {
+            if (effectCanvas == null)
+                effectCanvas = poofEffect.AddComponent<Canvas>();
+
+            effectCanvas.overrideSorting = true;
+            effectCanvas.sortingOrder = 1000;
+            poofEffect.transform.position = rect.position;
+
+            if (poofRT != null)
+                poofRT.localScale = Vector3.one * 15f;
         }
     }
 
