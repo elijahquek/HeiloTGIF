@@ -87,15 +87,40 @@ public class GameManager : MonoBehaviour
     {
         if (!isGameActive) return;
 
-        collectedIngredients.Add(ingredient);
-        Debug.Log($"Collected: {ingredient.name}");
-
+        if(!collectedIngredients.Contains(ingredient))
+        {
+            collectedIngredients.Add(ingredient);
+            Debug.Log($"Collected: {ingredient.name}");
+        }
+        
         // Update UI progress immediately
         if (recipeUIManager != null)
             recipeUIManager.UpdateRecipeProgress();
 
         // Check if the current recipe can be completed
         CheckRecipeCompletion();
+    }
+
+    public bool TryAddIngredient(Ingredient ingredient)
+    {
+        if (!isGameActive || ingredient == null || currentRecipe == null)
+            return false;
+
+        bool isRequired = System.Array.Exists(currentRecipe.requiredIngredients, required => required.Equals(ingredient));
+        if (!isRequired)
+        {
+            Debug.Log($"Ingredient {ingredient.name} is not required for the active recipe.");
+            return false;
+        }
+
+        if (collectedIngredients.Contains(ingredient))
+        {
+            Debug.Log($"Ingredient {ingredient.name} has already been collected.");
+            return false;
+        }
+
+        AddIngredient(ingredient);
+        return true;
     }
 
     private void CheckRecipeCompletion()

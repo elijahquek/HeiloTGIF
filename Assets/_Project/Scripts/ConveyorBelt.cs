@@ -54,6 +54,12 @@ public class ConveyorBelt : MonoBehaviour
             for (int i = activeUIItems.Count - 1; i >= 0; i--)
             {
                 ConveyorItemUI uiItem = activeUIItems[i];
+                if (uiItem == null)
+                {
+                    activeUIItems.RemoveAt(i);
+                    continue;
+                }
+
                 uiItem.Move(uiMoveSpeed * Time.deltaTime);
 
                 float halfWidth = uiBeltContainer.rect.width * 0.5f;
