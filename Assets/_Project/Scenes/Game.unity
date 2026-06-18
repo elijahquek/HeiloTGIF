@@ -992,12 +992,12 @@ MonoBehaviour:
     m_Left: 20
     m_Right: 20
     m_Top: 10
-    m_Bottom: 50
+    m_Bottom: 20
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 100, y: 100}
-  m_Spacing: {x: 50, y: 75}
+  m_Spacing: {x: 50, y: 65}
   m_Constraint: 1
   m_ConstraintCount: 3
 --- !u!1 &615096166
@@ -1192,13 +1192,13 @@ MonoBehaviour:
     m_Left: 0
     m_Right: 0
     m_Top: 25
-    m_Bottom: 0
+    m_Bottom: 25
   m_ChildAlignment: 0
   m_Spacing: 20
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
-  m_ChildControlHeight: 0
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -2492,12 +2492,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdbde3f8e1e02f64a806cc46332abf74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorBelt
-  beltSpeed: 150
-  spawnRate: 0.75
+  beltSpeed: 450
+  spawnRate: 1.5
   spawnPosition: {x: -100, y: 100, z: 0}
   despawnPosition: {x: 2000, y: 100, z: 0}
   uiBeltContainer: {fileID: 1785797395}
-  uiMoveSpeed: 200
+  uiMoveSpeed: 450
 --- !u!1 &1851932527
 GameObject:
   m_ObjectHideFlags: 0
@@ -3158,7 +3158,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 243.095, y: -83.255005}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 486.19, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1984562602
 MonoBehaviour:
@@ -3184,7 +3184,7 @@ MonoBehaviour:
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
+  m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
 --- !u!114 &1984562603
 MonoBehaviour:
@@ -3236,7 +3236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
+  m_HorizontalFit: 0
   m_VerticalFit: 2
 --- !u!1 &2083991265
 GameObject:
@@ -3289,7 +3289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlateDropZone
   highlightColor: {r: 1, g: 1, b: 1, a: 0.75}
-  poofPrefab: {fileID: 4787275983920208407, guid: b5ce3d83be8b0d642a6e8cc956981fce, type: 3}
+  poofPrefab: {fileID: 1928920233943745351, guid: ca6c4e7e5ce61044985aa18c05ed9230, type: 3}
 --- !u!114 &2083991268
 MonoBehaviour:
   m_ObjectHideFlags: 0
