@@ -1,100 +1,96 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class RecipeUI : MonoBehaviour
 {
-    [SerializeField] private Transform recipesContainer;
-    [SerializeField] private GameObject recipeItemPrefab;
-    [SerializeField] private Color completedColor = Color.green;
-    [SerializeField] private Color incompleteColor = Color.white;
-
-    private List<RecipeUIItem> recipeItems = new List<RecipeUIItem>();
-
-    public void DisplayRecipes(List<Recipe> recipes)
-    {
-        // Clear existing recipe UI items
-        foreach (Transform child in recipesContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        recipeItems.Clear();
-
-        // Create UI items for each recipe
-        foreach (Recipe recipe in recipes)
-        {
-            GameObject itemGO = Instantiate(recipeItemPrefab, recipesContainer);
-            itemGO.active = true;
-            RecipeUIItem recipeItem = itemGO.GetComponent<RecipeUIItem>();
-            
-            if (recipeItem != null)
-            {
-                recipeItem.Initialize(recipe);
-                recipeItems.Add(recipeItem);
-            }
-        }
-    }
-
-    public void UpdateRecipeProgress()
-    {
-        List<Ingredient> collected = GameManager.Instance.GetCollectedIngredients();
-
-        foreach (RecipeUIItem item in recipeItems)
-        {
-            item.UpdateProgress(collected);
-        }
-    }
-}
-
-public class RecipeUIItem : MonoBehaviour
-{
-    private Recipe recipe;
-    [SerializeField] private Text recipeNameText;
-    [SerializeField] private Image recipeImage;
+    [SerializeField] private TextMeshProUGUI recipeNameText;
     [SerializeField] private Transform ingredientContainer;
     [SerializeField] private GameObject ingredientSlotPrefab;
-    private List<Image> ingredientSlots = new List<Image>();
 
-    public void Initialize(Recipe recipe)
+    private List<RecipeUIItem> ingredientSlots = new List<RecipeUIItem>();
+    private GridLayoutGroup gridLayout;
+
+    private void OnEnable()
     {
-        this.recipe = recipe;
+        if (gridLayout == null && ingredientContainer != null)
+            gridLayout = ingredientContainer.GetComponent<GridLayoutGroup>();
+    }
 
-        if (recipeNameText != null)
-            recipeNameText.text = recipe.name;
-
-        if (recipeImage != null)
-            recipeImage.sprite = recipe.recipeImage;
-
-        // Create ingredient slots
+    public void DisplayRecipe(Recipe recipe)
+    {
+        // Clear existing ingredient slots
         foreach (Transform child in ingredientContainer)
         {
             Destroy(child.gameObject);
         }
         ingredientSlots.Clear();
 
+        if (recipe == null)
+            return;
+
+        // Display recipe name
+        if (recipeNameText != null)
+            recipeNameText.text = recipe.name;
+
+        // Create ingredient slots
         foreach (var ingredient in recipe.requiredIngredients)
         {
             GameObject slotGO = Instantiate(ingredientSlotPrefab, ingredientContainer);
-            Image slotImage = slotGO.GetComponent<Image>();
-            if (slotImage != null)
+            slotGO.SetActive(true);
+
+            RecipeUIItem slotItem = slotGO.GetComponent<RecipeUIItem>();
+            if (slotItem != null)
             {
-                slotImage.sprite = ingredient.icon;
-                slotImage.color = Color.gray;
-                ingredientSlots.Add(slotImage);
+                slotItem.Initialize(ingredient);
+                ingredientSlots.Add(slotItem);
             }
         }
+
+        // After all slots are created, measure and apply the largest size to GridLayoutGroup
+        AdjustGridLayoutTolargestSlot();
     }
 
-    public void UpdateProgress(System.Collections.Generic.List<Ingredient> collected)
+    private void AdjustGridLayoutTolargestSlot()
     {
-        for (int i = 0; i < recipe.requiredIngredients.Length; i++)
+        if (gridLayout == null)
+            gridLayout = ingredientContainer.GetComponent<GridLayoutGroup>();
+
+        if (gridLayout == null || ingredientSlots.Count == 0)
+            return;
+
+        float maxWidth = 0f;
+        float maxHeight = 0f;
+
+        // Measure each slot's current size after instantiation
+        foreach (RecipeUIItem slot in ingredientSlots)
         {
-            Ingredient required = recipe.requiredIngredients[i];
-            
-            if (collected.Contains(required) && i < ingredientSlots.Count)
+            RectTransform slotRect = slot.GetComponent<RectTransform>();
+            if (slotRect != null)
             {
-                ingredientSlots[i].color = Color.white;
+                // Use the rendered rect size
+                float width = slotRect.rect.width > 0 ? slotRect.rect.width : 100f;
+                float height = slotRect.rect.height > 0 ? slotRect.rect.height : 140f;
+                
+                maxWidth = Mathf.Max(maxWidth, width);
+                maxHeight = Mathf.Max(maxHeight, height);
             }
+        }
+
+        // Apply the largest size to the grid layout
+        //gridLayout.cellSize = new Vector2(maxWidth > 0 ? maxWidth : 100f, maxHeight > 0 ? maxHeight : 140f);
+    }
+
+    public void UpdateRecipeProgress()
+    {
+        List<Ingredient> collected = GameManager.Instance.GetCollectedIngredients();
+
+        foreach (RecipeUIItem slot in ingredientSlots)
+        {
+            Ingredient ingredient = slot.GetIngredient();
+            bool isCollected = collected.Contains(ingredient);
+            slot.SetCollected(isCollected);
         }
     }
 }

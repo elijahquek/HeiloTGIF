@@ -8,12 +8,12 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private float gameDuration = 60f;
-    [SerializeField] private int maxRecipes = 3;
     private float timeRemaining;
     private int score = 0;
     private bool isGameActive = true;
 
-    private List<Recipe> activeRecipes = new List<Recipe>();
+    private List<Recipe> recipeQueue = new List<Recipe>();
+    private Recipe currentRecipe;
     private List<Ingredient> collectedIngredients = new List<Ingredient>();
     
     // UI References
@@ -34,7 +34,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         timeRemaining = gameDuration;
-        GenerateActiveRecipes();
+        LoadRecipeQueue();
+        ShowCurrentRecipe();
         UpdateUIDisplay();
     }
 
@@ -52,45 +53,92 @@ public class GameManager : MonoBehaviour
         UpdateUIDisplay();
     }
 
-    private void GenerateActiveRecipes()
+    private void LoadRecipeQueue()
     {
-        activeRecipes.Clear();
         RecipeDatabase database = RecipeDatabase.Instance;
-        
-        for (int i = 0; i < maxRecipes; i++)
+        if (database == null)
         {
-            Recipe recipe = database.GetRandomRecipe();
-            activeRecipes.Add(recipe);
-            Debug.Log($"Generated Recipe: {recipe.name}");
+            Debug.LogWarning("RecipeDatabase instance not found.");
+            return;
+        }
+
+        recipeQueue = database.GetAllRecipes();
+        if (recipeQueue.Count == 0)
+        {
+            Debug.LogWarning("No recipes found in RecipeDatabase.");
+        }
+    }
+
+    private void ShowCurrentRecipe()
+    {
+        if (recipeQueue.Count > 0)
+            currentRecipe = recipeQueue[0];
+        else
+        {
+            currentRecipe = null;
+            //end game if no more recipes
+            EndGame("Congratulations! You've completed all recipes!");
         }
 
         if (recipeUIManager != null)
-            recipeUIManager.DisplayRecipes(activeRecipes);
+        {
+            recipeUIManager.DisplayRecipe(currentRecipe);
+            recipeUIManager.UpdateRecipeProgress();
+        }
     }
 
     public void AddIngredient(Ingredient ingredient)
     {
         if (!isGameActive) return;
 
-        collectedIngredients.Add(ingredient);
-        Debug.Log($"Collected: {ingredient.name}");
+        if(!collectedIngredients.Contains(ingredient))
+        {
+            collectedIngredients.Add(ingredient);
+            Debug.Log($"Collected: {ingredient.name}");
+        }
+        
+        // Update UI progress immediately
+        if (recipeUIManager != null)
+            recipeUIManager.UpdateRecipeProgress();
 
-        // Check if any recipe can be completed
+        // Check if the current recipe can be completed
         CheckRecipeCompletion();
+    }
+
+    public bool TryAddIngredient(Ingredient ingredient)
+    {
+        if (!isGameActive || ingredient == null || currentRecipe == null)
+            return false;
+
+        bool isRequired = System.Array.Exists(currentRecipe.requiredIngredients, required => required.Equals(ingredient));
+        if (!isRequired)
+        {
+            Debug.Log($"Ingredient {ingredient.name} is not required for the active recipe.");
+            return false;
+        }
+
+        if (collectedIngredients.Contains(ingredient))
+        {
+            Debug.Log($"Ingredient {ingredient.name} has already been collected.");
+            return false;
+        }
+
+        AddIngredient(ingredient);
+        return true;
     }
 
     private void CheckRecipeCompletion()
     {
-        for (int i = activeRecipes.Count - 1; i >= 0; i--)
+        if (currentRecipe == null)
+            return;
+
+        if (currentRecipe.CanBeCompleted(collectedIngredients))
         {
-            if (activeRecipes[i].CanBeCompleted(collectedIngredients))
-            {
-                CompleteRecipe(activeRecipes[i], i);
-            }
+            CompleteRecipe(currentRecipe);
         }
     }
 
-    private void CompleteRecipe(Recipe recipe, int index)
+    private void CompleteRecipe(Recipe recipe)
     {
         // Remove ingredients used for this recipe
         foreach (var ingredient in recipe.requiredIngredients)
@@ -106,17 +154,9 @@ public class GameManager : MonoBehaviour
         if (npcManager != null)
             npcManager.ShowRecipeCompletion(recipe);
 
-        // Remove from active recipes
-        activeRecipes.RemoveAt(index);
-
-        // Generate new recipe
-        RecipeDatabase database = RecipeDatabase.Instance;
-        Recipe newRecipe = database.GetRandomRecipe();
-        activeRecipes.Add(newRecipe);
-
-        if (recipeUIManager != null)
-            recipeUIManager.DisplayRecipes(activeRecipes);
-
+        // Remove recipe from queue and show next recipe
+        recipeQueue.RemoveAt(0);
+        ShowCurrentRecipe();
         UpdateUIDisplay();
     }
 
@@ -142,16 +182,16 @@ public class GameManager : MonoBehaviour
             npcManager.ShowTip();
     }
 
-    public List<Recipe> GetActiveRecipes() => new List<Recipe>(activeRecipes);
+    public List<Recipe> GetActiveRecipes() => new List<Recipe>(recipeQueue);
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
 
-    private void EndGame()
+    private void EndGame(string reason = "Time's up!")
     {
         isGameActive = false;
-        Debug.Log($"Game Over! Final Score: {score}");
+        Debug.Log($"Reason: {reason} | Final Score: {score}");
         if (npcManager != null)
-            npcManager.ShowGameOver();
+            npcManager.ShowGameOver(reason);
     }
 
     public bool IsGameActive => isGameActive;
