@@ -114,16 +114,19 @@ public class GameManager : MonoBehaviour
         if (!isRequired)
         {
             Debug.Log($"Ingredient {ingredient.name} is not required for the active recipe.");
+            npcManager.ShowTip();
             return false;
         }
 
         if (collectedIngredients.Contains(ingredient))
         {
             Debug.Log($"Ingredient {ingredient.name} has already been collected.");
+            npcManager.ShowTip();
             return false;
         }
 
         AddIngredient(ingredient);
+        npcManager.ShowIngredientTrivia();
         return true;
     }
 

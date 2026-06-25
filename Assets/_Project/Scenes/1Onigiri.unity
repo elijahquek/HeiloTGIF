@@ -735,7 +735,14 @@ MonoBehaviour:
   displayDuration: 3
   defaultNPCSprite: {fileID: 0}
   happyNPCSprite: {fileID: 0}
-  thinkerNPCSprite: {fileID: 0}
+  tipSprites:
+  - {fileID: 21300000, guid: 86df6af00e6b55a489048c9ce09ff065, type: 3}
+  - {fileID: 21300000, guid: bd188b6ac31030b418bacddb192a3ea3, type: 3}
+  - {fileID: 21300000, guid: 4b5534fdc47277943b58edcfb26bc8a6, type: 3}
+  triviaSprites:
+  - {fileID: 21300000, guid: 52233163d8a7b664d8a18f77dec0d64e, type: 3}
+  - {fileID: 21300000, guid: 494b1c7f0e80a534fbb3e424db2badf3, type: 3}
+  - {fileID: 21300000, guid: 1a831e6049543ed4bb73a2a96a38c6a3, type: 3}
 --- !u!4 &388758107
 Transform:
   m_ObjectHideFlags: 0
@@ -1067,7 +1074,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 219, y: 102}
   m_SizeDelta: {x: 195.45, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &477193271
@@ -1357,8 +1364,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -686.9051, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -650, y: -80.2}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &615096168
 MonoBehaviour:
@@ -3936,8 +3943,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
