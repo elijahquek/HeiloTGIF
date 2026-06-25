@@ -50,6 +50,12 @@ public class NPCManager : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance != null && !GameManager.Instance.IsGameActive)
+        {
+            HideDialogue();
+            return;
+        }
+
         if (displayTimer > 0)
         {
             displayTimer -= Time.deltaTime;
@@ -96,6 +102,9 @@ public class NPCManager : MonoBehaviour
 
     private void DisplayDialogue(string message, Sprite sprite = null)
     {
+        if (GameManager.Instance != null && !GameManager.Instance.IsGameActive)
+            return;
+
         if (dialoguePanel != null)
         {
             dialoguePanel.SetActive(true);

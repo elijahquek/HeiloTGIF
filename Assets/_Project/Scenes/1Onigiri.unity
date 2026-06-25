@@ -1730,8 +1730,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1964,6 +1964,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameDuration: 60
+  conveyorBeltImage: {fileID: 1671890580}
+  conveyorExitDistance: -500
+  translateTarget: {fileID: 1249922992}
+  translateDistanceX: 1500
+  recipeUIGroup: {fileID: 1162447107}
+  stoveOnState: {fileID: 100638538}
+  domeLidTransform: {fileID: 2036266167}
+  domeLidMoveDistance_X: 400
+  domeLidMoveDistance_Y: 200
+  domeLidRotationDegrees: -60
+  foodGraphic: {fileID: 1797139461}
+  pawowGraphic: {fileID: 1032250118}
+  sequenceDuration: 1
+  revealDuration: 0.8
+  revealStartScale: 0.2
+  nextLevelDelay: 1
+  VFXDishReveal1: {fileID: 1730902950}
+  VFXDishReveal2: {fileID: 1792165635}
   timerText: {fileID: 2142250079}
   timeSlider: {fileID: 1734204767}
   scoreText: {fileID: 378228353}
@@ -2587,8 +2605,8 @@ RectTransform:
   m_Children:
   - {fileID: 1501992490}
   - {fileID: 193601544}
-  - {fileID: 100638539}
   - {fileID: 1652756987}
+  - {fileID: 100638539}
   - {fileID: 1032250118}
   - {fileID: 1754745127}
   - {fileID: 2036266167}
@@ -3181,8 +3199,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -359.13, y: -102.43854}
-  m_SizeDelta: {x: 1298.7, y: 59.1229}
+  m_AnchoredPosition: {x: -359.13818, y: -102.43854}
+  m_SizeDelta: {x: 1298.6638, y: 59.1229}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1652756988
 MonoBehaviour:

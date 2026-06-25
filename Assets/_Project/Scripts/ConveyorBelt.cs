@@ -33,7 +33,17 @@ public class ConveyorBelt : MonoBehaviour
 
     private void Update()
     {
-        if (!GameManager.Instance.IsGameActive) return;
+        if (GameManager.Instance == null)
+            return;
+
+        if (!GameManager.Instance.IsGameActive)
+        {
+            ClearActiveUIItems();
+            return;
+        }
+
+        if (GameManager.Instance.IsCompletionSequenceActive)
+            return;
 
         // Spawn new items
         spawnTimer += Time.deltaTime;
@@ -122,6 +132,17 @@ public class ConveyorBelt : MonoBehaviour
             activeUIItems.Add(uiItem);
             return;
         }
+    }
+
+    private void ClearActiveUIItems()
+    {
+        for (int i = activeUIItems.Count - 1; i >= 0; i--)
+        {
+            if (activeUIItems[i] != null)
+                Destroy(activeUIItems[i].gameObject);
+        }
+
+        activeUIItems.Clear();
     }
 }
 
