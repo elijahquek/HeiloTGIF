@@ -13,26 +13,21 @@ public class ConveyorBelt : MonoBehaviour
     [Header("UI Mode (optional)")]
     [SerializeField] private RectTransform uiBeltContainer;
     [SerializeField] private float uiMoveSpeed = 400f; // pixels per second
+    [SerializeField] [Range(0f, 1f)] private float extraIngredientChance = 0.2f;
+
     private List<ConveyorItemUI> activeUIItems = new List<ConveyorItemUI>();
     private float spawnTimer = 0f;
-    private Ingredient[] availableIngredients;
+    private Ingredient[] extraIngredients;
+    private int nextIngredientIndex = 0;
+    private Recipe currentRecipe;
 
     private void Start()
     {
-        // Get available ingredients from recipe database
+        // Get available extra ingredients from recipe database
         RecipeDatabase database = RecipeDatabase.Instance;
         if (database != null)
         {
-            List<Ingredient> allIngredients = new List<Ingredient>();
-            foreach (var recipe in database.GetAllRecipes())
-            {
-                foreach (var ingredient in recipe.requiredIngredients)
-                {
-                    if (!allIngredients.Contains(ingredient))
-                        allIngredients.Add(ingredient);
-                }
-            }
-            availableIngredients = allIngredients.ToArray();
+            extraIngredients = database.GetExtraIngredients().ToArray();
         }
     }
 
@@ -74,9 +69,36 @@ public class ConveyorBelt : MonoBehaviour
 
     private void SpawnItem()
     {
-        if (availableIngredients == null || availableIngredients.Length == 0) return;
+        Recipe activeRecipe = GameManager.Instance.CurrentRecipe;
+        if (activeRecipe != currentRecipe)
+        {
+            currentRecipe = activeRecipe;
+            nextIngredientIndex = 0;
+        }
 
-        Ingredient ingredient = availableIngredients[Random.Range(0, availableIngredients.Length)];
+        Ingredient ingredient = null;
+        if (currentRecipe != null && currentRecipe.requiredIngredients != null && currentRecipe.requiredIngredients.Length > 0)
+        {
+            bool spawnExtra = Random.value < extraIngredientChance && extraIngredients != null && extraIngredients.Length > 0;
+            if (spawnExtra)
+            {
+                ingredient = extraIngredients[Random.Range(0, extraIngredients.Length)];
+            }
+
+            if (ingredient == null)
+            {
+                ingredient = currentRecipe.requiredIngredients[nextIngredientIndex];
+                nextIngredientIndex = (nextIngredientIndex + 1) % currentRecipe.requiredIngredients.Length;
+            }
+        }
+        else if (extraIngredients != null && extraIngredients.Length > 0)
+        {
+            ingredient = extraIngredients[Random.Range(0, extraIngredients.Length)];
+        }
+        else
+        {
+            return;
+        }
 
         // If a UI container is set, spawn a UI element instead so it appears above UI panels
         if (uiBeltContainer != null)

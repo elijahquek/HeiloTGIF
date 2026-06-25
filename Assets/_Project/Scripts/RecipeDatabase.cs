@@ -6,6 +6,7 @@ public class RecipeDatabase : MonoBehaviour
     public static RecipeDatabase Instance { get; private set; }
 
     [SerializeField] private List<Recipe> recipes = new List<Recipe>();
+    [SerializeField] private List<Ingredient> extraIngredients = new List<Ingredient>();
 
     private void Awake()
     {
@@ -51,6 +52,14 @@ public class RecipeDatabase : MonoBehaviour
 
         recipes.Add(onigiri);
         recipes.Add(lasagna);
+
+        // Optional extra ingredients that are not required by the active recipe
+        extraIngredients.Add(onion);
+    }
+
+    public List<Ingredient> GetExtraIngredients()
+    {
+        return new List<Ingredient>(extraIngredients);
     }
 
     public Recipe GetRandomRecipe()

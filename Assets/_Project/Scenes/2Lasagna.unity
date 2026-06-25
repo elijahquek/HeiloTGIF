@@ -1581,6 +1581,25 @@ MonoBehaviour:
       benefit: 
     points: 10
     recipeBenefit: 
+  extraIngredients:
+  - name: Carrot
+    icon: {fileID: 21300000, guid: 960453fe8c3fc694ea96090640658f03, type: 3}
+    benefit: 
+  - name: Egg
+    icon: {fileID: 21300000, guid: 7a67a89519f2949499d383c1ea76a402, type: 3}
+    benefit: 
+  - name: Grounded Beef
+    icon: {fileID: 21300000, guid: d62b804bbb5ddd44a8bc0cad4e7cd67a, type: 3}
+    benefit: 
+  - name: Naturel Rice Bran Oil
+    icon: {fileID: 21300000, guid: 4d645fd1d8cc815498fb316ff1fabd2d, type: 3}
+    benefit: 
+  - name: Sliced Cheese
+    icon: {fileID: 21300000, guid: e234362370f714741a80f48670eef3b9, type: 3}
+    benefit: 
+  - name: Tomato
+    icon: {fileID: 21300000, guid: 91b05f976ceb9134bb8d162241a3c799, type: 3}
+    benefit: 
 --- !u!4 &777119611
 Transform:
   m_ObjectHideFlags: 0
@@ -3674,6 +3693,7 @@ MonoBehaviour:
   despawnPosition: {x: 2000, y: 100, z: 0}
   uiBeltContainer: {fileID: 1785797395}
   uiMoveSpeed: 450
+  extraIngredientChance: 0.3
 --- !u!1 &1792165635
 GameObject:
   m_ObjectHideFlags: 0

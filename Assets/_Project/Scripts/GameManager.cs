@@ -185,6 +185,8 @@ public class GameManager : MonoBehaviour
             npcManager.ShowTip();
     }
 
+    public Recipe CurrentRecipe => currentRecipe;
+
     public List<Recipe> GetActiveRecipes() => new List<Recipe>(recipeQueue);
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
