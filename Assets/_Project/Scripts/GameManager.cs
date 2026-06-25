@@ -232,7 +232,6 @@ public class GameManager : MonoBehaviour
 
     private void StartRecipeCompletionSequence()
     {
-        isGameActive = false;
         isTimerPaused = true;
         completionSequenceActive = true;
         completionStage = 0;
@@ -345,6 +344,7 @@ public class GameManager : MonoBehaviour
     {
         completionSequenceActive = false;
         isTimerPaused = false;
+        isGameActive = false; // Pause the game after the sequence
 
         currentRecipe = recipeToShowAfterSequence;
         //ShowCurrentRecipe();
@@ -394,9 +394,20 @@ public class GameManager : MonoBehaviour
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
-        // if (npcManager != null)
-        //     npcManager.ShowGameOver(reason);
+         if (npcManager != null)
+             npcManager.ShowGameOver(reason);
+        
+        StartCoroutine(LoadNextEndLevelAfterDelay());
     }
 
+    private System.Collections.IEnumerator LoadNextEndLevelAfterDelay()
+    {
+        yield return new WaitForSeconds(nextLevelDelay);
+        LoadEndLevel();
+    }
+    private void LoadEndLevel()
+    {
+        SceneManager.LoadScene(SceneManager.sceneCountInBuildSettings - 1);
+    }
     public bool IsGameActive => isGameActive;
 }

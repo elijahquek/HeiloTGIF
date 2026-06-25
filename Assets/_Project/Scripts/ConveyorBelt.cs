@@ -36,13 +36,13 @@ public class ConveyorBelt : MonoBehaviour
         if (GameManager.Instance == null)
             return;
 
-        if (!GameManager.Instance.IsGameActive)
+        if (GameManager.Instance.IsCompletionSequenceActive)
         {
             ClearActiveUIItems();
             return;
         }
 
-        if (GameManager.Instance.IsCompletionSequenceActive)
+        if (!GameManager.Instance.IsGameActive)
             return;
 
         // Spawn new items
@@ -79,6 +79,9 @@ public class ConveyorBelt : MonoBehaviour
 
     private void SpawnItem()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsCompletionSequenceActive)
+            return;
+
         Recipe activeRecipe = GameManager.Instance.CurrentRecipe;
         if (activeRecipe != currentRecipe)
         {
