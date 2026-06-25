@@ -170,6 +170,8 @@ public class GameManager : MonoBehaviour
             int minutes = Mathf.FloorToInt(timeRemaining / 60f);
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"{minutes}:{seconds:D2}";
+            if(timeRemaining <= 10f)
+                timerText.color = Color.red;
         }
 
         if (scoreText != null)
