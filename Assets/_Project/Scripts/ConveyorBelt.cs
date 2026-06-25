@@ -93,7 +93,7 @@ public class ConveyorBelt : MonoBehaviour
             img.sprite = ingredient.icon;
 
             Rect spriteRect = ingredient.icon.rect;
-            rt.sizeDelta = new Vector2(spriteRect.width * 1f,  spriteRect.height * 1f);
+            rt.sizeDelta = new Vector2(spriteRect.width / 10f,  spriteRect.height / 10f);
 
             ConveyorItemUI uiItem = uiGO.AddComponent<ConveyorItemUI>();
             uiItem.Initialize(ingredient, rt);
