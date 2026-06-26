@@ -209,13 +209,7 @@ public class GameManager : MonoBehaviour
             ? SceneManager.GetActiveScene().name
             : recipeStartSceneName;
 
-        if (!combinedRecipeTimeByScene.ContainsKey(recipe.name))
-            combinedRecipeTimeByScene[recipe.name] = new Dictionary<string, float>();
-
-        if (!combinedRecipeTimeByScene[recipe.name].ContainsKey(sceneName))
-            combinedRecipeTimeByScene[recipe.name][sceneName] = 0f;
-
-        combinedRecipeTimeByScene[recipe.name][sceneName] += recipeTimeTaken;
+        AddRecipeSceneTime(recipe.name, sceneName, recipeTimeTaken);
 
         // Remove ingredients used for this recipe
         foreach (var ingredient in recipe.requiredIngredients)
@@ -430,13 +424,48 @@ public class GameManager : MonoBehaviour
         combinedRecipeTimeByScene.Clear();
     }
 
+    private static void AddRecipeSceneTime(string recipeName, string sceneName, float deltaTime)
+    {
+        if (string.IsNullOrEmpty(recipeName) || string.IsNullOrEmpty(sceneName))
+            return;
+
+        if (!combinedRecipeTimeByScene.TryGetValue(recipeName, out var sceneTimes))
+        {
+            sceneTimes = new Dictionary<string, float>();
+            combinedRecipeTimeByScene[recipeName] = sceneTimes;
+        }
+
+        if (!sceneTimes.ContainsKey(sceneName))
+            sceneTimes[sceneName] = 0f;
+
+        sceneTimes[sceneName] += Mathf.Max(0f, deltaTime);
+    }
+
     private void EndGame(string reason = "Time's up!")
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
          if (npcManager != null)
              npcManager.ShowGameOver(reason);
-        
+
+        if (currentRecipe != null)
+        {
+            float currentElapsedSceneTime = gameDuration - timeRemaining;
+            float recipeTimeTaken = Mathf.Max(0f, currentElapsedSceneTime - recipeStartElapsedSceneTime);
+            string sceneName = string.IsNullOrEmpty(recipeStartSceneName)
+                ? SceneManager.GetActiveScene().name
+                : recipeStartSceneName;
+
+            AddRecipeSceneTime(currentRecipe.name, sceneName, recipeTimeTaken);
+        }
+
+        for(int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
+        {
+            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+            string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+            AddRecipeSceneTime(temp, temp, gameDuration);
+        }
+
         StartCoroutine(LoadNextEndLevelAfterDelay());
     }
 
