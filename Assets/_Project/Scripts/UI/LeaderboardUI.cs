@@ -26,10 +26,10 @@ public class LeaderboardUI : MonoBehaviour
         if (loadingIndicator != null) loadingIndicator.SetActive(true);
         if (emptyMessage != null) emptyMessage.gameObject.SetActive(false);
 
-        FirebaseLeaderboard.Instance.FetchLeaderboard(OnLeaderboardReceived);
+        LocalLeaderboard.Instance.FetchLeaderboard(OnLeaderboardReceived);
     }
 
-    private void OnLeaderboardReceived(List<FirebaseLeaderboard.LeaderboardEntry> entries)
+    private void OnLeaderboardReceived(List<LocalLeaderboard.LeaderboardEntry> entries)
     {
         if (loadingIndicator != null) loadingIndicator.SetActive(false);
 

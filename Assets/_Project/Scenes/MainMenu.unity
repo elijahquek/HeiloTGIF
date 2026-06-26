@@ -1613,26 +1613,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1626490709}
-  - component: {fileID: 1626490708}
+  - component: {fileID: 1626490710}
   m_Layer: 0
-  m_Name: FirebaseLeaderboard
+  m_Name: LocalLeaderboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1626490708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1626490707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0a9084cc63325749a4221e6f47769e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FirebaseLeaderboard
 --- !u!4 &1626490709
 Transform:
   m_ObjectHideFlags: 0
@@ -1648,6 +1636,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1626490710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626490707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a127648aa083f0347b6c33ef736dc47e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalLeaderboard
 --- !u!1 &1756622391
 GameObject:
   m_ObjectHideFlags: 0
