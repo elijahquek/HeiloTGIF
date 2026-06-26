@@ -15,6 +15,7 @@ public class RecipeUIItem : MonoBehaviour
         if (ingredientIcon != null)
         {
             ingredientIcon.sprite = ingredient.icon;
+            ingredientIcon.preserveAspect = true;
             SetAlpha(0.5f);
         }
 

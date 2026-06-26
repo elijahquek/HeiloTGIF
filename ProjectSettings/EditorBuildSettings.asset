@@ -9,8 +9,14 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: 4df907cef082de84a829b10311fa1527
   - enabled: 1
-    path: Assets/_Project/Scenes/Game.unity
+    path: Assets/_Project/Scenes/1Onigiri.unity
     guid: 087ec6e41138c3c47bcac80f1abc985d
+  - enabled: 1
+    path: Assets/_Project/Scenes/2Lasagna.unity
+    guid: c5b036b2bfa3ee443850da5eb76828d2
+  - enabled: 1
+    path: Assets/_Project/Scenes/EndScreen.unity
+    guid: 2a681086a1d65ca4d9a89ea635369668
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
