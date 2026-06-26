@@ -14,6 +14,7 @@ public class MainMenu : MonoBehaviour
 
     void PlayGame()
     {
-        SceneManager.LoadScene("Game");
+        GameManager.ResetCombinedRecipeTimeData();
+        SceneManager.LoadScene("1Onigiri");
     }
 }
