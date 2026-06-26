@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -11,6 +12,51 @@ public class GameManager : MonoBehaviour
     private float timeRemaining;
     private int score = 0;
     private bool isGameActive = true;
+    private bool isTimerPaused = false;
+    private bool completionSequenceActive = false;
+    private Recipe recipeToShowAfterSequence;
+    private float completionStageTimer = 0f;
+    private int completionStage = 0;
+    private float recipeStartElapsedSceneTime = 0f;
+    private string recipeStartSceneName = "";
+
+    // Compounded time data that survives scene loads.
+    // Key: recipe name -> (scene name -> combined time in seconds)
+    private static readonly Dictionary<string, Dictionary<string, float>> combinedRecipeTimeByScene =
+        new Dictionary<string, Dictionary<string, float>>();
+
+    [Header("Completion Sequence")]
+    [SerializeField] private RectTransform conveyorBeltImage;
+    [SerializeField] private float conveyorExitDistance = 1200f;
+    [SerializeField] private RectTransform translateTarget;
+    [SerializeField] private float translateDistanceX = 1500f;
+    [SerializeField] private GameObject recipeUIGroup;
+    [SerializeField] private GameObject stoveOnState;
+    [SerializeField] private RectTransform domeLidTransform;
+    [SerializeField] private float domeLidMoveDistance_X = 75f;
+    [SerializeField] private float domeLidMoveDistance_Y = 75f;
+    [SerializeField] private float domeLidRotationDegrees = 90f;
+    [SerializeField] private Transform foodGraphic;
+    [SerializeField] private Transform pawowGraphic;
+    [SerializeField] private float sequenceDuration = 1.0f;
+    [SerializeField] private float revealDuration = 0.8f;
+    [SerializeField] private float revealStartScale = 0.2f;
+    [SerializeField] private float nextLevelDelay = 1.0f;
+    [SerializeField] private GameObject VFXDishReveal1;
+    [SerializeField] private GameObject VFXDishReveal2;
+
+    private Vector2 beltStartPosition;
+    private Vector2 beltTargetPosition;
+    private Vector2 translateStartPosition;
+    private Vector2 translateTargetPosition;
+    private Vector3 domeLidStartRotation;
+    private Vector3 domeLidTargetRotation;
+    private Vector2 domeLidStartPosition;
+    private Vector2 domeLidTargetPosition;
+    private Vector3 foodStartScale;
+    private Vector3 foodTargetScale;
+    private Vector3 pawowStartScale;
+    private Vector3 pawowTargetScale;
 
     private List<Recipe> recipeQueue = new List<Recipe>();
     private Recipe currentRecipe;
@@ -41,13 +87,23 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (completionSequenceActive)
+        {
+            UpdateCompletionSequence(Time.deltaTime);
+            UpdateUIDisplay();
+            return;
+        }
+
         if (!isGameActive) return;
 
-        timeRemaining -= Time.deltaTime;
-        if (timeRemaining <= 0)
+        if (!isTimerPaused)
         {
-            EndGame();
-            return;
+            timeRemaining -= Time.deltaTime;
+            if (timeRemaining <= 0)
+            {
+                EndGame();
+                return;
+            }
         }
 
         UpdateUIDisplay();
@@ -72,7 +128,11 @@ public class GameManager : MonoBehaviour
     private void ShowCurrentRecipe()
     {
         if (recipeQueue.Count > 0)
+        {
             currentRecipe = recipeQueue[0];
+            recipeStartElapsedSceneTime = gameDuration - timeRemaining;
+            recipeStartSceneName = SceneManager.GetActiveScene().name;
+        }
         else
         {
             currentRecipe = null;
@@ -107,23 +167,26 @@ public class GameManager : MonoBehaviour
 
     public bool TryAddIngredient(Ingredient ingredient)
     {
-        if (!isGameActive || ingredient == null || currentRecipe == null)
+        if (!isGameActive || completionSequenceActive || ingredient == null || currentRecipe == null)
             return false;
 
         bool isRequired = System.Array.Exists(currentRecipe.requiredIngredients, required => required.Equals(ingredient));
         if (!isRequired)
         {
             Debug.Log($"Ingredient {ingredient.name} is not required for the active recipe.");
+            npcManager.ShowTip();
             return false;
         }
 
         if (collectedIngredients.Contains(ingredient))
         {
             Debug.Log($"Ingredient {ingredient.name} has already been collected.");
+            npcManager.ShowTip();
             return false;
         }
 
         AddIngredient(ingredient);
+        npcManager.ShowIngredientTrivia();
         return true;
     }
 
@@ -140,6 +203,14 @@ public class GameManager : MonoBehaviour
 
     private void CompleteRecipe(Recipe recipe)
     {
+        float currentElapsedSceneTime = gameDuration - timeRemaining;
+        float recipeTimeTaken = Mathf.Max(0f, currentElapsedSceneTime - recipeStartElapsedSceneTime);
+        string sceneName = string.IsNullOrEmpty(recipeStartSceneName)
+            ? SceneManager.GetActiveScene().name
+            : recipeStartSceneName;
+
+        AddRecipeSceneTime(recipe.name, sceneName, recipeTimeTaken);
+
         // Remove ingredients used for this recipe
         foreach (var ingredient in recipe.requiredIngredients)
         {
@@ -148,16 +219,16 @@ public class GameManager : MonoBehaviour
 
         // Add score
         score += recipe.points;
-        Debug.Log($"Recipe Completed: {recipe.name} | Score: {score}");
+        Debug.Log($"Recipe Completed: {recipe.name} | Score: {score} | Time: {recipeTimeTaken:F2}s | Scene: {sceneName}");
 
         // Show NPC reaction
         if (npcManager != null)
             npcManager.ShowRecipeCompletion(recipe);
 
-        // Remove recipe from queue and show next recipe
+        // Remove recipe from queue and start the completion sequence.
         recipeQueue.RemoveAt(0);
-        ShowCurrentRecipe();
-        UpdateUIDisplay();
+        recipeToShowAfterSequence = recipeQueue.Count > 0 ? recipeQueue[0] : null;
+        StartRecipeCompletionSequence();
     }
 
     private void UpdateUIDisplay()
@@ -167,6 +238,8 @@ public class GameManager : MonoBehaviour
             int minutes = Mathf.FloorToInt(timeRemaining / 60f);
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"{minutes}:{seconds:D2}";
+            if(timeRemaining <= 10f)
+                timerText.color = Color.red;
         }
 
         if (scoreText != null)
@@ -176,23 +249,234 @@ public class GameManager : MonoBehaviour
             timeSlider.value = timeRemaining / gameDuration;
     }
 
+    private void StartRecipeCompletionSequence()
+    {
+        isTimerPaused = true;
+        completionSequenceActive = true;
+        completionStage = 0;
+        completionStageTimer = 0f;
+
+        if (recipeUIGroup != null)
+            recipeUIGroup.SetActive(false);
+
+        if (stoveOnState != null)
+            stoveOnState.SetActive(false);
+
+        if (foodGraphic != null)
+            foodGraphic.gameObject.SetActive(false);
+
+        if (pawowGraphic != null)
+            pawowGraphic.gameObject.SetActive(false);
+
+        if (conveyorBeltImage != null)
+        {
+            beltStartPosition = conveyorBeltImage.anchoredPosition;
+            beltTargetPosition = beltStartPosition + new Vector2(0f, conveyorExitDistance);
+        }
+
+        if (translateTarget != null)
+        {
+            translateStartPosition = translateTarget.anchoredPosition;
+            translateTargetPosition = translateStartPosition + new Vector2(translateDistanceX, 0f);
+        }
+
+        if (domeLidTransform != null)
+        {
+            domeLidStartPosition = domeLidTransform.anchoredPosition;
+            domeLidTargetPosition = domeLidStartPosition + new Vector2(domeLidMoveDistance_X, domeLidMoveDistance_Y);
+            domeLidStartRotation = domeLidTransform.localEulerAngles;
+            domeLidTargetRotation = domeLidStartRotation + new Vector3(0f, 0f, domeLidRotationDegrees);
+        }
+
+        if (foodGraphic != null)
+        {
+            foodTargetScale = foodGraphic.localScale;
+            foodStartScale = foodTargetScale * revealStartScale;
+            foodGraphic.localScale = foodStartScale;
+        }
+
+        if (pawowGraphic != null)
+        {
+            pawowTargetScale = pawowGraphic.localScale;
+            pawowStartScale = pawowTargetScale * revealStartScale;
+            pawowGraphic.localScale = pawowStartScale;
+        }
+    }
+
+    private void UpdateCompletionSequence(float deltaTime)
+    {
+        completionStageTimer += deltaTime;
+
+        if (completionStage == 0)
+        {
+            float progress = Mathf.Clamp01(completionStageTimer / sequenceDuration);
+            float eased = Mathf.SmoothStep(0f, 1f, progress);
+
+            if (conveyorBeltImage != null)
+                conveyorBeltImage.anchoredPosition = Vector2.Lerp(beltStartPosition, beltTargetPosition, eased);
+
+            if (translateTarget != null)
+                translateTarget.anchoredPosition = Vector2.Lerp(translateStartPosition, translateTargetPosition, eased);
+
+            if (progress >= 1f)
+            {
+                completionStage = 1;
+                completionStageTimer = 0f;
+
+                if (foodGraphic != null)
+                    foodGraphic.gameObject.SetActive(true);
+
+                if (pawowGraphic != null)
+                    pawowGraphic.gameObject.SetActive(true);
+            }
+
+            return;
+        }
+
+        if (completionStage == 1)
+        {
+            float progress = Mathf.Clamp01(completionStageTimer / revealDuration);
+            float eased = Mathf.SmoothStep(0f, 1f, progress);
+
+            if (domeLidTransform != null)
+            {
+                domeLidTransform.anchoredPosition = Vector2.Lerp(domeLidStartPosition, domeLidTargetPosition, eased);
+                domeLidTransform.localEulerAngles = Vector3.Lerp(domeLidStartRotation, domeLidTargetRotation, eased);
+            }
+
+            if (foodGraphic != null)
+                foodGraphic.localScale = Vector3.Lerp(foodStartScale, foodTargetScale, eased);
+
+            if (pawowGraphic != null)
+                pawowGraphic.localScale = Vector3.Lerp(pawowStartScale, pawowTargetScale, eased);
+
+            if (progress >= 1f)
+            {
+                FinishCompletionSequence();
+                VFXDishReveal1.SetActive(true);
+                VFXDishReveal2.SetActive(true);
+            }
+        }
+    }
+
+    private void FinishCompletionSequence()
+    {
+        completionSequenceActive = false;
+        isTimerPaused = false;
+        isGameActive = false; // Pause the game after the sequence
+
+        currentRecipe = recipeToShowAfterSequence;
+        //ShowCurrentRecipe();
+        UpdateUIDisplay();
+
+        Debug.Log("Recipe completion sequence finished.");
+
+        StartCoroutine(LoadNextLevelAfterDelay());
+    }
+
+    private System.Collections.IEnumerator LoadNextLevelAfterDelay()
+    {
+        yield return new WaitForSeconds(nextLevelDelay);
+        LoadNextLevel();
+    }
+
+    private void LoadNextLevel()
+    {
+        int currentIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextIndex = currentIndex + 1;
+
+        if (nextIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(nextIndex);
+        }
+        else
+        {
+            Debug.Log("No next level found in build settings.");
+        }
+    }
+
+    public bool IsCompletionSequenceActive => completionSequenceActive;
+
     public void PlayerStuck()
     {
         if (npcManager != null)
             npcManager.ShowTip();
     }
 
+    public Recipe CurrentRecipe => currentRecipe;
+
     public List<Recipe> GetActiveRecipes() => new List<Recipe>(recipeQueue);
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
+
+    // End scene can use this to read compounded time by recipe and scene.
+    public static Dictionary<string, Dictionary<string, float>> GetCombinedRecipeTimeByScene()
+    {
+        var copy = new Dictionary<string, Dictionary<string, float>>();
+        foreach (var recipeEntry in combinedRecipeTimeByScene)
+            copy[recipeEntry.Key] = new Dictionary<string, float>(recipeEntry.Value);
+        return copy;
+    }
+
+    // Optional: call at the start of a new game session.
+    public static void ResetCombinedRecipeTimeData()
+    {
+        combinedRecipeTimeByScene.Clear();
+    }
+
+    private static void AddRecipeSceneTime(string recipeName, string sceneName, float deltaTime)
+    {
+        if (string.IsNullOrEmpty(recipeName) || string.IsNullOrEmpty(sceneName))
+            return;
+
+        if (!combinedRecipeTimeByScene.TryGetValue(recipeName, out var sceneTimes))
+        {
+            sceneTimes = new Dictionary<string, float>();
+            combinedRecipeTimeByScene[recipeName] = sceneTimes;
+        }
+
+        if (!sceneTimes.ContainsKey(sceneName))
+            sceneTimes[sceneName] = 0f;
+
+        sceneTimes[sceneName] += Mathf.Max(0f, deltaTime);
+    }
 
     private void EndGame(string reason = "Time's up!")
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
-        if (npcManager != null)
-            npcManager.ShowGameOver(reason);
+         if (npcManager != null)
+             npcManager.ShowGameOver(reason);
+
+        if (currentRecipe != null)
+        {
+            float currentElapsedSceneTime = gameDuration - timeRemaining;
+            float recipeTimeTaken = Mathf.Max(0f, currentElapsedSceneTime - recipeStartElapsedSceneTime);
+            string sceneName = string.IsNullOrEmpty(recipeStartSceneName)
+                ? SceneManager.GetActiveScene().name
+                : recipeStartSceneName;
+
+            AddRecipeSceneTime(currentRecipe.name, sceneName, recipeTimeTaken);
+        }
+
+        for(int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
+        {
+            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+            string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+            AddRecipeSceneTime(temp, temp, gameDuration);
+        }
+
+        StartCoroutine(LoadNextEndLevelAfterDelay());
     }
 
+    private System.Collections.IEnumerator LoadNextEndLevelAfterDelay()
+    {
+        yield return new WaitForSeconds(nextLevelDelay);
+        LoadEndLevel();
+    }
+    private void LoadEndLevel()
+    {
+        SceneManager.LoadScene(SceneManager.sceneCountInBuildSettings - 1);
+    }
     public bool IsGameActive => isGameActive;
 }
