@@ -13,7 +13,7 @@ public class ConveyorBelt : MonoBehaviour
     [Header("UI Mode (optional)")]
     [SerializeField] private RectTransform uiBeltContainer;
     [SerializeField] private float uiMoveSpeed = 400f; // pixels per second
-    [SerializeField] [Range(0f, 1f)] private float extraIngredientChance = 0.2f;
+    [SerializeField][Range(0f, 1f)] private float extraIngredientChance = 0.2f;
 
     private List<ConveyorItemUI> activeUIItems = new List<ConveyorItemUI>();
     private float spawnTimer = 0f;
@@ -122,13 +122,13 @@ public class ConveyorBelt : MonoBehaviour
             RectTransform rt = uiGO.GetComponent<RectTransform>();
             // Start slightly off the left edge
             float startX = -uiBeltContainer.rect.width * 0.5f - 50f;
-            rt.anchoredPosition = new Vector2(startX, 0f);
+            rt.anchoredPosition = new Vector2(startX, 50f);
 
             UnityEngine.UI.Image img = uiGO.GetComponent<UnityEngine.UI.Image>();
             img.sprite = ingredient.icon;
 
             Rect spriteRect = ingredient.icon.rect;
-            rt.sizeDelta = new Vector2(spriteRect.width / 10f,  spriteRect.height / 10f);
+            rt.sizeDelta = new Vector2(spriteRect.width / 10f, spriteRect.height / 10f);
 
             ConveyorItemUI uiItem = uiGO.AddComponent<ConveyorItemUI>();
             uiItem.Initialize(ingredient, rt);

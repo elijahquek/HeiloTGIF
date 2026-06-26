@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
     private List<Recipe> recipeQueue = new List<Recipe>();
     private Recipe currentRecipe;
     private List<Ingredient> collectedIngredients = new List<Ingredient>();
-    
+
     // UI References
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private Slider timeSlider;
@@ -151,12 +151,12 @@ public class GameManager : MonoBehaviour
     {
         if (!isGameActive) return;
 
-        if(!collectedIngredients.Contains(ingredient))
+        if (!collectedIngredients.Contains(ingredient))
         {
             collectedIngredients.Add(ingredient);
             Debug.Log($"Collected: {ingredient.name}");
         }
-        
+
         // Update UI progress immediately
         if (recipeUIManager != null)
             recipeUIManager.UpdateRecipeProgress();
@@ -238,7 +238,7 @@ public class GameManager : MonoBehaviour
             int minutes = Mathf.FloorToInt(timeRemaining / 60f);
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"{minutes}:{seconds:D2}";
-            if(timeRemaining <= 10f)
+            if (timeRemaining <= 10f)
                 timerText.color = Color.red;
         }
 
@@ -409,6 +409,12 @@ public class GameManager : MonoBehaviour
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
 
+    public void AddTimePenalty(float seconds)
+    {
+        if (!isGameActive) return;
+        timeRemaining = Mathf.Max(0f, timeRemaining - seconds);
+    }
+
     // End scene can use this to read compounded time by recipe and scene.
     public static Dictionary<string, Dictionary<string, float>> GetCombinedRecipeTimeByScene()
     {
@@ -445,8 +451,8 @@ public class GameManager : MonoBehaviour
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
-         if (npcManager != null)
-             npcManager.ShowGameOver(reason);
+        if (npcManager != null)
+            npcManager.ShowGameOver(reason);
 
         if (currentRecipe != null)
         {
@@ -459,7 +465,7 @@ public class GameManager : MonoBehaviour
             AddRecipeSceneTime(currentRecipe.name, sceneName, recipeTimeTaken);
         }
 
-        for(int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
+        for (int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
         {
             string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
             string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
