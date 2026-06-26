@@ -17,6 +17,13 @@ public class GameManager : MonoBehaviour
     private Recipe recipeToShowAfterSequence;
     private float completionStageTimer = 0f;
     private int completionStage = 0;
+    private float recipeStartElapsedSceneTime = 0f;
+    private string recipeStartSceneName = "";
+
+    // Compounded time data that survives scene loads.
+    // Key: recipe name -> (scene name -> combined time in seconds)
+    private static readonly Dictionary<string, Dictionary<string, float>> combinedRecipeTimeByScene =
+        new Dictionary<string, Dictionary<string, float>>();
 
     [Header("Completion Sequence")]
     [SerializeField] private RectTransform conveyorBeltImage;
@@ -121,7 +128,11 @@ public class GameManager : MonoBehaviour
     private void ShowCurrentRecipe()
     {
         if (recipeQueue.Count > 0)
+        {
             currentRecipe = recipeQueue[0];
+            recipeStartElapsedSceneTime = gameDuration - timeRemaining;
+            recipeStartSceneName = SceneManager.GetActiveScene().name;
+        }
         else
         {
             currentRecipe = null;
@@ -192,6 +203,20 @@ public class GameManager : MonoBehaviour
 
     private void CompleteRecipe(Recipe recipe)
     {
+        float currentElapsedSceneTime = gameDuration - timeRemaining;
+        float recipeTimeTaken = Mathf.Max(0f, currentElapsedSceneTime - recipeStartElapsedSceneTime);
+        string sceneName = string.IsNullOrEmpty(recipeStartSceneName)
+            ? SceneManager.GetActiveScene().name
+            : recipeStartSceneName;
+
+        if (!combinedRecipeTimeByScene.ContainsKey(recipe.name))
+            combinedRecipeTimeByScene[recipe.name] = new Dictionary<string, float>();
+
+        if (!combinedRecipeTimeByScene[recipe.name].ContainsKey(sceneName))
+            combinedRecipeTimeByScene[recipe.name][sceneName] = 0f;
+
+        combinedRecipeTimeByScene[recipe.name][sceneName] += recipeTimeTaken;
+
         // Remove ingredients used for this recipe
         foreach (var ingredient in recipe.requiredIngredients)
         {
@@ -200,7 +225,7 @@ public class GameManager : MonoBehaviour
 
         // Add score
         score += recipe.points;
-        Debug.Log($"Recipe Completed: {recipe.name} | Score: {score}");
+        Debug.Log($"Recipe Completed: {recipe.name} | Score: {score} | Time: {recipeTimeTaken:F2}s | Scene: {sceneName}");
 
         // Show NPC reaction
         if (npcManager != null)
@@ -389,6 +414,21 @@ public class GameManager : MonoBehaviour
     public List<Recipe> GetActiveRecipes() => new List<Recipe>(recipeQueue);
 
     public List<Ingredient> GetCollectedIngredients() => new List<Ingredient>(collectedIngredients);
+
+    // End scene can use this to read compounded time by recipe and scene.
+    public static Dictionary<string, Dictionary<string, float>> GetCombinedRecipeTimeByScene()
+    {
+        var copy = new Dictionary<string, Dictionary<string, float>>();
+        foreach (var recipeEntry in combinedRecipeTimeByScene)
+            copy[recipeEntry.Key] = new Dictionary<string, float>(recipeEntry.Value);
+        return copy;
+    }
+
+    // Optional: call at the start of a new game session.
+    public static void ResetCombinedRecipeTimeData()
+    {
+        combinedRecipeTimeByScene.Clear();
+    }
 
     private void EndGame(string reason = "Time's up!")
     {
