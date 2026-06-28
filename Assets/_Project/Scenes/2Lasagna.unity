@@ -4009,13 +4009,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdbde3f8e1e02f64a806cc46332abf74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorBelt
-  beltSpeed: 450
-  spawnRate: 1.5
-  spawnPosition: {x: -100, y: 100, z: 0}
-  despawnPosition: {x: 2000, y: 100, z: 0}
+  spawnRate: 0.8
   uiBeltContainer: {fileID: 1785797395}
-  uiMoveSpeed: 450
-  extraIngredientChance: 0.3
+  uiMoveSpeed: 200
+  extraIngredientChance: 0.65
 --- !u!1 &1851932527
 GameObject:
   m_ObjectHideFlags: 0

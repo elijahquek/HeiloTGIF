@@ -5,10 +5,10 @@ using UnityEngine.EventSystems;
 
 public class ConveyorBelt : MonoBehaviour
 {
-    [SerializeField] private float beltSpeed = 5f;
+    //[SerializeField] private float beltSpeed = 5f;
     [SerializeField] private float spawnRate = 1f;
-    [SerializeField] private Vector3 spawnPosition;
-    [SerializeField] private Vector3 despawnPosition;
+    //[SerializeField] private Vector3 spawnPosition;
+    //[SerializeField] private Vector3 despawnPosition;
     // Optional UI container to spawn UI items (so items appear above UI panels)
     [Header("UI Mode (optional)")]
     [SerializeField] private RectTransform uiBeltContainer;
