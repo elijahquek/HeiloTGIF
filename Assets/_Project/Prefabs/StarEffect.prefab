@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15ee433952b389b4c94c76b09dc54789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoNativeSize
-  sizeMultiplier: 0.5
+  sizeMultiplier: 1
 --- !u!114 &1926400279561031508
 MonoBehaviour:
   m_ObjectHideFlags: 0

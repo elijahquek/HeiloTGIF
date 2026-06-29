@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,7 +11,16 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
     private Color originalColor;
     
     [SerializeField] private GameObject poofPrefab;
+    [SerializeField] private RectTransform potLidRect;
+    [SerializeField] private RectTransform potRect;
+    [SerializeField] private GameObject smokePrefab;
+    [SerializeField] private GameObject starPrefab;
+    [SerializeField] private Vector2 smokeOffsetFromLid = new Vector2(40f, 0f);
+    [SerializeField] private float lidShakeDuration = 0.2f;
+    [SerializeField] private float lidShakeStrength = 12f;
+
     private Canvas parentCanvas;
+    private Coroutine lidShakeCoroutine;
 
     private void Awake()
     {
@@ -55,7 +65,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
         }
 
         Destroy(droppedItem.gameObject);
-        //SpawnPoofEffect(droppedItem);
+        PlaySuccessEffects();
 
         return true;
     }
@@ -115,5 +125,95 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
             if (poofRT != null)
                 poofRT.localScale = Vector3.one * 15f;
         }
+    }
+
+    private void PlaySuccessEffects()
+    {
+        TriggerLidShake();
+
+        Transform effectParent = GetEffectParent();
+        if (effectParent == null)
+            return;
+
+        SpawnUIEffect(smokePrefab, effectParent, GetSmokeSpawnPosition());
+        SpawnUIEffect(starPrefab, effectParent, GetPotCenterPosition());
+    }
+
+    private Transform GetEffectParent()
+    {
+        if (potLidRect != null && potLidRect.parent != null)
+            return potLidRect.parent;
+
+        return transform.parent != null ? transform.parent : transform;
+    }
+
+    private Vector3 GetPotCenterPosition()
+    {
+        RectTransform temp = potRect != null ? potRect : GetComponent<RectTransform>();
+        return temp.TransformPoint(temp.rect.center);
+    }
+
+    private Vector3 GetSmokeSpawnPosition()
+    {
+        if (potLidRect == null)
+            return GetPotCenterPosition();
+
+        Vector3 lidRightCenter = potLidRect.TransformPoint(new Vector3(potLidRect.rect.xMax, potLidRect.rect.center.y, 0f));
+        return lidRightCenter + (potLidRect.right * smokeOffsetFromLid.x) + (potLidRect.up * smokeOffsetFromLid.y);
+    }
+
+    private void SpawnUIEffect(GameObject effectPrefab, Transform effectParent, Vector3 worldPosition)
+    {
+        if (effectPrefab == null || effectParent == null)
+            return;
+
+        GameObject effectInstance = Instantiate(effectPrefab, effectParent, false);
+        RectTransform effectRect = effectInstance.GetComponent<RectTransform>();
+        RectTransform parentRect = effectParent as RectTransform;
+
+        if (effectRect != null && parentRect != null)
+        {
+            Camera cam = parentCanvas != null && parentCanvas.worldCamera != null ? parentCanvas.worldCamera : Camera.main;
+            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, worldPosition);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, screenPoint, cam, out Vector2 localPoint);
+            effectRect.anchoredPosition = localPoint;
+        }
+        else
+        {
+            effectInstance.transform.position = worldPosition;
+        }
+    }
+
+    private void TriggerLidShake()
+    {
+        if (potLidRect == null)
+            return;
+
+        if (lidShakeCoroutine != null)
+            StopCoroutine(lidShakeCoroutine);
+
+        lidShakeCoroutine = StartCoroutine(ShakeLidRoutine());
+    }
+
+    private IEnumerator ShakeLidRoutine()
+    {
+        Vector2 originalAnchoredPosition = potLidRect.anchoredPosition;
+        float elapsed = 0f;
+
+        while (elapsed < lidShakeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float normalizedTime = Mathf.Clamp01(elapsed / lidShakeDuration);
+            float falloff = 1f - normalizedTime;
+
+            float offsetX = Random.Range(-1f, 1f) * lidShakeStrength * falloff;
+            float offsetY = Random.Range(-1f, 1f) * (lidShakeStrength * 0.35f) * falloff;
+            potLidRect.anchoredPosition = originalAnchoredPosition + new Vector2(offsetX, offsetY);
+
+            yield return null;
+        }
+
+        potLidRect.anchoredPosition = originalAnchoredPosition;
+        lidShakeCoroutine = null;
     }
 }

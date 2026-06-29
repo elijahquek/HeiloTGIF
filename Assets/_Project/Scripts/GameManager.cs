@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float sequenceDuration = 1.0f;
     [SerializeField] private float revealDuration = 0.8f;
     [SerializeField] private float revealStartScale = 0.2f;
+    [SerializeField] private float completionSequenceStartDelay = 0.5f;
     [SerializeField] private float nextLevelDelay = 1.0f;
     [SerializeField] private GameObject VFXDishReveal1;
     [SerializeField] private GameObject VFXDishReveal2;
@@ -228,6 +229,15 @@ public class GameManager : MonoBehaviour
         // Remove recipe from queue and start the completion sequence.
         recipeQueue.RemoveAt(0);
         recipeToShowAfterSequence = recipeQueue.Count > 0 ? recipeQueue[0] : null;
+        
+        StartCoroutine(StartRecipeCompletionSequenceAfterDelay());
+    }
+
+    private System.Collections.IEnumerator StartRecipeCompletionSequenceAfterDelay()
+    {
+        if (completionSequenceStartDelay > 0f)
+            yield return new WaitForSeconds(completionSequenceStartDelay);
+
         StartRecipeCompletionSequence();
     }
 
