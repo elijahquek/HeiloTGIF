@@ -55,7 +55,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
         }
 
         Destroy(droppedItem.gameObject);
-        SpawnPoofEffect(droppedItem);
+        //SpawnPoofEffect(droppedItem);
 
         return true;
     }

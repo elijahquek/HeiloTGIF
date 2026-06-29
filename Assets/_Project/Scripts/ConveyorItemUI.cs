@@ -80,11 +80,10 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
         }
         else
         {
+            SpawnPoofEffect();
             // If not dropped on a valid drop zone, you can implement logic to return it to the conveyor belt or destroy it
             Destroy(gameObject);
         }
-
-        SpawnPoofEffect();
     }
 
     private void SpawnPoofEffect()
