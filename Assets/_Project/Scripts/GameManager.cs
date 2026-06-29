@@ -250,6 +250,8 @@ public class GameManager : MonoBehaviour
             timerText.text = $"{minutes}:{seconds:D2}";
             if (timeRemaining <= 10f)
                 timerText.color = Color.red;
+            else if(timeRemaining <= 30f)
+                timerText.color = new Color(1f, 0.65f, 0f); // Orange
         }
 
         if (scoreText != null)
