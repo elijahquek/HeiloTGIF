@@ -1,28 +1,55 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LeaderboardUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Transform rowContainer;       // Content object inside the ScrollRect
+    [SerializeField] private Transform rowContainer;       // Parent object the rows are spawned into
     [SerializeField] private LeaderboardRow rowPrefab;     // Prefab with a LeaderboardRow component
-    [SerializeField] private GameObject scrollRect;        // The ScrollRect GameObject
     [SerializeField] private GameObject loadingIndicator;  // "Loading..." shown while fetching
     [SerializeField] private TMP_Text emptyMessage;        // "No scores yet!" shown if empty
 
+    [Header("Navigation")]
+    [SerializeField] private Button closeButton;           // X button — returns to MainMenu
+    [SerializeField] private SceneTransition sceneTransition;
+
+    [Header("Row Backgrounds")]
+    [SerializeField] private Sprite rowBgRank1;   // image for 1st place
+    [SerializeField] private Sprite rowBgRank2;   // image for 2nd place
+    [SerializeField] private Sprite rowBgRank3;   // image for 3rd place
+    [SerializeField] private Sprite rowBgDefault; // image for ranks 4-10
+
+    [Header("Avatars")]
+    [Tooltip("Optional sprites indexed by rank (element 0 = rank 1). Leave slots empty to hide avatars.")]
+    [SerializeField] private Sprite[] avatarSprites;
+
     private readonly List<LeaderboardRow> spawnedRows = new();
+
+    private void Start()
+    {
+        if (closeButton != null)
+            closeButton.onClick.AddListener(Close);
+    }
 
     private void OnEnable()
     {
         Refresh();
     }
 
+    private void Close()
+    {
+        if (sceneTransition != null)
+            sceneTransition.TransitionToScene("MainMenu");
+        else
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+    }
+
     public void Refresh()
     {
         ClearRows();
 
-        if (scrollRect != null) scrollRect.SetActive(false);
         if (loadingIndicator != null) loadingIndicator.SetActive(true);
         if (emptyMessage != null) emptyMessage.gameObject.SetActive(false);
 
@@ -39,12 +66,23 @@ public class LeaderboardUI : MonoBehaviour
             return;
         }
 
-        if (scrollRect != null) scrollRect.SetActive(true);
-
         foreach (var entry in entries)
         {
             LeaderboardRow row = Instantiate(rowPrefab, rowContainer);
-            row.SetData(entry.rank, entry.username, entry.time);
+
+            Sprite rowBg = entry.rank switch
+            {
+                1 => rowBgRank1,
+                2 => rowBgRank2,
+                3 => rowBgRank3,
+                _ => rowBgDefault
+            };
+
+            Sprite avatar = (avatarSprites != null && entry.rank - 1 < avatarSprites.Length)
+                ? avatarSprites[entry.rank - 1]
+                : null;
+
+            row.SetData(entry.rank, entry.username, entry.time, rowBg, avatar);
             spawnedRows.Add(row);
         }
     }

@@ -1,20 +1,38 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField]
-    private Button playGameButton;
+    [Header("Buttons")]
+    [SerializeField] private Button tapToStartArea;   // Transparent full-screen button behind everything
+    [SerializeField] private Button leaderboardButton; // Top-left button
+
+    [Header("Transition")]
+    [SerializeField] private SceneTransition sceneTransition;
+
+    private bool _transitioning;
 
     void Start()
     {
-        playGameButton.onClick.AddListener(PlayGame);
+        if (tapToStartArea != null)
+            tapToStartArea.onClick.AddListener(StartGame);
+
+        if (leaderboardButton != null)
+            leaderboardButton.onClick.AddListener(GoToLeaderboard);
     }
 
-    void PlayGame()
+    void StartGame()
     {
-        GameManager.ResetCombinedRecipeTimeData();
-        SceneManager.LoadScene("1Onigiri");
+        if (_transitioning) return;
+        _transitioning = true;
+        sceneTransition.TransitionToScene("1Onigiri",
+            onBeforeLoad: GameManager.ResetCombinedRecipeTimeData);
+    }
+
+    void GoToLeaderboard()
+    {
+        if (_transitioning) return;
+        _transitioning = true;
+        sceneTransition.TransitionToScene("Leaderboard");
     }
 }
