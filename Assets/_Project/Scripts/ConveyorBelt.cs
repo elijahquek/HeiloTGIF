@@ -26,6 +26,7 @@ public class ConveyorBelt : MonoBehaviour
     private Ingredient[] extraIngredients;
     private int nextIngredientIndex = 0;
     private Recipe currentRecipe;
+    private Ingredient[] currentRecipeSpawnOrder;
     private float beltSegmentWidth = 0f;
 
     private void Start()
@@ -35,6 +36,8 @@ public class ConveyorBelt : MonoBehaviour
         if (database != null)
         {
             extraIngredients = database.GetExtraIngredients().ToArray();
+            currentRecipe = GameManager.Instance.CurrentRecipe;
+            currentRecipeSpawnOrder = CreateShuffledIngredientOrder(currentRecipe);
         }
 
         InitializeBeltLoop();
@@ -102,7 +105,7 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         Ingredient ingredient = null;
-        if (currentRecipe != null && currentRecipe.requiredIngredients != null && currentRecipe.requiredIngredients.Length > 0)
+        if (currentRecipe != null && currentRecipeSpawnOrder != null && currentRecipeSpawnOrder.Length > 0)
         {
             bool spawnExtra = Random.value < extraIngredientChance && extraIngredients != null && extraIngredients.Length > 0;
             if (spawnExtra)
@@ -112,8 +115,8 @@ public class ConveyorBelt : MonoBehaviour
 
             if (ingredient == null)
             {
-                ingredient = currentRecipe.requiredIngredients[nextIngredientIndex];
-                nextIngredientIndex = (nextIngredientIndex + 1) % currentRecipe.requiredIngredients.Length;
+                ingredient = currentRecipeSpawnOrder[nextIngredientIndex];
+                nextIngredientIndex = (nextIngredientIndex + 1) % currentRecipeSpawnOrder.Length;
             }
         }
         else if (extraIngredients != null && extraIngredients.Length > 0)
@@ -158,6 +161,23 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         activeUIItems.Clear();
+    }
+
+    private Ingredient[] CreateShuffledIngredientOrder(Recipe recipe)
+    {
+        if (recipe == null || recipe.requiredIngredients == null || recipe.requiredIngredients.Length == 0)
+            return null;
+
+        Ingredient[] shuffledIngredients = (Ingredient[])recipe.requiredIngredients.Clone();
+        for (int i = shuffledIngredients.Length - 1; i > 0; i--)
+        {
+            int swapIndex = Random.Range(0, i + 1);
+            Ingredient temp = shuffledIngredients[i];
+            shuffledIngredients[i] = shuffledIngredients[swapIndex];
+            shuffledIngredients[swapIndex] = temp;
+        }
+
+        return shuffledIngredients;
     }
 
     private void InitializeBeltLoop()

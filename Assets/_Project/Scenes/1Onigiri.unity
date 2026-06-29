@@ -3874,7 +3874,7 @@ MonoBehaviour:
   spawnRate: 0.8
   uiBeltContainer: {fileID: 1785797395}
   uiMoveSpeed: 200
-  extraIngredientChance: 0.65
+  extraIngredientChance: 0.5
   beltImageA: {fileID: 1671890580}
   beltImageB: {fileID: 1725171505}
   beltScrollSpeed: 250
