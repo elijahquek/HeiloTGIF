@@ -44,8 +44,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float revealStartScale = 0.2f;
     [SerializeField] private float completionSequenceStartDelay = 0.5f;
     [SerializeField] private float nextLevelDelay = 1.0f;
+    [SerializeField] private float completionScreenDelay = 1.0f;
     [SerializeField] private GameObject VFXDishReveal1;
     [SerializeField] private GameObject VFXDishReveal2;
+    [SerializeField] private GameObject IncompletePanel;
+    [SerializeField] private GameObject CompletePanel;
+    [SerializeField] private TextMeshProUGUI CompletePanelTimeTakenText;
 
     private Vector2 beltStartPosition;
     private Vector2 beltStartPosition2;
@@ -394,9 +398,18 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Recipe completion sequence finished.");
 
+        StartCoroutine(ShowLevelCompletionScreen());
+    }
+    private System.Collections.IEnumerator ShowLevelCompletionScreen()
+    {
+        yield return new WaitForSeconds(completionScreenDelay);
+        if (CompletePanel != null && CompletePanelTimeTakenText != null)
+        {
+            CompletePanel.SetActive(true);
+            CompletePanelTimeTakenText.text = $"{gameDuration - timeRemaining:F2}s";
+        }
         StartCoroutine(LoadNextLevelAfterDelay());
     }
-
     private System.Collections.IEnumerator LoadNextLevelAfterDelay()
     {
         yield return new WaitForSeconds(nextLevelDelay);
@@ -493,6 +506,11 @@ public class GameManager : MonoBehaviour
             string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
             string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
             AddRecipeSceneTime(temp, temp, gameDuration);
+        }
+
+        if (IncompletePanel != null)
+        {
+            IncompletePanel.SetActive(true);
         }
 
         StartCoroutine(LoadNextEndLevelAfterDelay());
