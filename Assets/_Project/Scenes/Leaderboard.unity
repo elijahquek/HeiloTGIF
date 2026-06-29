@@ -245,7 +245,7 @@ MonoBehaviour:
   rowBgRank2: {fileID: 21300000, guid: ea944cbd40de4cd4bb2db69ca6c5ca8f, type: 3}
   rowBgRank3: {fileID: 21300000, guid: cbdce78c520a2bf4a85beecdaed9599f, type: 3}
   rowBgDefault: {fileID: 21300000, guid: d9d8ab0016d66764caf94912691e175a, type: 3}
-  avatarSprites:
+  characterSprites:
   - {fileID: 21300000, guid: 362d02c62f953f347b24e1559d10a5bc, type: 3}
   - {fileID: 21300000, guid: ebe72661e1075d741977c6976c7f540f, type: 3}
   - {fileID: 21300000, guid: 2865e42054b54754eb7fcec7882dda70, type: 3}

@@ -21,9 +21,9 @@ public class LeaderboardUI : MonoBehaviour
     [SerializeField] private Sprite rowBgRank3;   // image for 3rd place
     [SerializeField] private Sprite rowBgDefault; // image for ranks 4-10
 
-    [Header("Avatars")]
-    [Tooltip("Optional sprites indexed by rank (element 0 = rank 1). Leave slots empty to hide avatars.")]
-    [SerializeField] private Sprite[] avatarSprites;
+    [Header("Characters")]
+    [Tooltip("Sprites indexed by characterIndex (matches the order in EndScreenUI.characterSprites).")]
+    [SerializeField] private Sprite[] characterSprites;
 
     private readonly List<LeaderboardRow> spawnedRows = new();
 
@@ -78,8 +78,8 @@ public class LeaderboardUI : MonoBehaviour
                 _ => rowBgDefault
             };
 
-            Sprite avatar = (avatarSprites != null && entry.rank - 1 < avatarSprites.Length)
-                ? avatarSprites[entry.rank - 1]
+            Sprite avatar = (characterSprites != null && entry.characterIndex < characterSprites.Length)
+                ? characterSprites[entry.characterIndex]
                 : null;
 
             row.SetData(entry.rank, entry.username, entry.time, rowBg, avatar);
