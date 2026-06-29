@@ -67,6 +67,16 @@ public class LocalLeaderboard : MonoBehaviour
         File.WriteAllText(SavePath, JsonUtility.ToJson(data));
     }
 
+    private const int TopCount = 10;
+
+    /// <summary>Returns true if <paramref name="time"/> would place in the top 10.</summary>
+    public bool WouldQualify(float time)
+    {
+        SaveData data = Load();
+        var sorted = data.scores.OrderBy(p => p.time).ToList();
+        return sorted.Count < TopCount || time < sorted[TopCount - 1].time;
+    }
+
     public void FetchLeaderboard(Action<List<LeaderboardEntry>> onComplete = null)
     {
         SaveData data = Load();

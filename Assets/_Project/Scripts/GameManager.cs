@@ -387,12 +387,38 @@ public class GameManager : MonoBehaviour
 
         if (nextIndex < SceneManager.sceneCountInBuildSettings)
         {
+            string nextName = System.IO.Path.GetFileNameWithoutExtension(
+                SceneUtility.GetScenePathByBuildIndex(nextIndex));
+
+            // If the next scene is an end state we've finished all game levels
+            if (nextName == "EndScreen" || nextName == "LoseScreen")
+            {
+                NavigateToEndState();
+                return;
+            }
+
             SceneManager.LoadScene(nextIndex);
         }
         else
         {
-            Debug.Log("No next level found in build settings.");
+            NavigateToEndState();
         }
+    }
+
+    private void NavigateToEndState()
+    {
+        bool qualifies = LocalLeaderboard.Instance.WouldQualify(GetTotalTime());
+        SceneManager.LoadScene(qualifies ? "EndScreen" : "LoseScreen");
+    }
+
+    /// <summary>Sum of all recipe times recorded across every game scene.</summary>
+    public static float GetTotalTime()
+    {
+        float total = 0f;
+        foreach (var recipeEntry in combinedRecipeTimeByScene.Values)
+            foreach (var sceneTime in recipeEntry.Values)
+                total += sceneTime;
+        return total;
     }
 
     public bool IsCompletionSequenceActive => completionSequenceActive;
@@ -465,13 +491,6 @@ public class GameManager : MonoBehaviour
             AddRecipeSceneTime(currentRecipe.name, sceneName, recipeTimeTaken);
         }
 
-        for (int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
-        {
-            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
-            string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
-            AddRecipeSceneTime(temp, temp, gameDuration);
-        }
-
         StartCoroutine(LoadNextEndLevelAfterDelay());
     }
 
@@ -482,7 +501,8 @@ public class GameManager : MonoBehaviour
     }
     private void LoadEndLevel()
     {
-        SceneManager.LoadScene(SceneManager.sceneCountInBuildSettings - 1);
+        // Time ran out — always a loss
+        SceneManager.LoadScene("LoseScreen");
     }
     public bool IsGameActive => isGameActive;
 }
