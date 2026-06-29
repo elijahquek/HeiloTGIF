@@ -1754,7 +1754,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1895, y: 0}
+  m_AnchoredPosition: {x: 2000, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &843224524
@@ -1960,6 +1960,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameDuration: 60
   conveyorBeltImage: {fileID: 1671890580}
+  conveyorBeltImage2: {fileID: 843224523}
   conveyorExitDistance: -500
   translateTarget: {fileID: 555267995}
   translateDistanceX: 1500
@@ -4090,6 +4091,10 @@ MonoBehaviour:
   uiBeltContainer: {fileID: 1785797395}
   uiMoveSpeed: 200
   extraIngredientChance: 0.65
+  beltImageA: {fileID: 1671890580}
+  beltImageB: {fileID: 843224523}
+  beltScrollSpeed: 250
+  initializeBeltOffscreenRight: 1
 --- !u!1 &1851932527
 GameObject:
   m_ObjectHideFlags: 0

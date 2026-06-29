@@ -119,50 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &82776249
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 82776251}
-  - component: {fileID: 82776250}
-  m_Layer: 0
-  m_Name: Player
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &82776250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82776249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 571b3278bf3178d48aabaf277af440f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
---- !u!4 &82776251
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82776249}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.7554, y: 1.39338, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &100638538
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,6 +1922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameDuration: 60
   conveyorBeltImage: {fileID: 1671890580}
+  conveyorBeltImage2: {fileID: 1725171505}
   conveyorExitDistance: -500
   translateTarget: {fileID: 1249922992}
   translateDistanceX: 1500
@@ -3522,7 +3479,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1902, y: 0}
+  m_AnchoredPosition: {x: 2000, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1725171506
@@ -3918,6 +3875,10 @@ MonoBehaviour:
   uiBeltContainer: {fileID: 1785797395}
   uiMoveSpeed: 200
   extraIngredientChance: 0.65
+  beltImageA: {fileID: 1671890580}
+  beltImageB: {fileID: 1725171505}
+  beltScrollSpeed: 250
+  initializeBeltOffscreenRight: 1
 --- !u!1 &1792165635
 GameObject:
   m_ObjectHideFlags: 0
@@ -5256,7 +5217,6 @@ SceneRoots:
   - {fileID: 1875041100}
   - {fileID: 398572565}
   - {fileID: 909576569}
-  - {fileID: 82776251}
   - {fileID: 388758107}
   - {fileID: 777119611}
   - {fileID: 353585081}

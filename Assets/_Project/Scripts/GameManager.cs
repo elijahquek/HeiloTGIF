@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Completion Sequence")]
     [SerializeField] private RectTransform conveyorBeltImage;
+    [SerializeField] private RectTransform conveyorBeltImage2;
     [SerializeField] private float conveyorExitDistance = 1200f;
     [SerializeField] private RectTransform translateTarget;
     [SerializeField] private float translateDistanceX = 1500f;
@@ -47,7 +48,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject VFXDishReveal2;
 
     private Vector2 beltStartPosition;
+    private Vector2 beltStartPosition2;
     private Vector2 beltTargetPosition;
+    private Vector2 beltTargetPosition2;
     private Vector2 translateStartPosition;
     private Vector2 translateTargetPosition;
     private Vector3 domeLidStartRotation;
@@ -285,6 +288,11 @@ public class GameManager : MonoBehaviour
             beltStartPosition = conveyorBeltImage.anchoredPosition;
             beltTargetPosition = beltStartPosition + new Vector2(0f, conveyorExitDistance);
         }
+        if (conveyorBeltImage2 != null)
+        {
+            beltStartPosition2 = conveyorBeltImage2.anchoredPosition;
+            beltTargetPosition2 = beltStartPosition2 + new Vector2(0f, conveyorExitDistance);
+        }
 
         if (translateTarget != null)
         {
@@ -326,6 +334,9 @@ public class GameManager : MonoBehaviour
 
             if (conveyorBeltImage != null)
                 conveyorBeltImage.anchoredPosition = Vector2.Lerp(beltStartPosition, beltTargetPosition, eased);
+
+            if (conveyorBeltImage2 != null)
+                conveyorBeltImage2.anchoredPosition = Vector2.Lerp(beltStartPosition2, beltTargetPosition2, eased);
 
             if (translateTarget != null)
                 translateTarget.anchoredPosition = Vector2.Lerp(translateStartPosition, translateTargetPosition, eased);
