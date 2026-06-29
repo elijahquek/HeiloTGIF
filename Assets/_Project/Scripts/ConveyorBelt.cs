@@ -120,8 +120,8 @@ public class ConveyorBelt : MonoBehaviour
             uiGO.transform.SetParent(uiBeltContainer, false);
 
             RectTransform rt = uiGO.GetComponent<RectTransform>();
-            // Start slightly off the left edge
-            float startX = -uiBeltContainer.rect.width * 0.5f - 50f;
+            // Start slightly off the right edge
+            float startX = uiBeltContainer.rect.width * 0.5f + 50f;
             rt.anchoredPosition = new Vector2(startX, 50f);
 
             UnityEngine.UI.Image img = uiGO.GetComponent<UnityEngine.UI.Image>();

@@ -40,7 +40,7 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
     {
         if (rect == null) return;
         if (isDragging) return; // Don't move if currently being dragged
-        rect.anchoredPosition += new Vector2(distancePixels, 0f);
+        rect.anchoredPosition -= new Vector2(distancePixels, 0f);
     }
 
     public Ingredient GetIngredient() => ingredient;
