@@ -943,15 +943,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
   m_Padding:
-    m_Left: 25
-    m_Right: 25
-    m_Top: 90
+    m_Left: 0
+    m_Right: 0
+    m_Top: 20
     m_Bottom: 20
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 70, y: 70}
-  m_Spacing: {x: 23.3, y: 150}
+  m_CellSize: {x: 100, y: 145}
+  m_Spacing: {x: 1, y: 90}
   m_Constraint: 1
   m_ConstraintCount: 4
 --- !u!1 &555267994
