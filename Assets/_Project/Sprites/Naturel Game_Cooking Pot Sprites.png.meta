@@ -1,0 +1,565 @@
+fileFormatVersion: 2
+guid: 8718819b2515b4c4088bbb0a369aed72
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_0
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 1768
+        width: 162
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 517dcbb60d1e17548bdff2393d2a6566
+      internalID: 1398118050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_1
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1768
+        width: 179
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 010374360053df74c8769a2698b98e00
+      internalID: 1006677221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_2
+      rect:
+        serializedVersion: 2
+        x: 2522
+        y: 1768
+        width: 226
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 748de4bf8818a244ea5c45e911e450e1
+      internalID: 262104852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_3
+      rect:
+        serializedVersion: 2
+        x: 3561
+        y: 1768
+        width: 295
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd736232464768c488830d99c1d5bf36
+      internalID: -506907689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_4
+      rect:
+        serializedVersion: 2
+        x: 4660
+        y: 1768
+        width: 292
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6aacf0b2bcc506419d07ded509c93bc
+      internalID: 353421785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_5
+      rect:
+        serializedVersion: 2
+        x: 5776
+        y: 1768
+        width: 352
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b93fdaf166676a4a8fcccb4bf71ea0d
+      internalID: -2028030348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_6
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1097
+        width: 362
+        height: 262
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed8fc397be40a4b40b655d8f04619679
+      internalID: -1949669787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_7
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1097
+        width: 461
+        height: 282
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a2bd8990bb50fc4fa3be35404dcf358
+      internalID: -2004788076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_8
+      rect:
+        serializedVersion: 2
+        x: 2279
+        y: 1097
+        width: 664
+        height: 355
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9cecb7d1f5f844182306abdfb7be0f
+      internalID: 151808404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_9
+      rect:
+        serializedVersion: 2
+        x: 3256
+        y: 1100
+        width: 783
+        height: 359
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b961d3e6486bf441b496055090604e4
+      internalID: -2118770202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_10
+      rect:
+        serializedVersion: 2
+        x: 4398
+        y: 1097
+        width: 760
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a2dac9e9051da441be088017640befb
+      internalID: 1822337880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_11
+      rect:
+        serializedVersion: 2
+        x: 5487
+        y: 1097
+        width: 853
+        height: 425
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eee8029c05089034fb539f75b8d4f372
+      internalID: -2081048458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_12
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 400
+        width: 577
+        height: 398
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0769e7212e7424a9032a5c3d37309e
+      internalID: -1383506257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_13
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 410
+        width: 495
+        height: 385
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24243129e8aa96f46aa0f9aa41cc0ac2
+      internalID: -1141474322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_14
+      rect:
+        serializedVersion: 2
+        x: 2406
+        y: 411
+        width: 381
+        height: 334
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73a959fbbf26c742b36f0e3a5fb97ac
+      internalID: -1988652046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_15
+      rect:
+        serializedVersion: 2
+        x: 3522
+        y: 451
+        width: 274
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2449f59e287bb4489cd28d0b50946e5
+      internalID: -1380669338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_16
+      rect:
+        serializedVersion: 2
+        x: 4687
+        y: 566
+        width: 162
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff3a56154e7158c46b83e91dff1259ac
+      internalID: -2011559034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naturel Game_Cooking Pot Sprites_17
+      rect:
+        serializedVersion: 2
+        x: 5869
+        y: 535
+        width: 122
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a18b0906408624c834f4461121e3d5
+      internalID: 367917183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b720442962c3dd24d82e284a832f64ae
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Naturel Game_Cooking Pot Sprites_0: 1398118050
+      Naturel Game_Cooking Pot Sprites_1: 1006677221
+      Naturel Game_Cooking Pot Sprites_10: 1822337880
+      Naturel Game_Cooking Pot Sprites_11: -2081048458
+      Naturel Game_Cooking Pot Sprites_12: -1383506257
+      Naturel Game_Cooking Pot Sprites_13: -1141474322
+      Naturel Game_Cooking Pot Sprites_14: -1988652046
+      Naturel Game_Cooking Pot Sprites_15: -1380669338
+      Naturel Game_Cooking Pot Sprites_16: -2011559034
+      Naturel Game_Cooking Pot Sprites_17: 367917183
+      Naturel Game_Cooking Pot Sprites_18: -1536513031
+      Naturel Game_Cooking Pot Sprites_19: 991175683
+      Naturel Game_Cooking Pot Sprites_2: 262104852
+      Naturel Game_Cooking Pot Sprites_20: 911643803
+      Naturel Game_Cooking Pot Sprites_21: -437574246
+      Naturel Game_Cooking Pot Sprites_22: -2084342921
+      Naturel Game_Cooking Pot Sprites_23: 1331147266
+      Naturel Game_Cooking Pot Sprites_3: -506907689
+      Naturel Game_Cooking Pot Sprites_4: 353421785
+      Naturel Game_Cooking Pot Sprites_5: -2028030348
+      Naturel Game_Cooking Pot Sprites_6: -1949669787
+      Naturel Game_Cooking Pot Sprites_7: -2004788076
+      Naturel Game_Cooking Pot Sprites_8: 151808404
+      Naturel Game_Cooking Pot Sprites_9: -2118770202
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

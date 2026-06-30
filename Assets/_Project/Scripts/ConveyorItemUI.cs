@@ -40,7 +40,7 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
     {
         if (rect == null) return;
         if (isDragging) return; // Don't move if currently being dragged
-        rect.anchoredPosition += new Vector2(distancePixels, 0f);
+        rect.anchoredPosition -= new Vector2(distancePixels, 0f);
     }
 
     public Ingredient GetIngredient() => ingredient;
@@ -80,11 +80,10 @@ public class ConveyorItemUI : MonoBehaviour, IDragHandler, IEndDragHandler
         }
         else
         {
+            SpawnPoofEffect();
             // If not dropped on a valid drop zone, you can implement logic to return it to the conveyor belt or destroy it
             Destroy(gameObject);
         }
-
-        SpawnPoofEffect();
     }
 
     private void SpawnPoofEffect()
