@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Completion Sequence")]
     [SerializeField] private RectTransform conveyorBeltImage;
+    [SerializeField] private RectTransform conveyorBeltImage2;
     [SerializeField] private float conveyorExitDistance = 1200f;
     [SerializeField] private RectTransform translateTarget;
     [SerializeField] private float translateDistanceX = 1500f;
@@ -41,12 +42,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float sequenceDuration = 1.0f;
     [SerializeField] private float revealDuration = 0.8f;
     [SerializeField] private float revealStartScale = 0.2f;
+    [SerializeField] private float completionSequenceStartDelay = 0.5f;
     [SerializeField] private float nextLevelDelay = 1.0f;
+    [SerializeField] private float completionScreenDelay = 1.0f;
     [SerializeField] private GameObject VFXDishReveal1;
     [SerializeField] private GameObject VFXDishReveal2;
+    [SerializeField] private GameObject IncompletePanel;
+    [SerializeField] private GameObject CompletePanel;
+    [SerializeField] private TextMeshProUGUI CompletePanelTimeTakenText;
 
     private Vector2 beltStartPosition;
+    private Vector2 beltStartPosition2;
     private Vector2 beltTargetPosition;
+    private Vector2 beltTargetPosition2;
     private Vector2 translateStartPosition;
     private Vector2 translateTargetPosition;
     private Vector3 domeLidStartRotation;
@@ -228,6 +236,15 @@ public class GameManager : MonoBehaviour
         // Remove recipe from queue and start the completion sequence.
         recipeQueue.RemoveAt(0);
         recipeToShowAfterSequence = recipeQueue.Count > 0 ? recipeQueue[0] : null;
+
+        StartCoroutine(StartRecipeCompletionSequenceAfterDelay());
+    }
+
+    private System.Collections.IEnumerator StartRecipeCompletionSequenceAfterDelay()
+    {
+        if (completionSequenceStartDelay > 0f)
+            yield return new WaitForSeconds(completionSequenceStartDelay);
+
         StartRecipeCompletionSequence();
     }
 
@@ -240,6 +257,8 @@ public class GameManager : MonoBehaviour
             timerText.text = $"{minutes}:{seconds:D2}";
             if (timeRemaining <= 10f)
                 timerText.color = Color.red;
+            else if (timeRemaining <= 30f)
+                timerText.color = new Color(1f, 0.65f, 0f); // Orange
         }
 
         if (scoreText != null)
@@ -272,6 +291,11 @@ public class GameManager : MonoBehaviour
         {
             beltStartPosition = conveyorBeltImage.anchoredPosition;
             beltTargetPosition = beltStartPosition + new Vector2(0f, conveyorExitDistance);
+        }
+        if (conveyorBeltImage2 != null)
+        {
+            beltStartPosition2 = conveyorBeltImage2.anchoredPosition;
+            beltTargetPosition2 = beltStartPosition2 + new Vector2(0f, conveyorExitDistance);
         }
 
         if (translateTarget != null)
@@ -314,6 +338,9 @@ public class GameManager : MonoBehaviour
 
             if (conveyorBeltImage != null)
                 conveyorBeltImage.anchoredPosition = Vector2.Lerp(beltStartPosition, beltTargetPosition, eased);
+
+            if (conveyorBeltImage2 != null)
+                conveyorBeltImage2.anchoredPosition = Vector2.Lerp(beltStartPosition2, beltTargetPosition2, eased);
 
             if (translateTarget != null)
                 translateTarget.anchoredPosition = Vector2.Lerp(translateStartPosition, translateTargetPosition, eased);
@@ -371,9 +398,18 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Recipe completion sequence finished.");
 
+        StartCoroutine(ShowLevelCompletionScreen());
+    }
+    private System.Collections.IEnumerator ShowLevelCompletionScreen()
+    {
+        yield return new WaitForSeconds(completionScreenDelay);
+        if (CompletePanel != null && CompletePanelTimeTakenText != null)
+        {
+            CompletePanel.SetActive(true);
+            CompletePanelTimeTakenText.text = $"{gameDuration - timeRemaining:F2}s";
+        }
         StartCoroutine(LoadNextLevelAfterDelay());
     }
-
     private System.Collections.IEnumerator LoadNextLevelAfterDelay()
     {
         yield return new WaitForSeconds(nextLevelDelay);
@@ -489,6 +525,18 @@ public class GameManager : MonoBehaviour
                 : recipeStartSceneName;
 
             AddRecipeSceneTime(currentRecipe.name, sceneName, recipeTimeTaken);
+        }
+
+        // for (int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings - 1; i++)
+        // {
+        //     string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+        //     string temp = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+        //     AddRecipeSceneTime(temp, temp, gameDuration);
+        // }
+
+        if (IncompletePanel != null)
+        {
+            IncompletePanel.SetActive(true);
         }
 
         StartCoroutine(LoadNextEndLevelAfterDelay());

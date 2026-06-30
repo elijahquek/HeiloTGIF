@@ -15,11 +15,19 @@ public class ConveyorBelt : MonoBehaviour
     [SerializeField] private float uiMoveSpeed = 400f; // pixels per second
     [SerializeField][Range(0f, 1f)] private float extraIngredientChance = 0.2f;
 
+    [Header("Belt Loop (optional)")]
+    [SerializeField] private RectTransform beltImageA;
+    [SerializeField] private RectTransform beltImageB;
+    [SerializeField] private float beltScrollSpeed = 200f;
+    [SerializeField] private bool initializeBeltOffscreenRight = true;
+
     private List<ConveyorItemUI> activeUIItems = new List<ConveyorItemUI>();
     private float spawnTimer = 0f;
     private Ingredient[] extraIngredients;
     private int nextIngredientIndex = 0;
     private Recipe currentRecipe;
+    private Ingredient[] currentRecipeSpawnOrder;
+    private float beltSegmentWidth = 0f;
 
     private void Start()
     {
@@ -28,13 +36,20 @@ public class ConveyorBelt : MonoBehaviour
         if (database != null)
         {
             extraIngredients = database.GetExtraIngredients().ToArray();
+            currentRecipe = GameManager.Instance.CurrentRecipe;
+            currentRecipeSpawnOrder = CreateShuffledIngredientOrder(currentRecipe);
         }
+
+        InitializeBeltLoop();
     }
 
     private void Update()
     {
         if (GameManager.Instance == null)
             return;
+
+        if (!GameManager.Instance.IsCompletionSequenceActive && GameManager.Instance.IsGameActive)
+            UpdateBeltLoop(Time.deltaTime);
 
         if (GameManager.Instance.IsCompletionSequenceActive)
         {
@@ -68,7 +83,7 @@ public class ConveyorBelt : MonoBehaviour
                 uiItem.Move(uiMoveSpeed * Time.deltaTime);
 
                 float halfWidth = uiBeltContainer.rect.width * 0.5f;
-                if (uiItem.Rect.anchoredPosition.x > halfWidth + 100f)
+                if (uiItem.Rect.anchoredPosition.x < -halfWidth - 100f)
                 {
                     Destroy(uiItem.gameObject);
                     activeUIItems.RemoveAt(i);
@@ -90,7 +105,7 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         Ingredient ingredient = null;
-        if (currentRecipe != null && currentRecipe.requiredIngredients != null && currentRecipe.requiredIngredients.Length > 0)
+        if (currentRecipe != null && currentRecipeSpawnOrder != null && currentRecipeSpawnOrder.Length > 0)
         {
             bool spawnExtra = Random.value < extraIngredientChance && extraIngredients != null && extraIngredients.Length > 0;
             if (spawnExtra)
@@ -100,8 +115,8 @@ public class ConveyorBelt : MonoBehaviour
 
             if (ingredient == null)
             {
-                ingredient = currentRecipe.requiredIngredients[nextIngredientIndex];
-                nextIngredientIndex = (nextIngredientIndex + 1) % currentRecipe.requiredIngredients.Length;
+                ingredient = currentRecipeSpawnOrder[nextIngredientIndex];
+                nextIngredientIndex = (nextIngredientIndex + 1) % currentRecipeSpawnOrder.Length;
             }
         }
         else if (extraIngredients != null && extraIngredients.Length > 0)
@@ -120,8 +135,8 @@ public class ConveyorBelt : MonoBehaviour
             uiGO.transform.SetParent(uiBeltContainer, false);
 
             RectTransform rt = uiGO.GetComponent<RectTransform>();
-            // Start slightly off the left edge
-            float startX = -uiBeltContainer.rect.width * 0.5f - 50f;
+            // Start slightly off the right edge
+            float startX = uiBeltContainer.rect.width * 0.5f + 50f;
             rt.anchoredPosition = new Vector2(startX, 50f);
 
             UnityEngine.UI.Image img = uiGO.GetComponent<UnityEngine.UI.Image>();
@@ -146,6 +161,82 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         activeUIItems.Clear();
+    }
+
+    private Ingredient[] CreateShuffledIngredientOrder(Recipe recipe)
+    {
+        if (recipe == null || recipe.requiredIngredients == null || recipe.requiredIngredients.Length == 0)
+            return null;
+
+        Ingredient[] shuffledIngredients = (Ingredient[])recipe.requiredIngredients.Clone();
+        for (int i = shuffledIngredients.Length - 1; i > 0; i--)
+        {
+            int swapIndex = Random.Range(0, i + 1);
+            Ingredient temp = shuffledIngredients[i];
+            shuffledIngredients[i] = shuffledIngredients[swapIndex];
+            shuffledIngredients[swapIndex] = temp;
+        }
+
+        return shuffledIngredients;
+    }
+
+    private void InitializeBeltLoop()
+    {
+        if (beltImageA == null || beltImageB == null)
+            return;
+
+        beltSegmentWidth = GetBeltSegmentWidth();
+        if (beltSegmentWidth <= 0f)
+            return;
+
+        Vector2 aPos = beltImageA.anchoredPosition;
+        Vector2 bPos = beltImageB.anchoredPosition;
+
+        // Keep belt A where it is in the scene. Only align belt B so the loop is seamless.
+        if (initializeBeltOffscreenRight)
+            beltImageB.anchoredPosition = new Vector2(aPos.x + beltSegmentWidth, aPos.y);
+        else
+            beltImageB.anchoredPosition = new Vector2(aPos.x - beltSegmentWidth, bPos.y);
+    }
+
+    private float GetBeltSegmentWidth()
+    {
+        if (beltImageA == null)
+            return 0f;
+
+        return beltImageA.rect.width * Mathf.Abs(beltImageA.lossyScale.x);
+    }
+
+    private void UpdateBeltLoop(float deltaTime)
+    {
+        if (beltImageA == null || beltImageB == null)
+            return;
+
+        if (beltSegmentWidth <= 0f)
+            beltSegmentWidth = GetBeltSegmentWidth();
+
+        if (beltSegmentWidth <= 0f)
+            return;
+
+        float moveAmount = beltScrollSpeed * deltaTime;
+        beltImageA.anchoredPosition += Vector2.left * moveAmount;
+        beltImageB.anchoredPosition += Vector2.left * moveAmount;
+
+        RectTransform parentRect = beltImageA.parent as RectTransform;
+        float halfParentWidth = parentRect != null ? parentRect.rect.width * 0.5f : 0f;
+        float offLeftBoundary = -halfParentWidth - beltSegmentWidth * 0.5f;
+
+        if (beltImageA.anchoredPosition.x <= offLeftBoundary)
+        {
+            Vector2 aPos = beltImageA.anchoredPosition;
+            beltImageA.anchoredPosition = new Vector2(beltImageB.anchoredPosition.x + beltSegmentWidth, aPos.y);
+        }
+
+        if (beltImageB.anchoredPosition.x <= offLeftBoundary)
+        {
+            Vector2 bPos = beltImageB.anchoredPosition;
+            beltImageB.anchoredPosition = new Vector2(beltImageA.anchoredPosition.x + beltSegmentWidth, bPos.y);
+        }
     }
 }
 
