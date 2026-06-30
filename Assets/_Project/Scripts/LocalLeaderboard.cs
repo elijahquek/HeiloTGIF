@@ -13,7 +13,7 @@ public class LocalLeaderboard : MonoBehaviour
         {
             if (instance != null) return instance;
 
-            instance = FindObjectOfType<LocalLeaderboard>();
+            instance = FindFirstObjectByType<LocalLeaderboard>();
             if (instance == null)
             {
                 GameObject go = new GameObject("LocalLeaderboard");
@@ -25,6 +25,8 @@ public class LocalLeaderboard : MonoBehaviour
     }
 
     private const int MaxEntries = 30;
+    private const int TopCount = 10;
+
     private string SavePath => Path.Combine(Application.persistentDataPath, "leaderboard.json");
 
     private void Awake()
@@ -39,6 +41,8 @@ public class LocalLeaderboard : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    // ── Data classes ──────────────────────────────────────────────────────────
+
     [System.Serializable]
     private class SaveData
     {
@@ -50,6 +54,7 @@ public class LocalLeaderboard : MonoBehaviour
     {
         public string username;
         public float time;
+        public int characterIndex;
     }
 
     public class LeaderboardEntry
@@ -57,12 +62,60 @@ public class LocalLeaderboard : MonoBehaviour
         public int rank;
         public string username;
         public float time;
+        public bool isPlayerRow; public int characterIndex;
     }
 
-    public void SaveScore(string username, float time)
+    // ── Public API ────────────────────────────────────────────────────────────
+
+    /// <summary>Returns true if <paramref name="time"/> would place in the top 10.</summary>
+    public bool WouldQualify(float time)
     {
         SaveData data = Load();
-        data.scores.Add(new PlayerData { username = username, time = time });
+        var sorted = data.scores.OrderBy(p => p.time).ToList();
+        return sorted.Count < TopCount || time < sorted[TopCount - 1].time;
+    }
+
+    /// <summary>
+    /// Returns a preview of the top-10 list with the player's unsaved entry inserted at their rank.
+    /// The player entry has isPlayerRow = true and an empty username.
+    /// </summary>
+    public List<LeaderboardEntry> GetPreviewWithPlayer(float playerTime)
+    {
+        SaveData data = Load();
+        var existing = data.scores.OrderBy(p => p.time).ToList();
+
+        var preview = new List<LeaderboardEntry>();
+        int existingIdx = 0;
+        bool playerPlaced = false;
+
+        for (int rank = 1; rank <= TopCount; rank++)
+        {
+            bool placePlayerHere = !playerPlaced &&
+                (existingIdx >= existing.Count || playerTime < existing[existingIdx].time);
+
+            if (placePlayerHere)
+            {
+                preview.Add(new LeaderboardEntry { rank = rank, username = "", time = playerTime, isPlayerRow = true });
+                playerPlaced = true;
+            }
+            else if (existingIdx < existing.Count)
+            {
+                var e = existing[existingIdx++];
+                preview.Add(new LeaderboardEntry { rank = rank, username = e.username, time = e.time, characterIndex = e.characterIndex });
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return preview;
+    }
+
+    public void SaveScore(string username, float time, int characterIndex)
+    {
+        SaveData data = Load();
+        data.scores.Add(new PlayerData { username = username, time = time, characterIndex = characterIndex });
         data.scores = data.scores.OrderBy(p => p.time).Take(MaxEntries).ToList();
         File.WriteAllText(SavePath, JsonUtility.ToJson(data));
     }
@@ -73,11 +126,19 @@ public class LocalLeaderboard : MonoBehaviour
 
         var entries = data.scores
             .OrderBy(p => p.time)
-            .Select((p, i) => new LeaderboardEntry { rank = i + 1, username = p.username, time = p.time })
+            .Select((p, i) => new LeaderboardEntry
+            {
+                rank = i + 1,
+                username = p.username,
+                time = p.time,
+                characterIndex = p.characterIndex
+            })
             .ToList();
 
         onComplete?.Invoke(entries);
     }
+
+    // ── Private helpers ───────────────────────────────────────────────────────
 
     private SaveData Load()
     {

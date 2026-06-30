@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/EndScreen.unity
     guid: 2a681086a1d65ca4d9a89ea635369668
+  - enabled: 1
+    path: Assets/_Project/Scenes/LoseScreen.unity
+    guid: 595a652f81057df4dac079ac20793e7d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Leaderboard.unity
+    guid: 16ba1cd7d4d975d4ab9a00ebc1f73162
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

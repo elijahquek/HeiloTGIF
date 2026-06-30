@@ -1,64 +1,162 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class EndScreenUI : MonoBehaviour
 {
-    [Header("Time Display")]
-    [SerializeField] private TMP_Text timeTakenText;
+    [Header("Leaderboard Layout")]
+    [SerializeField] private Transform leftColumnContainer;    // rows 1-5
+    [SerializeField] private Transform rightColumnContainer;   // rows 6-10
+    [SerializeField] private LeaderboardRow rowPrefab;
+    [SerializeField] private float rowHeight = 87.5f;          // overrides prefab default for this screen
 
-    [Header("Name Entry")]
-    [SerializeField] private GameObject inputPanel;
-    [SerializeField] private TMP_InputField nameInputField;
-    [SerializeField] private UnityEngine.UI.Button submitButton;
+    [Header("Row Backgrounds")]
+    [SerializeField] private Sprite rowBgRank1;
+    [SerializeField] private Sprite rowBgRank2;
+    [SerializeField] private Sprite rowBgRank3;
+    [SerializeField] private Sprite rowBgDefault;
 
-    [Header("Leaderboard")]
-    [SerializeField] private GameObject leaderboardPanel;
-    [SerializeField] private LeaderboardUI leaderboardUI;
+    [Header("Character Selection")]
+    [Tooltip("The 5 selectable character sprites, matching the order of characterButtons.")]
+    [SerializeField] private Sprite[] characterSprites;
+    [SerializeField] private Button[] characterButtons;
+    [Tooltip("Optional highlight image on each character button — enabled for the selected one.")]
+    [SerializeField] private Image[] characterButtonHighlights;
+    [Tooltip("Shown in the player row avatar slot before a character is chosen.")]
+    [SerializeField] private Sprite defaultAvatarSprite;
 
-    private float totalTime;
+    [Header("Confirm Button")]
+    [SerializeField] private Button confirmButton;
+    [SerializeField] private Image confirmButtonImage;
+    [SerializeField] private Sprite confirmDefaultSprite;   // shown before conditions are met
+    [SerializeField] private Sprite confirmReadySprite;     // shown when name + character are both set
+
+    [Header("Transition")]
+    [SerializeField] private SceneTransition sceneTransition;
+
+    private LeaderboardRow _playerRow;
+    private int _selectedCharacterIndex;
+    private bool _characterChosen;
+    private bool _confirming;
 
     private void Start()
     {
-        totalTime = CalculateTotalTime();
+        float totalTime = GameManager.GetTotalTime();
 
-        if (timeTakenText != null)
-            timeTakenText.text = $"Your Time: {totalTime:F2}s";
+        // Wire character buttons
+        for (int i = 0; i < characterButtons.Length; i++)
+        {
+            int idx = i;
+            if (characterButtons[i] != null)
+                characterButtons[i].onClick.AddListener(() => SelectCharacter(idx));
+        }
 
-        inputPanel.SetActive(true);
-        leaderboardPanel.SetActive(false);
+        if (confirmButton != null)
+            confirmButton.onClick.AddListener(OnConfirm);
 
-        nameInputField.text = "";
-        nameInputField.ActivateInputField();
+        BuildLeaderboard(totalTime);
 
-        submitButton.onClick.AddListener(OnSubmit);
+        // Initialise confirm button state (nothing chosen yet)
+        UpdateConfirmButton();
     }
 
-    private float CalculateTotalTime()
+    private void BuildLeaderboard(float totalTime)
     {
-        float total = 0f;
-        var data = GameManager.GetCombinedRecipeTimeByScene();
-        foreach (var recipeEntry in data.Values)
-            foreach (var sceneTime in recipeEntry.Values)
-                total += sceneTime;
-        return total;
+        List<LocalLeaderboard.LeaderboardEntry> entries =
+            LocalLeaderboard.Instance.GetPreviewWithPlayer(totalTime);
+
+        foreach (var entry in entries)
+        {
+            Transform column = entry.rank <= 5 ? leftColumnContainer : rightColumnContainer;
+            LeaderboardRow row = Instantiate(rowPrefab, column);
+
+            // Override row height for this screen
+            LayoutElement le = row.GetComponent<LayoutElement>();
+            if (le == null) le = row.gameObject.AddComponent<LayoutElement>();
+            le.preferredHeight = rowHeight;
+
+            Sprite bg = entry.rank switch
+            {
+                1 => rowBgRank1,
+                2 => rowBgRank2,
+                3 => rowBgRank3,
+                _ => rowBgDefault
+            };
+
+            if (entry.isPlayerRow)
+            {
+                row.SetData(entry.rank, "", entry.time, bg);
+                row.SetAsPlayerRow();
+                row.SetAvatar(defaultAvatarSprite);
+                row.AddNameChangedListener(_ => UpdateConfirmButton());
+                _playerRow = row;
+            }
+            else
+            {
+                Sprite charSprite = (characterSprites != null && entry.characterIndex < characterSprites.Length)
+                    ? characterSprites[entry.characterIndex]
+                    : null;
+                row.SetData(entry.rank, entry.username, entry.time, bg, charSprite);
+            }
+        }
     }
 
-    private void OnSubmit()
+    private void SelectCharacter(int index)
     {
-        string username = nameInputField.text.Trim();
+        _selectedCharacterIndex = index;
+        _characterChosen = true;
+
+        // Update button highlights
+        for (int i = 0; i < characterButtonHighlights.Length; i++)
+            if (characterButtonHighlights[i] != null)
+                characterButtonHighlights[i].gameObject.SetActive(i == index);
+
+        // Update the player row avatar immediately
+        _playerRow?.SetAvatar(GetSelectedSprite());
+        UpdateConfirmButton();
+    }
+
+    private void UpdateConfirmButton()
+    {
+        bool ready = _characterChosen && !string.IsNullOrWhiteSpace(_playerRow?.GetPlayerName());
+        if (confirmButtonImage != null)
+            confirmButtonImage.sprite = ready ? confirmReadySprite : confirmDefaultSprite;
+    }
+
+    private Sprite GetSelectedSprite()
+    {
+        if (characterSprites == null || characterSprites.Length == 0) return null;
+        return characterSprites[Mathf.Clamp(_selectedCharacterIndex, 0, characterSprites.Length - 1)];
+    }
+
+    private void OnConfirm()
+    {
+        if (_confirming) return;
+
+        string username = _playerRow != null ? _playerRow.GetPlayerName().Trim() : "";
         if (string.IsNullOrEmpty(username)) return;
 
-        LocalLeaderboard.Instance.SaveScore(username, totalTime);
+        _confirming = true;
 
-        inputPanel.SetActive(false);
-        leaderboardPanel.SetActive(true);
-        leaderboardUI.Refresh();
+        LocalLeaderboard.Instance.SaveScore(username, GameManager.GetTotalTime(), _selectedCharacterIndex);
+        GameManager.ResetCombinedRecipeTimeData();
 
-        submitButton.onClick.RemoveAllListeners();
-        submitButton.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
+        StartCoroutine(ConfirmAndNavigate());
+    }
 
-        var label = submitButton.GetComponentInChildren<TMP_Text>();
-        if (label != null) label.text = "Return to Main Menu";
+    private IEnumerator ConfirmAndNavigate()
+    {
+        if (confirmButtonImage != null && confirmReadySprite != null)
+            confirmButtonImage.sprite = confirmReadySprite;
+
+        yield return new WaitForSeconds(0.5f);
+
+        if (sceneTransition != null)
+            sceneTransition.TransitionToScene("Leaderboard");
+        else
+            SceneManager.LoadScene("Leaderboard");
     }
 }
