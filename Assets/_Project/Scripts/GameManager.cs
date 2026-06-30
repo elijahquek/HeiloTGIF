@@ -73,9 +73,20 @@ public class GameManager : MonoBehaviour
     // UI References
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private Slider timeSlider;
+    [SerializeField] private Image timeFill;
+
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private RecipeUI recipeUIManager;
     [SerializeField] private NPCManager npcManager;
+
+    [Header("Intro Sequence")]
+    [SerializeField] private GameObject introPanel;
+    [SerializeField] private GameObject recipeNameImage;
+    [SerializeField] private GameObject letsGetCookingImage;
+    [SerializeField] private float recipeNameDisplayDuration = 1.5f;
+    [SerializeField] private float letsGetCookingDisplayDuration = 1.5f;
+    [SerializeField] private float slideInDuration = 0.5f;
+    [SerializeField] private float slideOffscreenX = 1200f;
 
     private void Awake()
     {
@@ -88,9 +99,81 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         timeRemaining = gameDuration;
+        //isTimerPaused = true; // pause until intro finishes
+
         LoadRecipeQueue();
         ShowCurrentRecipe();
         UpdateUIDisplay();
+        //StartCoroutine(PlayIntroSequence()); - to use for intro when they give us the image
+
+    }
+
+    private System.Collections.IEnumerator SlideIn(RectTransform rt, float duration)
+    {
+        Vector2 targetPos = rt.anchoredPosition;
+        Vector2 startPos = targetPos + new Vector2(slideOffscreenX, 0f);
+        rt.anchoredPosition = startPos;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            rt.anchoredPosition = Vector2.Lerp(startPos, targetPos, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration)));
+            yield return null;
+        }
+        rt.anchoredPosition = targetPos;
+    }
+
+    private System.Collections.IEnumerator SlideOut(RectTransform rt, float duration)
+    {
+        Vector2 startPos = rt.anchoredPosition;
+        Vector2 targetPos = startPos - new Vector2(slideOffscreenX, 0f);
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            rt.anchoredPosition = Vector2.Lerp(startPos, targetPos, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration)));
+            yield return null;
+        }
+        rt.anchoredPosition = targetPos;
+        rt.gameObject.SetActive(false);
+    }
+
+    private System.Collections.IEnumerator PlayIntroSequence()
+    {
+        if (introPanel != null)
+            introPanel.SetActive(true);
+
+        // Slide in first image
+        if (recipeNameImage != null)
+        {
+            recipeNameImage.SetActive(true);
+            yield return StartCoroutine(SlideIn(recipeNameImage.GetComponent<RectTransform>(), slideInDuration));
+        }
+
+        yield return new WaitForSeconds(recipeNameDisplayDuration);
+
+        // Slide out first + slide in second simultaneously
+        if (recipeNameImage != null)
+            StartCoroutine(SlideOut(recipeNameImage.GetComponent<RectTransform>(), slideInDuration));
+
+        if (letsGetCookingImage != null)
+        {
+            letsGetCookingImage.SetActive(true);
+            yield return StartCoroutine(SlideIn(letsGetCookingImage.GetComponent<RectTransform>(), slideInDuration));
+        }
+
+        yield return new WaitForSeconds(letsGetCookingDisplayDuration);
+
+        // Slide out second image
+        if (letsGetCookingImage != null)
+            yield return StartCoroutine(SlideOut(letsGetCookingImage.GetComponent<RectTransform>(), slideInDuration));
+
+        if (introPanel != null)
+            introPanel.SetActive(false);
+
+        isTimerPaused = false;
     }
 
     private void Update()
@@ -256,9 +339,16 @@ public class GameManager : MonoBehaviour
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"{minutes}:{seconds:D2}";
             if (timeRemaining <= 10f)
+            {
                 timerText.color = Color.red;
+                timeFill.color = Color.red;
+            }
             else if (timeRemaining <= 30f)
+            {
                 timerText.color = new Color(1f, 0.65f, 0f); // Orange
+                timeFill.color = new Color(1f, 0.65f, 0f);
+
+            }
         }
 
         if (scoreText != null)

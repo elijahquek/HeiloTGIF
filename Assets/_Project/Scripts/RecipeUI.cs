@@ -8,6 +8,10 @@ public class RecipeUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI recipeNameText;
     [SerializeField] private Transform ingredientContainer;
     [SerializeField] private GameObject ingredientSlotPrefab;
+    [SerializeField] private int columnCount = 3;
+    [SerializeField] private Vector2 cellSize = new Vector2(130f, 130f);
+    [SerializeField] private Vector2 spacing = new Vector2(10f, 50f);
+    [SerializeField] private float textWidth = 180f; // add this
 
     private List<RecipeUIItem> ingredientSlots = new List<RecipeUIItem>();
     private GridLayoutGroup gridLayout;
@@ -30,9 +34,23 @@ public class RecipeUI : MonoBehaviour
         if (recipe == null)
             return;
 
+
         // Display recipe name
         if (recipeNameText != null)
             recipeNameText.text = recipe.name;
+
+        // Apply column constraint
+        if (gridLayout == null)
+            gridLayout = ingredientContainer.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null)
+        {
+            gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            gridLayout.constraintCount = columnCount;
+            gridLayout.cellSize = cellSize;
+
+            gridLayout.spacing = spacing;
+        }
+
 
         // Create ingredient slots
         foreach (var ingredient in recipe.requiredIngredients)
@@ -45,6 +63,13 @@ public class RecipeUI : MonoBehaviour
             {
                 slotItem.Initialize(ingredient);
                 ingredientSlots.Add(slotItem);
+                var tmp = slotGO.GetComponentInChildren<TextMeshProUGUI>();
+                if (tmp != null)
+                {
+                    RectTransform tmpRect = tmp.GetComponent<RectTransform>();
+                    tmpRect.sizeDelta = new Vector2(textWidth, tmpRect.sizeDelta.y);
+                    tmpRect.anchoredPosition = new Vector2(-textWidth / 2f, tmpRect.anchoredPosition.y);
+                }
             }
         }
 
@@ -72,7 +97,7 @@ public class RecipeUI : MonoBehaviour
                 // Use the rendered rect size
                 float width = slotRect.rect.width > 0 ? slotRect.rect.width : 100f;
                 float height = slotRect.rect.height > 0 ? slotRect.rect.height : 140f;
-                
+
                 maxWidth = Mathf.Max(maxWidth, width);
                 maxHeight = Mathf.Max(maxHeight, height);
             }
