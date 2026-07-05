@@ -77,7 +77,6 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private RecipeUI recipeUIManager;
-    [SerializeField] private NPCManager npcManager;
 
     [Header("Intro Sequence")]
     [SerializeField] private GameObject introPanel;
@@ -265,19 +264,16 @@ public class GameManager : MonoBehaviour
         if (!isRequired)
         {
             Debug.Log($"Ingredient {ingredient.name} is not required for the active recipe.");
-            npcManager.ShowTip();
             return false;
         }
 
         if (collectedIngredients.Contains(ingredient))
         {
             Debug.Log($"Ingredient {ingredient.name} has already been collected.");
-            npcManager.ShowTip();
             return false;
         }
 
         AddIngredient(ingredient);
-        npcManager.ShowIngredientTrivia();
         return true;
     }
 
@@ -311,10 +307,6 @@ public class GameManager : MonoBehaviour
         // Add score
         score += recipe.points;
         Debug.Log($"Recipe Completed: {recipe.name} | Score: {score} | Time: {recipeTimeTaken:F2}s | Scene: {sceneName}");
-
-        // Show NPC reaction
-        if (npcManager != null)
-            npcManager.ShowRecipeCompletion(recipe);
 
         // Remove recipe from queue and start the completion sequence.
         recipeQueue.RemoveAt(0);
@@ -551,8 +543,7 @@ public class GameManager : MonoBehaviour
 
     public void PlayerStuck()
     {
-        if (npcManager != null)
-            npcManager.ShowTip();
+        // NPC dialogue is autonomous and no longer event-driven.
     }
 
     public Recipe CurrentRecipe => currentRecipe;
@@ -603,8 +594,6 @@ public class GameManager : MonoBehaviour
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
-        if (npcManager != null)
-            npcManager.ShowGameOver(reason);
 
         if (currentRecipe != null)
         {
