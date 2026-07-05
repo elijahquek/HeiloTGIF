@@ -60,8 +60,13 @@ public class NPCManager : MonoBehaviour
     {
         InitializePanelPositions();
         HideImmediately();
-        dialogueLoopCoroutine = StartCoroutine(AutoDialogueLoop());
+        GameManager.Instance.StartSequenceEndedEvent.AddListener(OnStartSequenceEnded);
         GameManager.Instance.EndSequenceStartedEvent.AddListener(OnEndSequenceStarted);
+    }
+
+    private void OnStartSequenceEnded()
+    {
+        dialogueLoopCoroutine = StartCoroutine(AutoDialogueLoop());
     }
 
     private void OnEndSequenceStarted()
@@ -136,7 +141,7 @@ public class NPCManager : MonoBehaviour
             if (selectedSprite != null)
             {
                 npcImage.sprite = selectedSprite;
-                npcImage.preserveAspect = true;
+                //npcImage.preserveAspect = true;
             }
         }
 

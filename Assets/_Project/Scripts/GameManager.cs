@@ -70,11 +70,13 @@ public class GameManager : MonoBehaviour
     private Vector3 pawowTargetScale;
     private UnityEvent endSequenceStartedEvent = new UnityEvent();
     public UnityEvent EndSequenceStartedEvent => endSequenceStartedEvent;
+    private UnityEvent startSequenceEndedEvent = new UnityEvent();
+    public UnityEvent StartSequenceEndedEvent => startSequenceEndedEvent;
+    private bool penaltyCouroutineRunning = false;
 
     private List<Recipe> recipeQueue = new List<Recipe>();
     private Recipe currentRecipe;
     private List<Ingredient> collectedIngredients = new List<Ingredient>();
-
     // UI References
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private Slider timeSlider;
@@ -108,8 +110,8 @@ public class GameManager : MonoBehaviour
         LoadRecipeQueue();
         ShowCurrentRecipe();
         UpdateUIDisplay();
-        //StartCoroutine(PlayIntroSequence()); - to use for intro when they give us the image
-
+        StartCoroutine(PlayIntroSequence()); // to use for intro when they give us the image
+        isGameActive = false; // pause until intro finishes
     }
 
     private System.Collections.IEnumerator SlideIn(RectTransform rt, float duration)
@@ -153,7 +155,7 @@ public class GameManager : MonoBehaviour
         if (recipeNameImage != null)
         {
             recipeNameImage.SetActive(true);
-            yield return StartCoroutine(SlideIn(recipeNameImage.GetComponent<RectTransform>(), slideInDuration));
+            //yield return StartCoroutine(SlideIn(recipeNameImage.GetComponent<RectTransform>(), slideInDuration));
         }
 
         yield return new WaitForSeconds(recipeNameDisplayDuration);
@@ -177,7 +179,15 @@ public class GameManager : MonoBehaviour
         if (introPanel != null)
             introPanel.SetActive(false);
 
+        yield return new WaitForSeconds(0.5f); // small delay before starting the game
+
+        //turn on stove and resume game
+        if (stoveOnState != null)
+            stoveOnState.SetActive(true);
+
         isTimerPaused = false;
+        startSequenceEndedEvent.Invoke();
+        isGameActive = true; // resume game after intro
     }
 
     private void Update()
@@ -335,16 +345,15 @@ public class GameManager : MonoBehaviour
             int minutes = Mathf.FloorToInt(timeRemaining / 60f);
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"{minutes}:{seconds:D2}";
-            if (timeRemaining <= 10f)
+            if (timeRemaining <= 10f && !penaltyCouroutineRunning)
             {
                 timerText.color = Color.red;
                 timeFill.color = Color.red;
             }
-            else if (timeRemaining <= 30f)
+            else if (timeRemaining <= 30f && !penaltyCouroutineRunning)
             {
                 timerText.color = new Color(1f, 0.65f, 0f); // Orange
                 timeFill.color = new Color(1f, 0.65f, 0f);
-
             }
         }
 
@@ -458,7 +467,7 @@ public class GameManager : MonoBehaviour
                 domeLidTransform.anchoredPosition = Vector2.Lerp(domeLidStartPosition, domeLidTargetPosition, eased);
                 domeLidTransform.localEulerAngles = Vector3.Lerp(domeLidStartRotation, domeLidTargetRotation, eased);
             }
-
+            
             if (foodGraphic != null)
                 foodGraphic.localScale = Vector3.Lerp(foodStartScale, foodTargetScale, eased);
 
@@ -566,7 +575,24 @@ public class GameManager : MonoBehaviour
         if (!isGameActive) return;
         timeRemaining = Mathf.Max(0f, timeRemaining - seconds);
     }
+    public System.Collections.IEnumerator AddTimePenaltyCoroutine()
+    {
+        if (timeFill == null || timerText == null) yield break;
+        Color fillCurrentColor = timeFill.color;
+        Color textCurrentColor = timerText.color;
+        penaltyCouroutineRunning = true;
 
+        timeFill.color = Color.red;
+        timerText.color = Color.red;
+
+        yield return new WaitForSeconds(0.25f);
+
+        timeFill.color = fillCurrentColor;
+        timerText.color = textCurrentColor;
+
+        yield return new WaitForSeconds(0.1f);
+        penaltyCouroutineRunning = false;
+    }
     // End scene can use this to read compounded time by recipe and scene.
     public static Dictionary<string, Dictionary<string, float>> GetCombinedRecipeTimeByScene()
     {

@@ -35,9 +35,16 @@ public class PotLidAmbientEffects : MonoBehaviour
 
         parentCanvas = GetComponentInParent<Canvas>();
     }
-    private void OnStart()
+    private void Start()
     {
         GameManager.Instance.EndSequenceStartedEvent.AddListener(OnEndSequenceStarted);
+        GameManager.Instance.StartSequenceEndedEvent.AddListener(OnStartSequenceEnded);
+    }
+
+    private void OnStartSequenceEnded()
+    {
+        if (ambientLoopCoroutine == null)
+            ambientLoopCoroutine = StartCoroutine(AmbientLoopRoutine());
     }
 
     private void OnEndSequenceStarted()
@@ -54,11 +61,11 @@ public class PotLidAmbientEffects : MonoBehaviour
         }
     }
 
-    private void OnEnable()
-    {
-        if (ambientLoopCoroutine == null)
-            ambientLoopCoroutine = StartCoroutine(AmbientLoopRoutine());
-    }
+    // private void OnEnable()
+    // {
+    //     if (ambientLoopCoroutine == null)
+    //         ambientLoopCoroutine = StartCoroutine(AmbientLoopRoutine());
+    // }
 
     private void OnDisable()
     {

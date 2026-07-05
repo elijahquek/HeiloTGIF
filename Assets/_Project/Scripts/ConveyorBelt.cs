@@ -28,6 +28,7 @@ public class ConveyorBelt : MonoBehaviour
     private Recipe currentRecipe;
     private Ingredient[] currentRecipeSpawnOrder;
     private float beltSegmentWidth = 0f;
+    private bool isStartSequenceEnded = false;
 
     private void Start()
     {
@@ -41,6 +42,12 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         InitializeBeltLoop();
+        GameManager.Instance.StartSequenceEndedEvent.AddListener(OnStartSequenceEnded);
+    }
+
+    private void OnStartSequenceEnded()
+    {
+        isStartSequenceEnded = true;
     }
 
     private void Update()
@@ -48,7 +55,7 @@ public class ConveyorBelt : MonoBehaviour
         if (GameManager.Instance == null)
             return;
 
-        if (!GameManager.Instance.IsCompletionSequenceActive && GameManager.Instance.IsGameActive)
+        if (!GameManager.Instance.IsCompletionSequenceActive && GameManager.Instance.IsGameActive && isStartSequenceEnded)
             UpdateBeltLoop(Time.deltaTime);
 
         if (GameManager.Instance.IsCompletionSequenceActive)
@@ -58,6 +65,9 @@ public class ConveyorBelt : MonoBehaviour
         }
 
         if (!GameManager.Instance.IsGameActive)
+            return;
+
+        if(!isStartSequenceEnded)
             return;
 
         // Spawn new items
