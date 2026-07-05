@@ -3030,7 +3030,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 0
+  m_Spacing: 10
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -3405,7 +3405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tomato Seaweed Onigiri
+  m_text: Tomato Seaweed\nOnigiri
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cdddf96c92b227445af7475453a8dffa, type: 2}
   m_sharedMaterial: {fileID: -3721563963675992451, guid: cdddf96c92b227445af7475453a8dffa, type: 2}
@@ -3432,8 +3432,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 46
+  m_fontSizeBase: 46
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3522,7 +3522,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 223.6, y: 80.2}
+  m_SizeDelta: {x: 238, y: 85.82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1427815279
 MonoBehaviour:
@@ -5806,7 +5806,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 486.19, y: 117.01999}
+  m_SizeDelta: {x: 486.19, y: 121.02}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1984562602
 MonoBehaviour:
@@ -6499,8 +6499,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 111.8, y: -43.6}
-  m_SizeDelta: {x: 183.6, y: 40.199997}
+  m_AnchoredPosition: {x: 119, y: -50}
+  m_SizeDelta: {x: 198, y: 45.82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142250079
 MonoBehaviour:
