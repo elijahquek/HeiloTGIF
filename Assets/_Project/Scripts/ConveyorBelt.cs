@@ -204,7 +204,8 @@ public class ConveyorBelt : MonoBehaviour
         if (beltImageA == null)
             return 0f;
 
-        return beltImageA.rect.width * Mathf.Abs(beltImageA.lossyScale.x);
+        // anchoredPosition is in parent-local UI units, so use local scale (not lossy/world scale).
+        return beltImageA.rect.width * Mathf.Abs(beltImageA.localScale.x);
     }
 
     private void UpdateBeltLoop(float deltaTime)
@@ -226,13 +227,14 @@ public class ConveyorBelt : MonoBehaviour
         float halfParentWidth = parentRect != null ? parentRect.rect.width * 0.5f : 0f;
         float offLeftBoundary = -halfParentWidth - beltSegmentWidth * 0.5f;
 
-        if (beltImageA.anchoredPosition.x <= offLeftBoundary)
+        // Use while loops so the belt still catches up if a frame moves more than one segment width.
+        while (beltImageA.anchoredPosition.x <= offLeftBoundary)
         {
             Vector2 aPos = beltImageA.anchoredPosition;
             beltImageA.anchoredPosition = new Vector2(beltImageB.anchoredPosition.x + beltSegmentWidth, aPos.y);
         }
 
-        if (beltImageB.anchoredPosition.x <= offLeftBoundary)
+        while (beltImageB.anchoredPosition.x <= offLeftBoundary)
         {
             Vector2 bPos = beltImageB.anchoredPosition;
             beltImageB.anchoredPosition = new Vector2(beltImageA.anchoredPosition.x + beltSegmentWidth, bPos.y);

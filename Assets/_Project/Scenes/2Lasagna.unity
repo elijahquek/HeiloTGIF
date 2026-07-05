@@ -4914,7 +4914,7 @@ MonoBehaviour:
   extraIngredientChance: 0.5
   beltImageA: {fileID: 1671890580}
   beltImageB: {fileID: 843224523}
-  beltScrollSpeed: 0
+  beltScrollSpeed: 200
   initializeBeltOffscreenRight: 1
 --- !u!1 &1851932527
 GameObject:
