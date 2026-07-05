@@ -1542,9 +1542,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeaderboardUI
   rowContainer: {fileID: 1883642239}
   rowPrefab: {fileID: 668069057961863709, guid: 7cc4222f69766fe4fada866d69f8c36b, type: 3}
-  scrollRect: {fileID: 405963117}
   loadingIndicator: {fileID: 1845402042}
   emptyMessage: {fileID: 1783294006}
+  closeButton: {fileID: 0}
+  sceneTransition: {fileID: 0}
+  rowBgRank1: {fileID: 0}
+  rowBgRank2: {fileID: 0}
+  rowBgRank3: {fileID: 0}
+  rowBgDefault: {fileID: 0}
+  characterSprites: []
 --- !u!1 &1172429659
 GameObject:
   m_ObjectHideFlags: 0
@@ -2207,6 +2213,7 @@ GameObject:
   - component: {fileID: 1795009036}
   - component: {fileID: 1795009038}
   - component: {fileID: 1795009037}
+  - component: {fileID: 1795009039}
   m_Layer: 5
   m_Name: TapText
   m_TagString: Untagged
@@ -2333,6 +2340,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1795009035}
   m_CullTransparentMesh: 1
+--- !u!114 &1795009039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795009035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab588d51eeb46464bb3946e89c2423e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextVertexAlphaBlink
+  targetText: {fileID: 1795009037}
+  blinkSpeed: 0.5
+  minAlpha: 0
+  maxAlpha: 1
+  playOnEnable: 1
+  useUnscaledTime: 1
+  restoreFullAlphaOnDisable: 1
 --- !u!1 &1845402042
 GameObject:
   m_ObjectHideFlags: 0
@@ -2748,7 +2774,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4bb01c167377ea34d9efbc788031f880, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f24e5b48e1e1f2448b0ffe13e3cbbd43, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
