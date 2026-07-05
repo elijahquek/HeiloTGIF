@@ -2283,6 +2283,7 @@ MonoBehaviour:
   IncompletePanel: {fileID: 482140460}
   CompletePanel: {fileID: 1513465191}
   CompletePanelTimeTakenText: {fileID: 1738383053}
+  sceneTransition: {fileID: 1932499977}
   timerText: {fileID: 2142250079}
   timeSlider: {fileID: 1734204767}
   timeFill: {fileID: 1367707015}

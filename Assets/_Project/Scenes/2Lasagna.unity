@@ -2672,6 +2672,7 @@ MonoBehaviour:
   IncompletePanel: {fileID: 873746133}
   CompletePanel: {fileID: 774112303}
   CompletePanelTimeTakenText: {fileID: 418878062}
+  sceneTransition: {fileID: 1927416434}
   timerText: {fileID: 2142250079}
   timeSlider: {fileID: 638620350}
   timeFill: {fileID: 731839950}
@@ -5942,8 +5943,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 220}
-  m_SizeDelta: {x: 403.875, y: 2940.7146}
+  m_AnchoredPosition: {x: 0, y: 225}
+  m_SizeDelta: {x: 383.33334, y: 2903.353}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2002921568
 MonoBehaviour:

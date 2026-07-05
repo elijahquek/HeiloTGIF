@@ -61,6 +61,18 @@ public class NPCManager : MonoBehaviour
         InitializePanelPositions();
         HideImmediately();
         dialogueLoopCoroutine = StartCoroutine(AutoDialogueLoop());
+        GameManager.Instance.EndSequenceStartedEvent.AddListener(OnEndSequenceStarted);
+    }
+
+    private void OnEndSequenceStarted()
+    {
+        if (dialogueLoopCoroutine != null)
+        {
+            StopCoroutine(dialogueLoopCoroutine);
+            dialogueLoopCoroutine = null;
+        }
+
+        HideImmediately();
     }
 
     private void OnDisable()

@@ -35,6 +35,24 @@ public class PotLidAmbientEffects : MonoBehaviour
 
         parentCanvas = GetComponentInParent<Canvas>();
     }
+    private void OnStart()
+    {
+        GameManager.Instance.EndSequenceStartedEvent.AddListener(OnEndSequenceStarted);
+    }
+
+    private void OnEndSequenceStarted()
+    {
+        if (ambientLoopCoroutine != null)
+        {
+            StopCoroutine(ambientLoopCoroutine);
+            ambientLoopCoroutine = null;
+        }
+        if (potLidRect != null)
+        {
+            potLidRect.anchoredPosition = originalLidAnchoredPosition;
+            potLidRect.localEulerAngles = originalLidLocalEuler;
+        }
+    }
 
     private void OnEnable()
     {

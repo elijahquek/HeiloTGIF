@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
@@ -50,6 +51,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject IncompletePanel;
     [SerializeField] private GameObject CompletePanel;
     [SerializeField] private TextMeshProUGUI CompletePanelTimeTakenText;
+    [Header("Transition")]
+    [SerializeField] private SceneTransition sceneTransition;
 
     private Vector2 beltStartPosition;
     private Vector2 beltStartPosition2;
@@ -65,6 +68,8 @@ public class GameManager : MonoBehaviour
     private Vector3 foodTargetScale;
     private Vector3 pawowStartScale;
     private Vector3 pawowTargetScale;
+    private UnityEvent endSequenceStartedEvent = new UnityEvent();
+    public UnityEvent EndSequenceStartedEvent => endSequenceStartedEvent;
 
     private List<Recipe> recipeQueue = new List<Recipe>();
     private Recipe currentRecipe;
@@ -356,6 +361,7 @@ public class GameManager : MonoBehaviour
         completionSequenceActive = true;
         completionStage = 0;
         completionStageTimer = 0f;
+        endSequenceStartedEvent.Invoke();
 
         if (recipeUIGroup != null)
             recipeUIGroup.SetActive(false);
@@ -515,7 +521,8 @@ public class GameManager : MonoBehaviour
                 return;
             }
 
-            SceneManager.LoadScene(nextIndex);
+            //SceneManager.LoadScene(nextIndex);
+            sceneTransition.TransitionToScene(nextName);
         }
         else
         {
@@ -526,7 +533,9 @@ public class GameManager : MonoBehaviour
     private void NavigateToEndState()
     {
         bool qualifies = LocalLeaderboard.Instance.WouldQualify(GetTotalTime());
-        SceneManager.LoadScene(qualifies ? "EndScreen" : "LoseScreen");
+        //SceneManager.LoadScene(qualifies ? "EndScreen" : "LoseScreen");
+        string nextName = qualifies ? "EndScreen" : "LoseScreen";
+        sceneTransition.TransitionToScene(nextName);
     }
 
     /// <summary>Sum of all recipe times recorded across every game scene.</summary>
@@ -629,7 +638,8 @@ public class GameManager : MonoBehaviour
     private void LoadEndLevel()
     {
         // Time ran out — always a loss
-        SceneManager.LoadScene("LoseScreen");
+        //SceneManager.LoadScene("LoseScreen");
+        sceneTransition.TransitionToScene("LoseScreen");
     }
     public bool IsGameActive => isGameActive;
 }
