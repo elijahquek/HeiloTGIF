@@ -3599,6 +3599,7 @@ GameObject:
   - component: {fileID: 1501992490}
   - component: {fileID: 1501992492}
   - component: {fileID: 1501992491}
+  - component: {fileID: 1501992493}
   m_Layer: 5
   m_Name: PotLid
   m_TagString: Untagged
@@ -3663,6 +3664,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501992489}
   m_CullTransparentMesh: 1
+--- !u!114 &1501992493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501992489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2aca4d790288eb4d94d61f6976f5dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotLidAmbientEffects
+  potLidRect: {fileID: 1501992490}
+  smokePrefab: {fileID: 8436141306164743844, guid: d666c159ebf5d3547a013f91065a8dce, type: 3}
+  shakeIntervalRange: {x: 2.5, y: 5}
+  lidShakeDuration: 0.2
+  lidShakeStrength: 12
+  lidShakeRotationZ: 20
+  useUnscaledTime: 1
+  smokeOffsetFromLid: {x: 220, y: -50}
+  smokeSortingOrder: 1000
+  smokeScaleMultiplier: 2
 --- !u!1 &1513465191
 GameObject:
   m_ObjectHideFlags: 0
@@ -5999,13 +6022,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlateDropZone
   highlightColor: {r: 1, g: 1, b: 1, a: 0.75}
   poofPrefab: {fileID: 1928920233943745351, guid: ca6c4e7e5ce61044985aa18c05ed9230, type: 3}
-  potLidRect: {fileID: 1501992490}
   potRect: {fileID: 193601544}
-  smokePrefab: {fileID: 8436141306164743844, guid: 30187f321e5b1874faa10f0b0f5e8e7e, type: 3}
   starPrefab: {fileID: 9023052333108916995, guid: 1b6ce964d6486124ab116f13a4570000, type: 3}
-  smokeOffsetFromLid: {x: 40, y: 0}
-  lidShakeDuration: 0.2
-  lidShakeStrength: 12
 --- !u!114 &2083991268
 MonoBehaviour:
   m_ObjectHideFlags: 0
