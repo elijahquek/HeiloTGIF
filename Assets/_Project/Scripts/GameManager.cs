@@ -72,6 +72,8 @@ public class GameManager : MonoBehaviour
     public UnityEvent EndSequenceStartedEvent => endSequenceStartedEvent;
     private UnityEvent startSequenceEndedEvent = new UnityEvent();
     public UnityEvent StartSequenceEndedEvent => startSequenceEndedEvent;
+    private UnityEvent onTimePenaltyAdded = new UnityEvent();
+    public UnityEvent OnTimePenaltyAdded => onTimePenaltyAdded;
     private bool penaltyCouroutineRunning = false;
 
     private List<Recipe> recipeQueue = new List<Recipe>();
@@ -668,4 +670,5 @@ public class GameManager : MonoBehaviour
         sceneTransition.TransitionToScene("LoseScreen");
     }
     public bool IsGameActive => isGameActive;
+
 }

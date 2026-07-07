@@ -54,6 +54,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
             Debug.Log($"Dropped ingredient {ingredient.name} was not accepted by the active recipe.");
             GameManager.Instance.AddTimePenalty(5f);
             StartCoroutine(GameManager.Instance.AddTimePenaltyCoroutine());
+            GameManager.Instance.OnTimePenaltyAdded.Invoke();
             Destroy(droppedItem.gameObject);
             SpawnPoofEffect(droppedItem);
             return false;
