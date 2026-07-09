@@ -27,12 +27,15 @@ public enum IngredientTypes
 public class Ingredient
 {
     public IngredientTypes name;
+    public string displayName;
+
     public Sprite icon;
     public string benefit; // Health benefit or trivia
 
-    public Ingredient(IngredientTypes name, Sprite icon = null, string benefit = "")
+    public Ingredient(IngredientTypes name, string displayName, Sprite icon = null, string benefit = "")
     {
         this.name = name;
+        this.displayName = displayName;
         this.icon = icon;
         this.benefit = benefit;
     }

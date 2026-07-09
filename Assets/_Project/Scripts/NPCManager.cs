@@ -22,6 +22,8 @@ public class NPCManager : MonoBehaviour
     [Header("Panel Slide")]
     [SerializeField] private float panelSlideDuration = 0.35f;
     [SerializeField] private float offscreenPadding = 60f;
+    [SerializeField] private float dialogueMinWidth = 220f;
+    [SerializeField] private float dialogueMaxWidth = 400f;
 
     [Header("NPC Sprites")]
     [SerializeField] private Sprite defaultNPCSprite;
@@ -48,7 +50,7 @@ public class NPCManager : MonoBehaviour
         "Moving ingredients faster means more points!",
     };
 
-    private List<KeyValuePair<IngredientTypes,string>> trivias = new List<KeyValuePair<IngredientTypes,string>>()
+    private List<KeyValuePair<IngredientTypes, string>> trivias = new List<KeyValuePair<IngredientTypes, string>>()
     {
         //NaturelOrganicPastaSauceWithKale
         new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicPastaSauceWithKale, "Authentic Italian Flavours"),
@@ -177,11 +179,17 @@ public class NPCManager : MonoBehaviour
         {
             dialogueHeaderText.text = headerText;
             dialogueText.text = message;
-            if(triviaImage.gameObject.activeSelf){
+            if (triviaImage.gameObject.activeSelf)
+            {
                 triviaImage.sprite = triviaSprite;
                 triviaImage.preserveAspect = true;
             }
             dialogueTextBGPanel.SetActive(true);
+            // Measure unconstrained preferred width, clamp it, then let height wrap to fit
+            float preferredW = dialogueText.GetPreferredValues(float.PositiveInfinity, float.PositiveInfinity).x;
+            float targetW = Mathf.Clamp(preferredW, dialogueMinWidth, dialogueMaxWidth);
+            dialogueText.rectTransform.sizeDelta = new Vector2(targetW, dialogueText.rectTransform.sizeDelta.y);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(dialogueTextBGPanel.GetComponent<RectTransform>());
         }
 
         yield return new WaitForSeconds(displayDuration);

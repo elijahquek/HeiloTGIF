@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Text.RegularExpressions;
 
 public class RecipeUIItem : MonoBehaviour
 {
@@ -20,7 +21,9 @@ public class RecipeUIItem : MonoBehaviour
         }
 
         if (ingredientNameText != null)
-            ingredientNameText.text = ingredient.name.ToString();
+            ingredientNameText.text = !string.IsNullOrEmpty(ingredient.displayName)
+                ? ingredient.displayName
+                : Regex.Replace(ingredient.name.ToString(), "(?<=[a-z])([A-Z])", " $1");
     }
 
     public void SetCollected(bool isCollected)
