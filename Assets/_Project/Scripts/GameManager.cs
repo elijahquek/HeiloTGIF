@@ -166,6 +166,7 @@ public class GameManager : MonoBehaviour
         if (recipeNameImage != null)
             StartCoroutine(SlideOut(recipeNameImage.GetComponent<RectTransform>(), slideInDuration));
 
+        yield return new WaitForSeconds(0.3f); // delay so the words don't hit each other
         if (letsGetCookingImage != null)
         {
             letsGetCookingImage.SetActive(true);
@@ -469,7 +470,7 @@ public class GameManager : MonoBehaviour
                 domeLidTransform.anchoredPosition = Vector2.Lerp(domeLidStartPosition, domeLidTargetPosition, eased);
                 domeLidTransform.localEulerAngles = Vector3.Lerp(domeLidStartRotation, domeLidTargetRotation, eased);
             }
-            
+
             if (foodGraphic != null)
                 foodGraphic.localScale = Vector3.Lerp(foodStartScale, foodTargetScale, eased);
 

@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 172127751}
   - component: {fileID: 172127750}
   - component: {fileID: 172127749}
+  - component: {fileID: 172127752}
   m_Layer: 5
   m_Name: TitleImage
   m_TagString: Untagged
@@ -221,6 +222,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 172127747}
   m_CullTransparentMesh: 1
+--- !u!114 &172127752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172127747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 081e0224bf95b52489c5caa9e2c3be40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleSway
+  angle: 1
+  speed: 0.3
+  phaseOffset: 0
 --- !u!1 &189136760
 GameObject:
   m_ObjectHideFlags: 0
@@ -789,7 +805,7 @@ MonoBehaviour:
   leftColumnContainer: {fileID: 1226037523}
   rightColumnContainer: {fileID: 1769057578}
   rowPrefab: {fileID: 668069057961863709, guid: 7cc4222f69766fe4fada866d69f8c36b, type: 3}
-  rowHeight: 87.5
+  rowHeight: 90
   rowBgRank1: {fileID: 21300000, guid: d81f2daa2f2e3be4c8f5bbb2abef903b, type: 3}
   rowBgRank2: {fileID: 21300000, guid: ea944cbd40de4cd4bb2db69ca6c5ca8f, type: 3}
   rowBgRank3: {fileID: 21300000, guid: cbdce78c520a2bf4a85beecdaed9599f, type: 3}
@@ -817,7 +833,7 @@ MonoBehaviour:
   confirmButtonImage: {fileID: 294175578}
   confirmDefaultSprite: {fileID: 21300000, guid: 2e3f7b3c79bd08240a93b900f0ea9b75, type: 3}
   confirmReadySprite: {fileID: 21300000, guid: 4fd546828e8bdf64b9b6611ef0fedefb, type: 3}
-  sceneTransition: {fileID: 0}
+  sceneTransition: {fileID: 763202927}
 --- !u!1 &705947889
 GameObject:
   m_ObjectHideFlags: 0

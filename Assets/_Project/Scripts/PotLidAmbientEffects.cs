@@ -110,14 +110,10 @@ public class PotLidAmbientEffects : MonoBehaviour
 
         GameObject effectInstance = Instantiate(effectPrefab, effectParent, false);
         RectTransform effectRect = effectInstance.GetComponent<RectTransform>();
-        RectTransform parentRect = effectParent as RectTransform;
 
-        if (effectRect != null && parentRect != null)
+        if (effectRect != null)
         {
-            Camera cam = parentCanvas != null && parentCanvas.worldCamera != null ? parentCanvas.worldCamera : Camera.main;
-            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, worldPosition);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, screenPoint, cam, out Vector2 localPoint);
-            effectRect.anchoredPosition = localPoint;
+            effectRect.localPosition = effectParent.InverseTransformPoint(worldPosition);
         }
         else
         {
@@ -133,8 +129,12 @@ public class PotLidAmbientEffects : MonoBehaviour
     }
     private Vector3 GetSmokeSpawnPosition()
     {
-        Vector3 lidRightCenter = potLidRect.TransformPoint(new Vector3(potLidRect.rect.xMax, potLidRect.rect.center.y, 0f));
-        return lidRightCenter + (potLidRect.right * smokeOffsetFromLid.x) + (potLidRect.up * smokeOffsetFromLid.y);
+        Vector3 localSpawnPoint = new Vector3(
+            potLidRect.rect.xMax + smokeOffsetFromLid.x,
+            potLidRect.rect.center.y + smokeOffsetFromLid.y,
+            0f
+        );
+        return potLidRect.TransformPoint(localSpawnPoint);
     }
 
     private IEnumerator ShakeLidRoutine()

@@ -76,7 +76,12 @@ public class EndScreenUI : MonoBehaviour
             // Override row height for this screen
             LayoutElement le = row.GetComponent<LayoutElement>();
             if (le == null) le = row.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = rowHeight;
             le.preferredHeight = rowHeight;
+            le.flexibleHeight = 0f;
+
+            RectTransform rowRT = row.GetComponent<RectTransform>();
+            rowRT.sizeDelta = new Vector2(rowRT.sizeDelta.x, rowHeight);
 
             Sprite bg = entry.rank switch
             {

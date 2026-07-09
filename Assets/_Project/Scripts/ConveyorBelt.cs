@@ -67,7 +67,7 @@ public class ConveyorBelt : MonoBehaviour
         if (!GameManager.Instance.IsGameActive)
             return;
 
-        if(!isStartSequenceEnded)
+        if (!isStartSequenceEnded)
             return;
 
         // Spawn new items
@@ -204,9 +204,9 @@ public class ConveyorBelt : MonoBehaviour
 
         // Keep belt A where it is in the scene. Only align belt B so the loop is seamless.
         if (initializeBeltOffscreenRight)
-            beltImageB.anchoredPosition = new Vector2(aPos.x + beltSegmentWidth, aPos.y);
+            beltImageB.anchoredPosition = new Vector2(aPos.x + beltSegmentWidth - 2f, aPos.y);
         else
-            beltImageB.anchoredPosition = new Vector2(aPos.x - beltSegmentWidth, bPos.y);
+            beltImageB.anchoredPosition = new Vector2(aPos.x - beltSegmentWidth + 2f, bPos.y);
     }
 
     private float GetBeltSegmentWidth()
@@ -241,13 +241,13 @@ public class ConveyorBelt : MonoBehaviour
         while (beltImageA.anchoredPosition.x <= offLeftBoundary)
         {
             Vector2 aPos = beltImageA.anchoredPosition;
-            beltImageA.anchoredPosition = new Vector2(beltImageB.anchoredPosition.x + beltSegmentWidth, aPos.y);
+            beltImageA.anchoredPosition = new Vector2(beltImageB.anchoredPosition.x + beltSegmentWidth - 2f, aPos.y);
         }
 
         while (beltImageB.anchoredPosition.x <= offLeftBoundary)
         {
             Vector2 bPos = beltImageB.anchoredPosition;
-            beltImageB.anchoredPosition = new Vector2(beltImageA.anchoredPosition.x + beltSegmentWidth, bPos.y);
+            beltImageB.anchoredPosition = new Vector2(beltImageA.anchoredPosition.x + beltSegmentWidth - 2f, bPos.y);
         }
     }
 }

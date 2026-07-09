@@ -3766,7 +3766,7 @@ MonoBehaviour:
   lidShakeStrength: 12
   lidShakeRotationZ: 20
   useUnscaledTime: 1
-  smokeOffsetFromLid: {x: 220, y: -50}
+  smokeOffsetFromLid: {x: 35, y: -5}
   smokeSortingOrder: 1000
   smokeScaleMultiplier: 2
 --- !u!1 &1265421205

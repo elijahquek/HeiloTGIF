@@ -126,6 +126,7 @@ public class LocalLeaderboard : MonoBehaviour
 
         var entries = data.scores
             .OrderBy(p => p.time)
+            .Take(TopCount)
             .Select((p, i) => new LeaderboardEntry
             {
                 rank = i + 1,
