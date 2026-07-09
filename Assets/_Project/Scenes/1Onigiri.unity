@@ -1969,7 +1969,7 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 00fc6e3a7bd8ff04ea2b3f934b7beb7c, type: 3}
       benefit: 
     - name: 10
-      icon: {fileID: 21300000, guid: 32d49b4d59c7c64469aa5539e9546029, type: 3}
+      icon: {fileID: 21300000, guid: a6db4702ce28d67498469869865b9006, type: 3}
       benefit: 
     - name: 0
       icon: {fileID: 21300000, guid: 968a3ba57907be74b9acf43ce421cdd4, type: 3}

@@ -2047,10 +2047,10 @@ MonoBehaviour:
     recipeImage: {fileID: 21300000, guid: e3eb82a4e07908d4aa68648786d1ba73, type: 3}
     requiredIngredients:
     - name: 10
-      icon: {fileID: 21300000, guid: 32d49b4d59c7c64469aa5539e9546029, type: 3}
+      icon: {fileID: 21300000, guid: a6db4702ce28d67498469869865b9006, type: 3}
       benefit: 
     - name: 8
-      icon: {fileID: 21300000, guid: 4595b64f02046bf499aea6edf7311d05, type: 3}
+      icon: {fileID: 21300000, guid: 8725f190abec8c346a92cee83fabad34, type: 3}
       benefit: 
     - name: 9
       icon: {fileID: 21300000, guid: dcf1cf43a8ca4f24d842281fa66e9ec1, type: 3}
