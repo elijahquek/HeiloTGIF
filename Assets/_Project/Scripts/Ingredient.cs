@@ -1,13 +1,36 @@
 using UnityEngine;
 
+public enum IngredientTypes
+{
+    //Main ingredients
+    GreenZucchini,
+    ShioKombu,
+    ShreddedNori,
+    MincedChicken,
+    Garlic,
+    Mozarella,
+    Parmesan,
+    FreshThyme,
+    NaturelPureOliveOil,
+    NaturelOrganicSpaghetti,
+    NaturelOrganicPastaSauceWithKale,
+    NaturelOrganicMixedRice,
+    //Extra filler ingredients
+    SlicedCheese,
+    Tomato,
+    NaturelRiceBranOil,
+    GroundedBeef,
+    Egg,
+    Carrot
+}
 [System.Serializable]
 public class Ingredient
 {
-    public string name;
+    public IngredientTypes name;
     public Sprite icon;
     public string benefit; // Health benefit or trivia
 
-    public Ingredient(string name, Sprite icon = null, string benefit = "")
+    public Ingredient(IngredientTypes name, Sprite icon = null, string benefit = "")
     {
         this.name = name;
         this.icon = icon;

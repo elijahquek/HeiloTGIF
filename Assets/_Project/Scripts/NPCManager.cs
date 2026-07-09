@@ -3,12 +3,15 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 
 public class NPCManager : MonoBehaviour
 {
     [SerializeField] private Image npcImage;
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private TextMeshProUGUI dialogueHeaderText;
+    [SerializeField] private Image triviaImage;
     [SerializeField] private GameObject dialogueTextBGPanel;
     [SerializeField] private GameObject dialoguePanel;
 
@@ -45,15 +48,30 @@ public class NPCManager : MonoBehaviour
         "Moving ingredients faster means more points!",
     };
 
-    private List<string> trivias = new List<string>()
+    private List<KeyValuePair<IngredientTypes,string>> trivias = new List<KeyValuePair<IngredientTypes,string>>()
     {
-        "Tomato contains lycopene, a powerful antioxidant!",
-        "Seaweed is packed with minerals like iodine and potassium!",
-        "Rice is a staple food for over half the world's population!",
-        "Chicken breast has more protein than most other meats!",
-        "Garlic has been used for thousands of years for its health benefits!",
-        "Cheese contains calcium that strengthens your bones!",
-        "Onions contain compounds that may help fight inflammation!",
+        //NaturelOrganicPastaSauceWithKale
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicPastaSauceWithKale, "Authentic Italian Flavours"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicPastaSauceWithKale, "Tomato-Rich Perfection"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicPastaSauceWithKale, "A Taste of Italy"),
+
+        //NaturelOrganicSpaghetti
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicSpaghetti, "Perfectly Al Dente"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicSpaghetti, "Italian Comfort in Every Bite"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicSpaghetti, "Crafted the Italian Way"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicSpaghetti, "Authentic Italian Tradition"),
+
+        //NaturelPureOliveOil
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelPureOliveOil, "Mediterranean Liquid Gold"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelPureOliveOil, "Rich in Natural Antioxidants"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelPureOliveOil, "Smooth, Rich & Versatile"),
+
+        //NaturelOrganicMixedRice
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicMixedRice, "Wholegrain Goodness"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicMixedRice, "Fuel Your Day Naturally"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicMixedRice, "Packed with Wholegrain Power"),
+        new KeyValuePair<IngredientTypes, string>(IngredientTypes.NaturelOrganicMixedRice, "Nourishment in Every Grain"),
+
     };
 
     private void Start()
@@ -62,6 +80,10 @@ public class NPCManager : MonoBehaviour
         HideImmediately();
         GameManager.Instance.StartSequenceEndedEvent.AddListener(OnStartSequenceEnded);
         GameManager.Instance.EndSequenceStartedEvent.AddListener(OnEndSequenceStarted);
+
+        Recipe sample = RecipeDatabase.Instance.GetAllRecipes().First();
+        List<Ingredient> ingredients = sample.requiredIngredients.ToList();
+        trivias.RemoveAll(trivia => !ingredients.Any(ing => ing.name == trivia.Key));
     }
 
     private void OnStartSequenceEnded()
@@ -104,8 +126,9 @@ public class NPCManager : MonoBehaviour
             string message;
             string headerText;
             Sprite sprite;
-            GetNextAutoplayDialogue(out message, out headerText, out sprite);
-            yield return StartCoroutine(PlayDialogueSequence(message, headerText, sprite));
+            Sprite triviaSprite;
+            GetNextAutoplayDialogue(out message, out headerText, out sprite, out triviaSprite);
+            yield return StartCoroutine(PlayDialogueSequence(message, headerText, sprite, triviaSprite));
         }
     }
 
@@ -127,7 +150,7 @@ public class NPCManager : MonoBehaviour
         panelHiddenLeftPosition = panelVisiblePosition + Vector2.left * hideDistance;
     }
 
-    private IEnumerator PlayDialogueSequence(string message, string headerText, Sprite sprite)
+    private IEnumerator PlayDialogueSequence(string message, string headerText, Sprite sprite, Sprite triviaSprite)
     {
         if (dialoguePanel == null || dialoguePanelRect == null)
             yield break;
@@ -154,6 +177,10 @@ public class NPCManager : MonoBehaviour
         {
             dialogueHeaderText.text = headerText;
             dialogueText.text = message;
+            if(triviaImage.gameObject.activeSelf){
+                triviaImage.sprite = triviaSprite;
+                triviaImage.preserveAspect = true;
+            }
             dialogueTextBGPanel.SetActive(true);
         }
 
@@ -190,7 +217,7 @@ public class NPCManager : MonoBehaviour
         dialoguePanelRect.anchoredPosition = to;
     }
 
-    private void GetNextAutoplayDialogue(out string message, out string headerText, out Sprite sprite)
+    private void GetNextAutoplayDialogue(out string message, out string headerText, out Sprite sprite, out Sprite triviaSprite)
     {
         bool canShowTips = tips != null && tips.Count > 0;
         bool canShowTrivias = trivias != null && trivias.Count > 0;
@@ -200,6 +227,7 @@ public class NPCManager : MonoBehaviour
             message = "Keep cooking!";
             headerText = "Tip";
             sprite = defaultNPCSprite;
+            triviaSprite = null;
             return;
         }
 
@@ -208,15 +236,22 @@ public class NPCManager : MonoBehaviour
 
         if (showTip)
         {
+            triviaImage.gameObject.SetActive(false);
             message = tips[Random.Range(0, tips.Count)];
             headerText = "Not finding it?\nHere's a tip!";
             sprite = GetNextSprite(tipSprites, ref currentTipSpriteIndex);
+            triviaSprite = null;
             return;
         }
 
-        message = trivias[Random.Range(0, trivias.Count)];
+        triviaImage.gameObject.SetActive(true);
+        KeyValuePair<IngredientTypes, string> trivia = trivias[Random.Range(0, trivias.Count)];
+        message = trivia.Value.ToString();
         headerText = "Did you know?";
         sprite = GetNextSprite(triviaSprites, ref currentTriviaSpriteIndex);
+        Recipe sample = RecipeDatabase.Instance.GetAllRecipes().First();
+        List<Ingredient> ingredients = sample.requiredIngredients.ToList();
+        triviaSprite = ingredients.Find(ing => ing.name == trivia.Key)?.icon;
     }
 
     private Sprite GetNextSprite(Sprite[] sprites, ref int index)

@@ -839,6 +839,7 @@ MonoBehaviour:
   npcImage: {fileID: 615096168}
   dialogueText: {fileID: 1851932529}
   dialogueHeaderText: {fileID: 2131760278}
+  triviaImage: {fileID: 558260150}
   dialogueTextBGPanel: {fileID: 477193269}
   dialoguePanel: {fileID: 615096166}
   displayDuration: 3
@@ -1159,7 +1160,7 @@ GameObject:
   - component: {fileID: 477193270}
   - component: {fileID: 477193274}
   - component: {fileID: 477193273}
-  - component: {fileID: 477193272}
+  - component: {fileID: 477193276}
   - component: {fileID: 477193275}
   m_Layer: 5
   m_Name: DialogueBoxBG
@@ -1180,41 +1181,16 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 558260149}
   - {fileID: 2131760276}
   - {fileID: 1851932528}
   m_Father: {fileID: 615096167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 286, y: 140}
-  m_SizeDelta: {x: 366.9, y: 0}
+  m_AnchoredPosition: {x: 180, y: 140}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &477193272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 477193269}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
-  m_Padding:
-    m_Left: 15
-    m_Right: 15
-    m_Top: 15
-    m_Bottom: 50
-  m_ChildAlignment: 0
-  m_Spacing: 10
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 0
-  m_ChildControlWidth: 1
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
 --- !u!114 &477193273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1265,8 +1241,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 0
+  m_HorizontalFit: 2
   m_VerticalFit: 2
+--- !u!114 &477193276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477193269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 10
+    m_Right: 10
+    m_Top: 15
+    m_Bottom: 40
+  m_ChildAlignment: 4
+  m_Spacing: 10
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &482140460
 GameObject:
   m_ObjectHideFlags: 0
@@ -1439,6 +1441,81 @@ MonoBehaviour:
   m_Spacing: {x: 1, y: 90}
   m_Constraint: 1
   m_ConstraintCount: 4
+--- !u!1 &558260148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 558260149}
+  - component: {fileID: 558260151}
+  - component: {fileID: 558260150}
+  m_Layer: 5
+  m_Name: IngredientIMG
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &558260149
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558260148}
+  m_LocalRotation: {x: 0, y: 0, z: 0.08715578, w: 0.9961947}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 477193270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 10}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &558260150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558260148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &558260151
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558260148}
+  m_CullTransparentMesh: 1
 --- !u!1 &594563106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1888,40 +1965,40 @@ MonoBehaviour:
   - name: Umami Pop
     recipeImage: {fileID: 21300000, guid: a56653b285ae8d5448f3a42479f6fcd6, type: 3}
     requiredIngredients:
-    - name: Naturel Mixed Rice (Brown & Red)
+    - name: 11
       icon: {fileID: 21300000, guid: 00fc6e3a7bd8ff04ea2b3f934b7beb7c, type: 3}
       benefit: 
-    - name: Naturel Pasta Sauce (Tomato With Basil)
+    - name: 10
       icon: {fileID: 21300000, guid: 32d49b4d59c7c64469aa5539e9546029, type: 3}
       benefit: 
-    - name: Green Zucchini
+    - name: 0
       icon: {fileID: 21300000, guid: 968a3ba57907be74b9acf43ce421cdd4, type: 3}
       benefit: 
-    - name: Shio Kombu
+    - name: 1
       icon: {fileID: 21300000, guid: c83da4ec34e26ae4eb82f202b55edbe7, type: 3}
       benefit: 
-    - name: Shredded Nori
+    - name: 2
       icon: {fileID: 21300000, guid: 60b4e71b998812f4896bf60dee884053, type: 3}
       benefit: 
     points: 10
     recipeBenefit: 
   extraIngredients:
-  - name: Sliced Cheese
+  - name: 12
     icon: {fileID: 21300000, guid: e234362370f714741a80f48670eef3b9, type: 3}
     benefit: 
-  - name: Tomato
+  - name: 13
     icon: {fileID: 21300000, guid: 91b05f976ceb9134bb8d162241a3c799, type: 3}
     benefit: 
-  - name: Naturel Rice Bran Oil
+  - name: 14
     icon: {fileID: 21300000, guid: 4d645fd1d8cc815498fb316ff1fabd2d, type: 3}
     benefit: 
-  - name: Grounded Beef
+  - name: 15
     icon: {fileID: 21300000, guid: d62b804bbb5ddd44a8bc0cad4e7cd67a, type: 3}
     benefit: 
-  - name: Egg
+  - name: 16
     icon: {fileID: 21300000, guid: 7a67a89519f2949499d383c1ea76a402, type: 3}
     benefit: 
-  - name: Carrot
+  - name: 17
     icon: {fileID: 21300000, guid: 960453fe8c3fc694ea96090640658f03, type: 3}
     benefit: 
 --- !u!4 &777119611
@@ -5123,8 +5200,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 183.45, y: -27.005001}
-  m_SizeDelta: {x: 336.9, y: 0}
+  m_AnchoredPosition: {x: 71.43, y: -27.005001}
+  m_SizeDelta: {x: 122.86, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1851932529
 MonoBehaviour:

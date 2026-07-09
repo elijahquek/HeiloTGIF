@@ -20,7 +20,7 @@ public class RecipeUIItem : MonoBehaviour
         }
 
         if (ingredientNameText != null)
-            ingredientNameText.text = ingredient.name;
+            ingredientNameText.text = ingredient.name.ToString();
     }
 
     public void SetCollected(bool isCollected)
