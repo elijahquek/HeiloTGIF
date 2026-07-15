@@ -99,6 +99,8 @@ public class PotLidAmbientEffects : MonoBehaviour
 
             Transform effectParent = GetEffectParent();
             SpawnUIEffect(smokePrefab, effectParent, GetSmokeSpawnPosition());
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySteam();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayCookingPot();
             yield return StartCoroutine(ShakeLidRoutine());
         }
     }

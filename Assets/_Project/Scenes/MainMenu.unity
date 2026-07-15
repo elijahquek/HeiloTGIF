@@ -606,6 +606,69 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &229004985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 229004987}
+  - component: {fileID: 229004986}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &229004986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229004985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172b6fa5aa33bb14f9cfb62b33cb54c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  bgmClip: {fileID: 8300000, guid: 9ba1dd0b2fbe7f842ab428119bce6d5b, type: 3}
+  bgmVolume: 0.5
+  sfxCorrect: {fileID: 8300000, guid: da71f5e9a6fb1b24a9154e501e99f2fe, type: 3}
+  sfxLast20Sec: {fileID: 8300000, guid: 0f380d98559f56141847d50327e0aeca, type: 3}
+  sfxStageClear: {fileID: 8300000, guid: 02a96845e58ec934596a9021130d6a5d, type: 3}
+  sfxStageFail: {fileID: 8300000, guid: 8f3041ede3416a44db5f116649337503, type: 3}
+  sfxWrong: {fileID: 8300000, guid: 9465af8dd2c38984cbfd22a6ac260616, type: 3}
+  sfxCookingPot: {fileID: 8300000, guid: 9e99b42a34cda2a45bf6922c20df4710, type: 3}
+  sfxSteam: {fileID: 8300000, guid: 5ce5141054ed7ea4dbb22a8a4c727425, type: 3}
+  sfxVolume: 0.8
+  sfxSwoosh:
+  - {fileID: 8300000, guid: 16353765b21e55744adb45190cfdb6c6, type: 3}
+  - {fileID: 8300000, guid: edff7d3eac07aa343a850db7d92c9f82, type: 3}
+  - {fileID: 8300000, guid: e921d181210db2f49ab04eac7a0f1637, type: 3}
+  - {fileID: 8300000, guid: a19f3e5005df6e24fab0d6b1f77332c5, type: 3}
+  - {fileID: 8300000, guid: 2b1db1b1d4a992c4f88dd70a8f578ad2, type: 3}
+  - {fileID: 8300000, guid: 2507d290630e9924d82ce63d4123dcb6, type: 3}
+  - {fileID: 8300000, guid: 21ce1823bb1af6d409013d898602b3f0, type: 3}
+  - {fileID: 8300000, guid: 3ac962e6e53f34d4cb4415de71221978, type: 3}
+--- !u!4 &229004987
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229004985}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 493.73077, y: 261.27106, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &234171623
 GameObject:
   m_ObjectHideFlags: 0
@@ -1551,6 +1614,13 @@ MonoBehaviour:
   rowBgRank3: {fileID: 0}
   rowBgDefault: {fileID: 0}
   characterSprites: []
+  titleHoldTarget: {fileID: 0}
+  holdDuration: 10
+  wipeConfirmPanel: {fileID: 0}
+  wipePasswordInput: {fileID: 0}
+  wipeConfirmButton: {fileID: 0}
+  wipeCancelButton: {fileID: 0}
+  wipePassword: heilo2026
 --- !u!1 &1172429659
 GameObject:
   m_ObjectHideFlags: 0
@@ -2988,3 +3058,4 @@ SceneRoots:
   - {fileID: 55126902}
   - {fileID: 1756622394}
   - {fileID: 1626490709}
+  - {fileID: 229004987}

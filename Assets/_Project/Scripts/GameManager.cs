@@ -78,6 +78,7 @@ public class GameManager : MonoBehaviour
     private UnityEvent onTimePenaltyAdded = new UnityEvent();
     public UnityEvent OnTimePenaltyAdded => onTimePenaltyAdded;
     private bool penaltyCouroutineRunning = false;
+    private bool last20SecPlayed = false;
 
     private List<Recipe> recipeQueue = new List<Recipe>();
     private Recipe currentRecipe;
@@ -137,6 +138,7 @@ public class GameManager : MonoBehaviour
 
     private System.Collections.IEnumerator SlideOut(RectTransform rt, float duration)
     {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwoosh();
         Vector2 startPos = rt.anchoredPosition;
         Vector2 targetPos = startPos - new Vector2(slideOffscreenX, 0f);
 
@@ -214,6 +216,12 @@ public class GameManager : MonoBehaviour
             {
                 EndGame();
                 return;
+            }
+
+            if (!last20SecPlayed && timeRemaining <= 11f)
+            {
+                last20SecPlayed = true;
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayLast20Sec();
             }
         }
 
@@ -377,6 +385,7 @@ public class GameManager : MonoBehaviour
         completionStage = 0;
         completionStageTimer = 0f;
         endSequenceStartedEvent.Invoke();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwoosh();
 
         if (recipeUIGroup != null)
             recipeUIGroup.SetActive(false);
@@ -527,6 +536,7 @@ public class GameManager : MonoBehaviour
         {
             CompletePanel.SetActive(true);
             CompletePanelTimeTakenText.text = $"{gameDuration - timeRemaining:F2}s";
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayStageClear();
         }
         StartCoroutine(LoadNextLevelAfterDelay());
     }
@@ -652,6 +662,7 @@ public class GameManager : MonoBehaviour
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayStageFail();
 
         if (currentRecipe != null)
         {

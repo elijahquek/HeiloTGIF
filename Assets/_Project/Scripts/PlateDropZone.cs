@@ -9,7 +9,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
     private Image plateImage;
     [SerializeField] private Color highlightColor = new Color(1f, 1f, 1f, 0.75f);
     private Color originalColor;
-    
+
     [SerializeField] private GameObject poofPrefab;
     [SerializeField] private RectTransform potRect;
     [SerializeField] private GameObject starPrefab;
@@ -23,7 +23,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
 
         if (plateImage != null)
             originalColor = plateImage.color;
-        
+
         parentCanvas = GetComponentInParent<Canvas>();
     }
 
@@ -55,12 +55,14 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
             GameManager.Instance.AddTimePenalty(5f);
             StartCoroutine(GameManager.Instance.AddTimePenaltyCoroutine());
             GameManager.Instance.OnTimePenaltyAdded.Invoke();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayWrong();
             Destroy(droppedItem.gameObject);
             SpawnPoofEffect(droppedItem);
             return false;
         }
 
         Destroy(droppedItem.gameObject);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayCorrect();
         PlaySuccessEffects();
 
         return true;
@@ -80,7 +82,7 @@ public class PlateDropZone : MonoBehaviour, IDropHandler
         RectTransform poofRT = poofEffect.GetComponent<RectTransform>();
         Canvas effectCanvas = poofEffect.GetComponent<Canvas>();
 
-        if(poofEffect.GetComponent<LayoutElement>() == null)
+        if (poofEffect.GetComponent<LayoutElement>() == null)
             poofEffect.AddComponent<LayoutElement>().ignoreLayout = true; // Ensure it doesn't affect layout
         poofEffect.GetComponent<RectTransform>().position = droppedItem.Rect.position;
 
