@@ -239,10 +239,10 @@ MonoBehaviour:
   yum1: {fileID: 1242669914}
   yum2: {fileID: 160621652}
   yum3: {fileID: 1909135989}
-  activeDuration: 0.75
-  transitionTime: 0.15
-  activeScale: 1.2
+  transitionTime: 0.2
+  activeScale: 1.1
   inactiveScale: 0.8
+  pauseDuration: 0.2
   tapAnywhereArea: {fileID: 234171627}
   sceneTransition: {fileID: 1779370228}
 --- !u!1 &160621651
@@ -973,6 +973,7 @@ GameObject:
   - component: {fileID: 1752528575}
   - component: {fileID: 1752528577}
   - component: {fileID: 1752528576}
+  - component: {fileID: 1752528578}
   m_Layer: 5
   m_Name: Label (1)
   m_TagString: Untagged
@@ -1099,6 +1100,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752528574}
   m_CullTransparentMesh: 1
+--- !u!114 &1752528578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752528574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab588d51eeb46464bb3946e89c2423e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextVertexAlphaBlink
+  targetText: {fileID: 1752528576}
+  blinkSpeed: 0.5
+  minAlpha: 0
+  maxAlpha: 1
+  playOnEnable: 1
+  useUnscaledTime: 1
+  restoreFullAlphaOnDisable: 1
 --- !u!1 &1756622391
 GameObject:
   m_ObjectHideFlags: 0

@@ -95,7 +95,7 @@ public class EndScreenUI : MonoBehaviour
             {
                 row.SetData(entry.rank, "", entry.time, bg);
                 row.SetAsPlayerRow();
-                row.SetAvatar(defaultAvatarSprite);
+                row.SetDefaultAvatar(defaultAvatarSprite);
                 row.AddNameChangedListener(_ => UpdateConfirmButton());
                 _playerRow = row;
             }

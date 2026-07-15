@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float sequenceDuration = 1.0f;
     [SerializeField] private float revealDuration = 0.8f;
     [SerializeField] private float revealStartScale = 0.2f;
+    [SerializeField] private float graphicActivationDelay = 0.3f;
     [SerializeField] private float completionSequenceStartDelay = 0.5f;
     [SerializeField] private float nextLevelDelay = 1.0f;
     [SerializeField] private float completionScreenDelay = 1.0f;
@@ -68,6 +69,8 @@ public class GameManager : MonoBehaviour
     private Vector3 foodTargetScale;
     private Vector3 pawowStartScale;
     private Vector3 pawowTargetScale;
+    private RectTransform pawowGraphicRect;
+    private Vector2 pawowTargetAnchoredPos;
     private UnityEvent endSequenceStartedEvent = new UnityEvent();
     public UnityEvent EndSequenceStartedEvent => endSequenceStartedEvent;
     private UnityEvent startSequenceEndedEvent = new UnityEvent();
@@ -385,7 +388,11 @@ public class GameManager : MonoBehaviour
             foodGraphic.gameObject.SetActive(false);
 
         if (pawowGraphic != null)
+        {
+            pawowGraphicRect = pawowGraphic.GetComponent<RectTransform>();
+            if (pawowGraphicRect != null) pawowTargetAnchoredPos = pawowGraphicRect.anchoredPosition;
             pawowGraphic.gameObject.SetActive(false);
+        }
 
         if (conveyorBeltImage != null)
         {
@@ -424,6 +431,8 @@ public class GameManager : MonoBehaviour
             pawowTargetScale = pawowGraphic.localScale;
             pawowStartScale = pawowTargetScale * revealStartScale;
             pawowGraphic.localScale = pawowStartScale;
+            if (pawowGraphicRect != null)
+                pawowGraphicRect.anchoredPosition = domeLidStartPosition;
         }
     }
 
@@ -449,12 +458,6 @@ public class GameManager : MonoBehaviour
             {
                 completionStage = 1;
                 completionStageTimer = 0f;
-
-                if (foodGraphic != null)
-                    foodGraphic.gameObject.SetActive(true);
-
-                if (pawowGraphic != null)
-                    pawowGraphic.gameObject.SetActive(true);
             }
 
             return;
@@ -462,6 +465,29 @@ public class GameManager : MonoBehaviour
 
         if (completionStage == 1)
         {
+            if (completionStageTimer >= graphicActivationDelay)
+            {
+                float graphicDuration = Mathf.Max(revealDuration - graphicActivationDelay, 0.01f);
+                float graphicProgress = Mathf.Clamp01((completionStageTimer - graphicActivationDelay) / graphicDuration);
+                float graphicEased = Mathf.SmoothStep(0f, 1f, graphicProgress);
+
+                if (foodGraphic != null)
+                {
+                    if (!foodGraphic.gameObject.activeSelf)
+                        foodGraphic.gameObject.SetActive(true);
+                    foodGraphic.localScale = Vector3.Lerp(foodStartScale, foodTargetScale, graphicEased);
+                }
+
+                if (pawowGraphic != null)
+                {
+                    if (!pawowGraphic.gameObject.activeSelf)
+                        pawowGraphic.gameObject.SetActive(true);
+                    pawowGraphic.localScale = Vector3.Lerp(pawowStartScale, pawowTargetScale, graphicEased);
+                    if (pawowGraphicRect != null)
+                        pawowGraphicRect.anchoredPosition = Vector2.Lerp(domeLidStartPosition, pawowTargetAnchoredPos, graphicEased);
+                }
+            }
+
             float progress = Mathf.Clamp01(completionStageTimer / revealDuration);
             float eased = Mathf.SmoothStep(0f, 1f, progress);
 
@@ -470,12 +496,6 @@ public class GameManager : MonoBehaviour
                 domeLidTransform.anchoredPosition = Vector2.Lerp(domeLidStartPosition, domeLidTargetPosition, eased);
                 domeLidTransform.localEulerAngles = Vector3.Lerp(domeLidStartRotation, domeLidTargetRotation, eased);
             }
-
-            if (foodGraphic != null)
-                foodGraphic.localScale = Vector3.Lerp(foodStartScale, foodTargetScale, eased);
-
-            if (pawowGraphic != null)
-                pawowGraphic.localScale = Vector3.Lerp(pawowStartScale, pawowTargetScale, eased);
 
             if (progress >= 1f)
             {

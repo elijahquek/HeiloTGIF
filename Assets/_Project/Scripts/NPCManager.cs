@@ -25,6 +25,9 @@ public class NPCManager : MonoBehaviour
     [SerializeField] private float dialogueMinWidth = 220f;
     [SerializeField] private float dialogueMaxWidth = 400f;
 
+    [Header("Trivia Image")]
+    [SerializeField] private Vector2 triviaImageSize = new Vector2(120f, 120f);
+
     [Header("NPC Sprites")]
     [SerializeField] private Sprite defaultNPCSprite;
     [SerializeField] private Sprite[] tipSprites = new Sprite[3];
@@ -166,7 +169,7 @@ public class NPCManager : MonoBehaviour
             if (selectedSprite != null)
             {
                 npcImage.sprite = selectedSprite;
-                //npcImage.preserveAspect = true;
+                npcImage.preserveAspect = true;
             }
         }
 
@@ -183,6 +186,7 @@ public class NPCManager : MonoBehaviour
             {
                 triviaImage.sprite = triviaSprite;
                 triviaImage.preserveAspect = true;
+                triviaImage.rectTransform.sizeDelta = triviaImageSize;
             }
             dialogueTextBGPanel.SetActive(true);
             // Measure unconstrained preferred width, clamp it, then let height wrap to fit

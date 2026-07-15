@@ -1184,6 +1184,10 @@ MonoBehaviour:
   avatarImage: {fileID: 3629034976424783725}
   playerNameInput: {fileID: 8268904374457774285}
   inputPromptImage: {fileID: 9015698729765665303}
+  pulseDuration: 2
+  pulseMinScale: 0.85
+  pulseMaxScale: 1.15
+  rotationSpeed: 45
 --- !u!1 &7168171932333994239
 GameObject:
   m_ObjectHideFlags: 0

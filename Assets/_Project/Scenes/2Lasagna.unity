@@ -525,6 +525,9 @@ MonoBehaviour:
   timeBetweenDialoguesRange: {x: 4, y: 5}
   panelSlideDuration: 0.35
   offscreenPadding: 60
+  dialogueMinWidth: 220
+  dialogueMaxWidth: 400
+  triviaImageSize: {x: 120, y: 120}
   defaultNPCSprite: {fileID: 21300000, guid: 86df6af00e6b55a489048c9ce09ff065, type: 3}
   tipSprites:
   - {fileID: 21300000, guid: 86df6af00e6b55a489048c9ce09ff065, type: 3}
@@ -1060,7 +1063,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 71.43, y: -27.005001}
+  m_AnchoredPosition: {x: 81.43, y: -54.6}
   m_SizeDelta: {x: 122.86, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &444361377
@@ -1124,8 +1127,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2832,7 +2835,7 @@ MonoBehaviour:
   conveyorExitDistance: -500
   translateTarget: {fileID: 555267995}
   translateDistanceX: 1500
-  recipeUIGroup: {fileID: 0}
+  recipeUIGroup: {fileID: 769830981}
   stoveOnState: {fileID: 624782929}
   domeLidTransform: {fileID: 413174250}
   domeLidMoveDistance_X: 450
@@ -2842,7 +2845,8 @@ MonoBehaviour:
   pawowGraphic: {fileID: 1328468173}
   sequenceDuration: 1
   revealDuration: 0.8
-  revealStartScale: 0.2
+  revealStartScale: 0.01
+  graphicActivationDelay: 0.3
   completionSequenceStartDelay: 0.5
   nextLevelDelay: 2
   completionScreenDelay: 2
@@ -3389,7 +3393,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 10}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 35, y: -40}
+  m_AnchoredPosition: {x: 35, y: -54.6}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1068836351
@@ -3499,8 +3503,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
-    m_Left: 10
-    m_Right: 10
+    m_Left: 20
+    m_Right: 20
     m_Top: 15
     m_Bottom: 40
   m_ChildAlignment: 4
@@ -5521,7 +5525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fbaf3570bce68ed45a8e53278dea01b9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cb76a09912df4584ba3dd654a84003b5, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

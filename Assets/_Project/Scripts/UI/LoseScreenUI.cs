@@ -13,10 +13,11 @@ public class LoseScreenUI : MonoBehaviour
     [SerializeField] private RectTransform yum1;
     [SerializeField] private RectTransform yum2;
     [SerializeField] private RectTransform yum3;
-    [SerializeField] private float activeDuration = 0.4f;   // how long one yum stays big
     [SerializeField] private float transitionTime = 0.15f;  // time to scale between sizes
     [SerializeField] private float activeScale = 1.2f;   // scale of the highlighted yum
     [SerializeField] private float inactiveScale = 0.8f;   // scale of the other two
+    [SerializeField] private float pauseDuration = 0.8f;   // duration to pause 
+
 
     [Header("Buttons")]
     [SerializeField] private Button tapAnywhereArea;
@@ -47,20 +48,29 @@ public class LoseScreenUI : MonoBehaviour
     private IEnumerator YumLoop()
     {
         RectTransform[] yums = { yum1, yum2, yum3 };
-        int active = 0;
 
         while (true)
         {
-            // Start all three transitions at the same time
+            // Stagger each pulse: next yum starts as the previous begins scaling down
             for (int i = 0; i < yums.Length; i++)
-                StartCoroutine(ScaleTo(yums[i], i == active ? activeScale : inactiveScale));
+            {
+                StartCoroutine(PulseYum(yums[i]));
+                if (i < yums.Length - 1)
+                    yield return new WaitForSeconds(transitionTime);
+            }
 
-            // Wait for transitions to finish, then hold
-            yield return new WaitForSeconds(transitionTime);
-            yield return new WaitForSeconds(activeDuration);
+            // Wait for the last yum to finish (up + down)
+            yield return new WaitForSeconds(transitionTime * 2);
 
-            active = (active + 1) % yums.Length;
+            // Pause after all 3 are done
+            yield return new WaitForSeconds(pauseDuration);
         }
+    }
+
+    private IEnumerator PulseYum(RectTransform rt)
+    {
+        yield return StartCoroutine(ScaleTo(rt, activeScale));
+        yield return StartCoroutine(ScaleTo(rt, inactiveScale));
     }
 
     private IEnumerator ScaleTo(RectTransform rt, float target)
