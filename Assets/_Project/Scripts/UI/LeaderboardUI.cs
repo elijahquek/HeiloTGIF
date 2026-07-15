@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class LeaderboardUI : MonoBehaviour
@@ -25,12 +27,33 @@ public class LeaderboardUI : MonoBehaviour
     [Tooltip("Sprites indexed by characterIndex (matches the order in EndScreenUI.characterSprites).")]
     [SerializeField] private Sprite[] characterSprites;
 
+    [Header("Secret Dev — Wipe Leaderboard")]
+    [Tooltip("Assign the title Image GameObject here. Hold it for holdDuration seconds to trigger the wipe flow.")]
+    [SerializeField] private GameObject titleHoldTarget;
+    [SerializeField] private float holdDuration = 10f;
+    [SerializeField] private GameObject wipeConfirmPanel;
+    [SerializeField] private TMP_InputField wipePasswordInput;
+    [SerializeField] private Button wipeConfirmButton;
+    [SerializeField] private Button wipeCancelButton;
+    [SerializeField] private string wipePassword = "heilo2026";
+
     private readonly List<LeaderboardRow> spawnedRows = new();
+    private Coroutine holdCoroutine;
 
     private void Start()
     {
         if (closeButton != null)
             closeButton.onClick.AddListener(Close);
+
+        SetupTitleHold();
+
+        if (wipeConfirmButton != null)
+            wipeConfirmButton.onClick.AddListener(OnWipeConfirm);
+        if (wipeCancelButton != null)
+            wipeCancelButton.onClick.AddListener(OnWipeCancel);
+
+        if (wipeConfirmPanel != null)
+            wipeConfirmPanel.SetActive(false);
     }
 
     private void OnEnable()
@@ -94,5 +117,82 @@ public class LeaderboardUI : MonoBehaviour
             if (row != null) Destroy(row.gameObject);
         }
         spawnedRows.Clear();
+    }
+
+    // ── Secret wipe flow ──────────────────────────────────────────────────────
+
+    private void SetupTitleHold()
+    {
+        if (titleHoldTarget == null) return;
+
+        // EventTrigger requires the object to be a raycast target — force it on.
+        var graphic = titleHoldTarget.GetComponent<UnityEngine.UI.Graphic>();
+        if (graphic != null)
+            graphic.raycastTarget = true;
+
+        EventTrigger trigger = titleHoldTarget.GetComponent<EventTrigger>()
+                            ?? titleHoldTarget.AddComponent<EventTrigger>();
+
+        // Guard against duplicate registration (e.g. domain reload in editor).
+        trigger.triggers.RemoveAll(e => e.eventID == EventTriggerType.PointerDown
+                                     || e.eventID == EventTriggerType.PointerUp);
+
+        var down = new EventTrigger.Entry { eventID = EventTriggerType.PointerDown };
+        down.callback.AddListener(_ => OnTitlePointerDown());
+        trigger.triggers.Add(down);
+
+        var up = new EventTrigger.Entry { eventID = EventTriggerType.PointerUp };
+        up.callback.AddListener(_ => OnTitlePointerUp());
+        trigger.triggers.Add(up);
+    }
+
+    private void OnTitlePointerDown()
+    {
+        if (holdCoroutine != null) StopCoroutine(holdCoroutine);
+        holdCoroutine = StartCoroutine(HoldRoutine());
+    }
+
+    private void OnTitlePointerUp()
+    {
+        if (holdCoroutine != null)
+        {
+            StopCoroutine(holdCoroutine);
+            holdCoroutine = null;
+        }
+    }
+
+    private IEnumerator HoldRoutine()
+    {
+        yield return new WaitForSecondsRealtime(holdDuration);
+        holdCoroutine = null;
+        ShowWipePasswordPanel();
+    }
+
+    private void ShowWipePasswordPanel()
+    {
+        if (wipeConfirmPanel == null) return;
+        if (wipePasswordInput != null) wipePasswordInput.text = string.Empty;
+        wipeConfirmPanel.SetActive(true);
+    }
+
+    private void OnWipeConfirm()
+    {
+        string entered = wipePasswordInput != null ? wipePasswordInput.text : string.Empty;
+        if (entered == wipePassword)
+        {
+            LocalLeaderboard.Instance.WipeAll();
+            wipeConfirmPanel.SetActive(false);
+            Refresh();
+        }
+        else
+        {
+            // Wrong password — clear field and let them try again
+            if (wipePasswordInput != null) wipePasswordInput.text = string.Empty;
+        }
+    }
+
+    private void OnWipeCancel()
+    {
+        if (wipeConfirmPanel != null) wipeConfirmPanel.SetActive(false);
     }
 }

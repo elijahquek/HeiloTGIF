@@ -139,6 +139,13 @@ public class LocalLeaderboard : MonoBehaviour
         onComplete?.Invoke(entries);
     }
 
+    /// <summary>Deletes all saved leaderboard data.</summary>
+    public void WipeAll()
+    {
+        if (File.Exists(SavePath))
+            File.Delete(SavePath);
+    }
+
     // ── Private helpers ───────────────────────────────────────────────────────
 
     private SaveData Load()
