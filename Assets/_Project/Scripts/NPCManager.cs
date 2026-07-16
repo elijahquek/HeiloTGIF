@@ -29,12 +29,10 @@ public class NPCManager : MonoBehaviour
     [SerializeField] private Vector2 triviaImageSize = new Vector2(120f, 120f);
 
     [Header("NPC Sprites")]
-    [SerializeField] private Sprite defaultNPCSprite;
-    [SerializeField] private Sprite[] tipSprites = new Sprite[3];
-    [SerializeField] private Sprite[] triviaSprites = new Sprite[3];
+    [SerializeField] private Sprite[] npcSprites = new Sprite[6];
 
-    private int currentTipSpriteIndex = 0;
-    private int currentTriviaSpriteIndex = 0;
+    private List<Sprite> _spriteDeck = new List<Sprite>();
+    private int _spriteDeckIndex = 0;
     private bool showTipNext = true;
     private RectTransform dialoguePanelRect;
     private Vector2 panelVisiblePosition;
@@ -163,14 +161,10 @@ public class NPCManager : MonoBehaviour
         dialoguePanel.SetActive(true);
         dialoguePanelRect.anchoredPosition = panelHiddenLeftPosition;
 
-        if (npcImage != null)
+        if (npcImage != null && sprite != null)
         {
-            Sprite selectedSprite = sprite != null ? sprite : defaultNPCSprite;
-            if (selectedSprite != null)
-            {
-                npcImage.sprite = selectedSprite;
-                npcImage.preserveAspect = true;
-            }
+            npcImage.sprite = sprite;
+            npcImage.preserveAspect = true;
         }
 
         if (dialogueTextBGPanel != null)
@@ -238,7 +232,7 @@ public class NPCManager : MonoBehaviour
         {
             message = "Keep cooking!";
             headerText = "Tip";
-            sprite = defaultNPCSprite;
+            sprite = GetRandomSprite();
             triviaSprite = null;
             return;
         }
@@ -251,7 +245,7 @@ public class NPCManager : MonoBehaviour
             triviaImage.gameObject.SetActive(false);
             message = tips[Random.Range(0, tips.Count)];
             headerText = "Not finding it?\nHere's a tip!";
-            sprite = GetNextSprite(tipSprites, ref currentTipSpriteIndex);
+            sprite = GetRandomSprite();
             triviaSprite = null;
             return;
         }
@@ -260,20 +254,43 @@ public class NPCManager : MonoBehaviour
         KeyValuePair<IngredientTypes, string> trivia = trivias[Random.Range(0, trivias.Count)];
         message = trivia.Value.ToString();
         headerText = "Did you know?";
-        sprite = GetNextSprite(triviaSprites, ref currentTriviaSpriteIndex);
+        sprite = GetRandomSprite();
         Recipe sample = RecipeDatabase.Instance.GetAllRecipes().First();
         List<Ingredient> ingredients = sample.requiredIngredients.ToList();
         triviaSprite = ingredients.Find(ing => ing.name == trivia.Key)?.icon;
     }
 
-    private Sprite GetNextSprite(Sprite[] sprites, ref int index)
+    private Sprite GetRandomSprite()
     {
-        if (sprites == null || sprites.Length == 0)
-            return defaultNPCSprite;
+        if (npcSprites == null || npcSprites.Length == 0)
+            return null;
 
-        Sprite selected = sprites[index % sprites.Length];
-        index = (index + 1) % sprites.Length;
-        return selected != null ? selected : defaultNPCSprite;
+        if (_spriteDeck.Count == 0)
+        {
+            _spriteDeck = npcSprites.Where(s => s != null).ToList();
+            if (_spriteDeck.Count == 0)
+                return null;
+        }
+
+        if (_spriteDeckIndex >= _spriteDeck.Count)
+        {
+            Sprite lastSprite = _spriteDeck[_spriteDeck.Count - 1];
+            // Fisher-Yates shuffle
+            for (int i = _spriteDeck.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (_spriteDeck[i], _spriteDeck[j]) = (_spriteDeck[j], _spriteDeck[i]);
+            }
+            // Avoid same sprite back-to-back across reshuffles
+            if (_spriteDeck.Count > 1 && _spriteDeck[0] == lastSprite)
+            {
+                int swap = Random.Range(1, _spriteDeck.Count);
+                (_spriteDeck[0], _spriteDeck[swap]) = (_spriteDeck[swap], _spriteDeck[0]);
+            }
+            _spriteDeckIndex = 0;
+        }
+
+        return _spriteDeck[_spriteDeckIndex++];
     }
 
     private void HideImmediately()

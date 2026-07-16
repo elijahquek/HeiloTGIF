@@ -849,15 +849,14 @@ MonoBehaviour:
   dialogueMinWidth: 220
   dialogueMaxWidth: 400
   triviaImageSize: {x: 120, y: 120}
-  defaultNPCSprite: {fileID: 21300000, guid: 86df6af00e6b55a489048c9ce09ff065, type: 3}
-  tipSprites:
-  - {fileID: 21300000, guid: 86df6af00e6b55a489048c9ce09ff065, type: 3}
-  - {fileID: 21300000, guid: bd188b6ac31030b418bacddb192a3ea3, type: 3}
-  - {fileID: 21300000, guid: 4b5534fdc47277943b58edcfb26bc8a6, type: 3}
-  triviaSprites:
-  - {fileID: 21300000, guid: 52233163d8a7b664d8a18f77dec0d64e, type: 3}
-  - {fileID: 21300000, guid: 494b1c7f0e80a534fbb3e424db2badf3, type: 3}
-  - {fileID: 21300000, guid: 1a831e6049543ed4bb73a2a96a38c6a3, type: 3}
+  npcSprites:
+  - {fileID: 21300000, guid: 3f2c9901da90dbb4a916e6ec254a5ba7, type: 3}
+  - {fileID: 21300000, guid: 5450287a9d7a9bb44afa672a1fca85e9, type: 3}
+  - {fileID: 21300000, guid: 07dfb7721d958aa438c06f55d3155daf, type: 3}
+  - {fileID: 21300000, guid: 25cd7a92e61b56242be0bca884a636b5, type: 3}
+  - {fileID: 21300000, guid: cabbc74c01413754db90307e9cc16206, type: 3}
+  - {fileID: 21300000, guid: 4abeb0c65349fda498aae5147827944d, type: 3}
+  - {fileID: 21300000, guid: d52fdee71be141a429c15d05760d795b, type: 3}
 --- !u!4 &388758107
 Transform:
   m_ObjectHideFlags: 0
@@ -1578,7 +1577,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -650, y: -89}
+  m_AnchoredPosition: {x: -650, y: -97}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &615096168
