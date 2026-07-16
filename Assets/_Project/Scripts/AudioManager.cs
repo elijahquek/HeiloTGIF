@@ -23,6 +23,7 @@ public class AudioManager : MonoBehaviour
 
     private AudioSource bgmSource;
     private AudioSource sfxSource;
+    private AudioSource last20SecSource;
 
     private void Awake()
     {
@@ -45,6 +46,11 @@ public class AudioManager : MonoBehaviour
         sfxSource.playOnAwake = false;
         sfxSource.volume = sfxVolume;
 
+        last20SecSource = gameObject.AddComponent<AudioSource>();
+        last20SecSource.loop = false;
+        last20SecSource.playOnAwake = false;
+        last20SecSource.volume = sfxVolume;
+
         // Start BGM immediately so it plays from the main menu onwards
         if (bgmClip != null)
         {
@@ -66,18 +72,43 @@ public class AudioManager : MonoBehaviour
     }
 
     public void PlayCorrect() => PlaySFX(sfxCorrect);
-    public void PlayLast20Sec() => PlaySFX(sfxLast20Sec);
+    public void PlayLast20Sec()
+    {
+        if (sfxLast20Sec == null) return;
+        last20SecSource.clip = sfxLast20Sec;
+        last20SecSource.Play();
+    }
+
+    public void StopLast20Sec()
+    {
+        if (last20SecSource.isPlaying)
+            last20SecSource.Stop();
+    }
     public void PlayStageClear() => PlaySFX(sfxStageClear);
     public void PlayStageFail() => PlaySFX(sfxStageFail);
     public void PlayWrong() => PlaySFX(sfxWrong);
     public void PlayCookingPot() => PlaySFX(sfxCookingPot);
     public void PlaySteam() => PlaySFX(sfxSteam);
 
-    public void PlaySwoosh()
+    // Indices 0-1: text slide in/out
+    public void PlaySwooshText()
     {
-        if (sfxSwoosh == null || sfxSwoosh.Length == 0) return;
-        int index = Random.Range(0, sfxSwoosh.Length);
-        PlaySFX(sfxSwoosh[index]);
+        if (sfxSwoosh == null || sfxSwoosh.Length < 2) return;
+        PlaySFX(sfxSwoosh[Random.Range(0, 2)]);
+    }
+
+    // Index 2: conveyor belt
+    public void PlaySwooshConveyor()
+    {
+        if (sfxSwoosh == null || sfxSwoosh.Length < 3) return;
+        PlaySFX(sfxSwoosh[2]);
+    }
+
+    // Indices 3+: shader screen transitions
+    public void PlaySwooshTransition()
+    {
+        if (sfxSwoosh == null || sfxSwoosh.Length < 4) return;
+        PlaySFX(sfxSwoosh[Random.Range(3, sfxSwoosh.Length)]);
     }
 
     private void PlaySFX(AudioClip clip)

@@ -138,7 +138,7 @@ public class GameManager : MonoBehaviour
 
     private System.Collections.IEnumerator SlideOut(RectTransform rt, float duration)
     {
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwoosh();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwooshText();
         Vector2 startPos = rt.anchoredPosition;
         Vector2 targetPos = startPos - new Vector2(slideOffscreenX, 0f);
 
@@ -385,7 +385,7 @@ public class GameManager : MonoBehaviour
         completionStage = 0;
         completionStageTimer = 0f;
         endSequenceStartedEvent.Invoke();
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwoosh();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwooshConveyor();
 
         if (recipeUIGroup != null)
             recipeUIGroup.SetActive(false);
@@ -662,7 +662,11 @@ public class GameManager : MonoBehaviour
     {
         isGameActive = false;
         Debug.Log($"Reason: {reason} | Final Score: {score}");
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayStageFail();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopLast20Sec();
+            AudioManager.Instance.PlayStageFail();
+        }
 
         if (currentRecipe != null)
         {

@@ -56,6 +56,7 @@ public class SceneTransition : MonoBehaviour
     private IEnumerator TransitionOutRoutine(string sceneName, Action onBeforeLoad)
     {
         _busy = true;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySwooshTransition();
         yield return StartCoroutine(AnimateRadius(OpenRadius, ClosedRadius, transitionDuration));
         onBeforeLoad?.Invoke();
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
