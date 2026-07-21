@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -31,6 +30,10 @@ public class LeaderboardUI : MonoBehaviour
     [Tooltip("Assign the title Image GameObject here. Hold it for holdDuration seconds to trigger the wipe flow.")]
     [SerializeField] private GameObject titleHoldTarget;
     [SerializeField] private float holdDuration = 10f;
+    [Tooltip("How long (seconds) held progress is preserved after the pointer briefly lifts before it resets to zero. " +
+             "Some touchscreens (e.g. Android TV touch overlays) intermittently drop a stationary touch for a frame or two " +
+             "even though the finger never actually left the screen — this grace period stops that from cancelling the hold.")]
+    [SerializeField] private float holdGracePeriod = 0.5f;
     [SerializeField] private GameObject wipeConfirmPanel;
     [SerializeField] private TMP_InputField wipePasswordInput;
     [SerializeField] private Button wipeConfirmButton;
@@ -38,7 +41,9 @@ public class LeaderboardUI : MonoBehaviour
     [SerializeField] private string wipePassword = "heilo2026";
 
     private readonly List<LeaderboardRow> spawnedRows = new();
-    private Coroutine holdCoroutine;
+    private bool isTitlePointerDown;
+    private float holdElapsed;
+    private float releaseGraceRemaining;
 
     private void Start()
     {
@@ -59,6 +64,13 @@ public class LeaderboardUI : MonoBehaviour
     private void OnEnable()
     {
         Refresh();
+    }
+
+    private void OnDisable()
+    {
+        isTitlePointerDown = false;
+        holdElapsed = 0f;
+        releaseGraceRemaining = 0f;
     }
 
     private void Close()
@@ -148,24 +160,40 @@ public class LeaderboardUI : MonoBehaviour
 
     private void OnTitlePointerDown()
     {
-        if (holdCoroutine != null) StopCoroutine(holdCoroutine);
-        holdCoroutine = StartCoroutine(HoldRoutine());
+        isTitlePointerDown = true;
+        releaseGraceRemaining = holdGracePeriod;
     }
 
     private void OnTitlePointerUp()
     {
-        if (holdCoroutine != null)
-        {
-            StopCoroutine(holdCoroutine);
-            holdCoroutine = null;
-        }
+        isTitlePointerDown = false;
     }
 
-    private IEnumerator HoldRoutine()
+    private void Update()
     {
-        yield return new WaitForSecondsRealtime(holdDuration);
-        holdCoroutine = null;
-        ShowWipePasswordPanel();
+        if (wipeConfirmPanel != null && wipeConfirmPanel.activeSelf)
+            return;
+
+        if (isTitlePointerDown)
+        {
+            // Keep progress topped up while the finger is genuinely down.
+            releaseGraceRemaining = holdGracePeriod;
+            holdElapsed += Time.unscaledDeltaTime;
+
+            if (holdElapsed >= holdDuration)
+            {
+                holdElapsed = 0f;
+                ShowWipePasswordPanel();
+            }
+        }
+        else if (holdElapsed > 0f)
+        {
+            // Pointer briefly lifted (e.g. a dropped touch frame on some touchscreens) —
+            // don't wipe out progress immediately, only after the grace period expires.
+            releaseGraceRemaining -= Time.unscaledDeltaTime;
+            if (releaseGraceRemaining <= 0f)
+                holdElapsed = 0f;
+        }
     }
 
     private void ShowWipePasswordPanel()
